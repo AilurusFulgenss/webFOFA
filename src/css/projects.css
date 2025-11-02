@@ -1,12 +1,14 @@
 /* Import base styles from main CSS */
 :root {
     --brown: #8A411B;
-    --header-bg: #8A411B;
+    /* --header-bg: #8A411B; */
+    --header-bg: rgb(234, 204, 188);
     --card-shadow: rgba(0,0,0,0.1);
     --gradient-brown: linear-gradient(135deg, #340B01 0%, #8A411B 100%);
 }
 
 * {
+    filter: grayscale(30%) brightness(95%);
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -23,6 +25,11 @@ html {
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
     overflow-x: hidden;
+    filter: grayscale(80%) brightness(90%);
+}
+.header-container,
+.header-container * {
+    filter: none !important;
 }
 
 body {
@@ -54,8 +61,8 @@ body {
 
 .logo {
     margin-top: 1cm;
-    height: 200px;
-    width: 120px;
+    height: 100px;
+    width: 180px;
     object-fit: contain;
     position: relative;
     padding-bottom: 30px;
@@ -67,7 +74,8 @@ body {
 }
 
 .navbar a {
-    color: white;
+    /* color: white; */
+    color: rgb(117, 78, 39);
     font-weight: 600;
     font-size: 1.4rem;
     padding: 1rem 2rem;
@@ -369,7 +377,7 @@ footer {
 }
 
 .footer-logo {
-    width: 120px;
+    width: 320px;
     height: auto;
     margin-bottom: 2rem;
 }

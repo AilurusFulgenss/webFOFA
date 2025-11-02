@@ -1,11 +1,13 @@
 :root {
     --brown: #8A411B;
-    --header-bg: rgb(138, 65, 27);
+    /* --header-bg: rgb(138, 65, 27); */
+    --header-bg: rgb(234, 204, 188);
     --card-shadow: rgba(0,0,0,0.1);
     --gradient-bg: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
 }
 
 * {
+    filter: grayscale(30%) brightness(95%);
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -21,6 +23,11 @@ html {
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
     overflow-x: hidden;
+    
+}
+.header-container,
+.header-container * {
+    filter: none !important;
 }
 
 /* Header */
@@ -35,13 +42,13 @@ html {
     align-items: center;
     justify-content: space-between;
     padding: 2rem 5rem;
-    z-index: 10;
+    z-index: 1000;
 }
 
 .logo {
     margin-top: 1cm;
-    height: 200px;
-    width: 120px;
+    height: 100px;
+    width: 180px;
     object-fit: contain;
     position: relative;
     padding-bottom: 30px;
@@ -53,7 +60,7 @@ html {
 }
 
 .navbar a {
-    color: white;
+    color: rgb(117, 78, 39);
     font-weight: 600;
     font-size: 1.4rem;
     padding: 1rem 2rem;
@@ -325,7 +332,7 @@ footer {
 }
 
 .footer-logo {
-    width: 120px;
+    width: 320px;
     height: auto;
     margin-bottom: 2rem;
 }

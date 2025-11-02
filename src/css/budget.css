@@ -1,12 +1,14 @@
 :root {
     --brown: #8A411B;
-    --header-bg: rgb(138, 65, 27);
+    /* --header-bg: rgb(138, 65, 27); */
+    --header-bg: rgb(234, 204, 188);
     --card-shadow: rgba(0,0,0,0.1);
     --hover-shadow: rgba(0,0,0,0.2);
     --gradient-bg: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
 }
 
 * {
+    filter: grayscale(30%) brightness(95%);
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -23,6 +25,11 @@ html {
     scroll-behavior: smooth;
     scroll-padding-top: 10rem;
     overflow-x: hidden;
+    filter: grayscale(80%) brightness(90%);
+}
+.header-container,
+.header-container * {
+    filter: none !important;
 }
 
 body {
@@ -47,10 +54,11 @@ body {
     box-shadow: 0 2px 20px rgba(0,0,0,0.1);
 }
 
+
 .logo {
     margin-top: 1cm;
-    height: 200px;
-    width: 120px;
+    height: 100px;
+    width: 180px;
     object-fit: contain;
     position: relative;
     padding-bottom: 30px;
@@ -66,7 +74,8 @@ body {
 }
 
 .navbar a {
-    color: white;
+    /* color: white; */
+    color: rgb(117, 78, 39);
     font-weight: 600;
     font-size: 1.4rem;
     padding: 1rem 2rem;
@@ -410,7 +419,7 @@ footer {
 }
 
 .footer-logo {
-    width: 120px;
+    width: 320px;
     height: auto;
     margin-bottom: 2rem;
 }
