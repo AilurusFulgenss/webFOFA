@@ -1,10 +1,14 @@
-/* Import base styles from main CSS */
 :root {
+<<<<<<< Updated upstream
     --brown: #8A411B;
     /* --header-bg: #8A411B; */
     --header-bg: rgb(234, 204, 188);
+=======
+    --brown: #4A3728;
+    --header-bg: #2C211A;
+>>>>>>> Stashed changes
     --card-shadow: rgba(0,0,0,0.1);
-    --gradient-brown: linear-gradient(135deg, #340B01 0%, #8A411B 100%);
+    --gradient-brown: linear-gradient(135deg, #2C211A 0%, #4A3728 100%);
 }
 
 * {
@@ -25,11 +29,15 @@ html {
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
     overflow-x: hidden;
+<<<<<<< Updated upstream
     filter: grayscale(80%) brightness(90%);
 }
 .header-container,
 .header-container * {
     filter: none !important;
+=======
+    filter: grayscale(50%);
+>>>>>>> Stashed changes
 }
 
 body {
@@ -41,6 +49,7 @@ body {
     max-width: 1600px;
     margin: 0 auto;
     padding: 0 2rem;
+    background: linear-gradient(135deg, #F5F5DC 0%, #E0DED7 100%);
 }
 
 /* Header styles (same as main page) */
@@ -61,8 +70,14 @@ body {
 
 .logo {
     margin-top: 1cm;
+<<<<<<< Updated upstream
     height: 100px;
     width: 180px;
+=======
+    margin-bottom: 10px;
+    height: 120px;
+    width: 200px;
+>>>>>>> Stashed changes
     object-fit: contain;
     position: relative;
     padding-bottom: 30px;
@@ -147,6 +162,10 @@ body {
     opacity: 0.9;
     position: relative;
     z-index: 2;
+}
+
+.container {
+    background: linear-gradient(135deg, #2C211A 0%, #4A3728 100%);
 }
 
 /* Projects Section */
@@ -305,22 +324,22 @@ body {
 }
 
 .project-card:hover .project-content h3 {
-    color: #d4851a; /* เปลี่ยนสีเมื่อ hover */
+  color: #d4851a; /* เปลี่ยนสีเมื่อ hover */
 }
 
 .project-content p {
-    font-size: 1.4rem;
-    color: #666;
-    line-height: 1.6;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    transition: color 0.3s ease;
+  font-size: 1.4rem;
+  color: #666;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.3s ease;
 }
 
 .project-card:hover .project-content p {
-    color: #555;
+  color: #555;
 }
 
 /* Scroll Buttons */

@@ -8,8 +8,9 @@ main {
 
 .logo {
     margin-top: 1cm;
-    height: 200px;
-    width: 120px;
+    margin-bottom: 10px;
+    height: 120px;
+    width: 200px;
     object-fit: contain;
     position: relative;
     padding-bottom: 30px;

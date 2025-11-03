@@ -1,10 +1,15 @@
 :root {
+<<<<<<< Updated upstream
     --brown: #8A411B;
     /* --header-bg: rgb(138, 65, 27); */
     --header-bg: rgb(234, 204, 188);
+=======
+    --brown: #4A3728;
+    --header-bg: #2C211A;
+>>>>>>> Stashed changes
     --card-shadow: rgba(0,0,0,0.1);
     --hover-shadow: rgba(0,0,0,0.2);
-    --gradient-bg: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    --gradient-bg: linear-gradient(135deg, #F0EAD6 0%, #E6E1D1 100%);
 }
 
 * {
@@ -25,11 +30,15 @@ html {
     scroll-behavior: smooth;
     scroll-padding-top: 10rem;
     overflow-x: hidden;
+<<<<<<< Updated upstream
     filter: grayscale(80%) brightness(90%);
 }
 .header-container,
 .header-container * {
     filter: none !important;
+=======
+    filter: grayscale(50%);
+>>>>>>> Stashed changes
 }
 
 body {
@@ -57,8 +66,14 @@ body {
 
 .logo {
     margin-top: 1cm;
+<<<<<<< Updated upstream
     height: 100px;
     width: 180px;
+=======
+    margin-bottom: 10px;
+    height: 120px;
+    width: 200px;
+>>>>>>> Stashed changes
     object-fit: contain;
     position: relative;
     padding-bottom: 30px;
@@ -130,7 +145,7 @@ main {
     font-size: 4rem;
     color: var(--brown);
     margin-bottom: 1rem;
-    background: linear-gradient(45deg, var(--brown), #b8621f);
+    background: linear-gradient(45deg, var(--brown), #776A5C);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
