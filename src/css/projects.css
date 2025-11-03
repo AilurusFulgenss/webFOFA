@@ -6,7 +6,6 @@
 }
 
 * {
-    filter: grayscale(30%) brightness(95%);
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -71,7 +70,7 @@ body {
 
 .navbar a {
     /* color: white; */
-    color: rgb(117, 78, 39);
+    color: rgb(255, 255, 255);
     font-weight: 600;
     font-size: 1.4rem;
     padding: 1rem 2rem;
