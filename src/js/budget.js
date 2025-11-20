@@ -151,6 +151,7 @@ async function loadBudgetContent() {
 }
 
 // Transform API data to display format
+// Transform API data to display format
 async function transformBudgetData(apiData) {
     if (!apiData || !apiData.LoadBlocks) {
         return [];
@@ -159,51 +160,49 @@ async function transformBudgetData(apiData) {
     const transformedData = [];
     
     for (const [blockIndex, block] of apiData.LoadBlocks.entries()) {
-        let sectionTitle = 'เอกสารและแบบฟอร์ม';
-        
-        if (block.Card && block.Card.length > 0) {
-            const firstCardHeading = block.Card[0].Heading;
-            
-            if (firstCardHeading.includes('ค่าบริการทางวิชาการ')) {
-                sectionTitle = 'การให้บริการทางวิชาการ';
-            } else if (firstCardHeading.includes('การจัดประชุม') || firstCardHeading.includes('หลักเกณฑ์ในการจัดประชุม')) {
-                sectionTitle = 'การจัดประชุมและอบรม';
-            } else if (firstCardHeading.includes('ศึกษาดูงาน') || firstCardHeading.includes('ฝึกปฏิบัติ')) {
-                sectionTitle = 'บริการศึกษาดูงานและฝึกปฏิบัติ';
-            } else if (firstCardHeading.includes('ทุนสนับสนุน') || firstCardHeading.includes('วิทยากร')) {
-                sectionTitle = 'ทุนสนับสนุนและวิทยากร';
-            } else if (firstCardHeading.includes('ปาฐกถา') || firstCardHeading.includes('ค่าใช้จ่าย')) {
-                sectionTitle = 'การจัดงานและค่าใช้จ่าย';
-            }
-        }
+        // *** EDITED: เปลี่ยนจากการใช้ชื่อ Hardcoded/เดาคำ มาเป็นการดึงจาก Strapi โดยตรง ***
+        // 1. ลองหา Title ของ Block ก่อน (ถ้ามีโครงสร้างเหมือนหน้า Projects)
+        // 2. ถ้าไม่มี ให้ใช้ Heading ของการ์ดใบแรกเป็นชื่อหัวข้อ
+        // 3. ถ้าไม่มีอีก ให้ใช้ 'เอกสารและแบบฟอร์ม' เป็นค่าเริ่มต้น
+        // ใน budget.js ที่แก้ไปแล้ว
+        let sectionTitle = block.Title?.title || block.Card?.[0]?.Heading || 'เอกสารและแบบฟอร์ม';
         
         const files = [];
         
-        for (const [cardIndex, card] of block.Card.entries()) {
-            let fileUrl = '/files/default.pdf';
-            let fileInfo = { type: 'pdf', size: 0 };
-            
-            if (card.cardImage && card.cardImage.length > 0) {
-                fileUrl = card.cardImage[0].url;
-                fileInfo = await getFileInfoFromUrl(card.cardImage[0]);
+        if (block.Card) {
+            for (const [cardIndex, card] of block.Card.entries()) {
+                let fileUrl = '#';
+                let fileInfo = { type: 'pdf', size: 0 };
+                
+                // ตรวจสอบว่ามีไฟล์แนบหรือไม่
+                if (card.cardImage && card.cardImage.length > 0) {
+                    fileUrl = card.cardImage[0].url;
+                    // ดึงข้อมูลขนาดและประเภทไฟล์ (ถ้ามี function นี้)
+                    if (typeof getFileInfoFromUrl === 'function') {
+                        fileInfo = await getFileInfoFromUrl(card.cardImage[0]);
+                    }
+                }
+                
+                files.push({
+                    id: cardIndex + 1,
+                    name: `${card.Heading}.${fileInfo.type || 'pdf'}`,
+                    url: fileUrl,
+                    size: fileInfo.size || 0,
+                    type: fileInfo.type || 'pdf',
+                    title: card.Heading
+                });
             }
-            
-            files.push({
-                id: cardIndex + 1,
-                name: `${card.Heading}.${fileInfo.type}`,
-                url: fileUrl,
-                size: fileInfo.size,
-                type: fileInfo.type,
-                title: card.Heading
-            });
         }
         
-        transformedData.push({
-            id: blockIndex + 1,
-            title: sectionTitle,
-            description: `เอกสารและแบบฟอร์ม`,
-            files: files
-        });
+        // สร้าง Section ก็ต่อเมื่อมีไฟล์ในนั้น หรือมีหัวข้อ
+        if (files.length > 0 || sectionTitle) {
+            transformedData.push({
+                id: blockIndex + 1,
+                title: sectionTitle, // ใช้ชื่อที่ดึงมาจาก Strapi
+                description: `เอกสารและแบบฟอร์มประจำหัวข้อ ${sectionTitle}`,
+                files: files
+            });
+        }
     }
     
     return transformedData;

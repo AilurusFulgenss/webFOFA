@@ -345,6 +345,15 @@ document.addEventListener('visibilitychange', () => {
     }
 });
 
+document.addEventListener("scroll", () => {
+    const header = document.querySelector(".header-container");
+    if (window.scrollY > 80) {
+        header.classList.add("scrolled");
+    } else {
+        header.classList.remove("scrolled");
+    }
+});
+
 window.scrollCards = scrollCards;
 window.openProjectModal = openProjectModal;   // <--- สำหรับการคลิก Card
 window.handleImageError = handleImageError;   // <--- สำหรับ onerror
