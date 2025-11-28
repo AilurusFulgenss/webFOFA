@@ -119,9 +119,6 @@ function renderHeader(headerData) {
             else if (item.label.toLowerCase().includes('โครงการและกิจกรรม')) {
                 href = 'projects.html';
             }
-            else if (item.label.toLowerCase().includes('งานงบประมาณ')) {
-                href = 'budget.html';
-            }
             
             // Add active class for current page
             const activeClass = href === 'index.html' ? ' active' : '';
