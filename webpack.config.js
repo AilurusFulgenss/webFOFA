@@ -15,8 +15,8 @@ module.exports = {
   // กำหนด Output
     output: {
     filename: '[name].bundle.js', // Output ไฟล์ชื่อ index.bundle.js, projects.bundle.js ฯลฯ
-    path: path.resolve(__dirname, 'dist'),
-    clean: true, // ล้างโฟลเดอร์ dist ก่อน build ใหม่ทุกครั้ง
+    path: path.resolve(__dirname, 'dist/service'),
+    clean: false, // ไม่ล้าง dist/ เพื่อรักษา dist/index.html และ dist/gallery/
 },
     module: {
     rules: [
@@ -33,15 +33,15 @@ module.exports = {
     ],
 },
     plugins: [
-    // คัดลอกไฟล์ HTML และ CSS ไปยังโฟลเดอร์ dist/
+    // คัดลอกไฟล์ HTML และ CSS ไปยังโฟลเดอร์ dist/service/
     new CopyPlugin({
         patterns: [
-        // คัดลอก HTML และเปลี่ยนชื่อไฟล์จาก .html เป็นชื่อหลัก
+        // คัดลอก HTML ไปที่ dist/service/
         { from: 'src/html/*.html', to: '[name][ext]' },
-        // คัดลอก CSS
+        // คัดลอก CSS ไปที่ dist/service/css/
         { from: 'src/css/*.css', to: 'css/[name][ext]' },
         // คัดลอกไฟล์ที่เหลือที่จำเป็น (เช่น placeholder.jpg, font-awesome, หรือรูปภาพ)
-        // { from: 'src/assets', to: 'assets' }, 
+        // { from: 'src/assets', to: 'assets' },
         ],
     }),
 ],
