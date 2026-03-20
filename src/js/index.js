@@ -111,7 +111,7 @@ function renderHeader(headerData) {
             
             // Navigation logic
             if (item.label.toLowerCase().includes('หน้าแรก')) {
-                href = 'index.html';
+                href = 'home.html';
             }
             else if (item.label.toLowerCase().includes('กิจกรรมบริการวิชาการแก่สังคม')) {
                 href = 'activity-video.html';
@@ -121,7 +121,7 @@ function renderHeader(headerData) {
             }
             
             // Add active class for current page
-            const activeClass = href === 'index.html' ? ' active' : '';
+            const activeClass = href === 'home.html' ? ' active' : '';
             
             return `<a href="${href}" class="${activeClass.trim()}">${item.label}</a>`;
         })
