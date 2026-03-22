@@ -36,12 +36,16 @@ module.exports = {
     // คัดลอกไฟล์ HTML และ CSS ไปยังโฟลเดอร์ dist/service/
     new CopyPlugin({
         patterns: [
-        // คัดลอก HTML ไปที่ dist/service/
-        { from: 'src/html/*.html', to: '[name][ext]' },
+        // คัดลอก index.html ไปที่ dist/ (root landing page)
+        { from: 'src/html/index.html', to: path.resolve(__dirname, 'dist/index.html') },
+        // คัดลอก HTML อื่นๆ ไปที่ dist/service/
+        { from: 'src/html/*.html', to: '[name][ext]', globOptions: { ignore: ['**/index.html'] } },
         // คัดลอก CSS ไปที่ dist/service/css/
         { from: 'src/css/*.css', to: 'css/[name][ext]' },
-        // คัดลอกไฟล์ที่เหลือที่จำเป็น (เช่น placeholder.jpg, font-awesome, หรือรูปภาพ)
-        // { from: 'src/assets', to: 'assets' },
+        // คัดลอก JS ไปที่ dist/service/js/
+        { from: 'src/js/*.js', to: 'js/[name][ext]' },
+        // คัดลอก assets ไปที่ dist/service/assets/
+        { from: 'src/assets', to: 'assets' },
         ],
     }),
 ],
