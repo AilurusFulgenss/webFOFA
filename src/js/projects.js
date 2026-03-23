@@ -105,7 +105,7 @@ function renderHeader(headerData) {
             
             // Navigation logic
             if (item.label.toLowerCase().includes('หน้าแรก')) {
-                href = 'index.html';
+                href = 'home.html';
             }
             else if (item.label.toLowerCase().includes('กิจกรรมบริการวิชาการแก่สังคม')) {
                 href = 'activity-video.html';
@@ -124,12 +124,41 @@ function renderHeader(headerData) {
         })
         .join("");
 
+    // header.innerHTML = `
+    //     <div class="header-container">
+    //         <img src="${headerData.Logo.Logo.url}" alt="Logo" class="logo">
+    //         <nav class="navbar">${navLinks}</nav>
+    //     </div>
+    // `;
     header.innerHTML = `
         <div class="header-container">
             <img src="${headerData.Logo.Logo.url}" alt="Logo" class="logo">
-            <nav class="navbar">${navLinks}</nav>
+            <nav class="navbar" id="navbarMenu">${navLinks}</nav>
+            
+            <button class="hamburger-menu" id="hamburgerBtn">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
         </div>
-    `;
+`;
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const navbarMenu = document.getElementById('navbarMenu');
+
+if (hamburgerBtn && navbarMenu) {
+    hamburgerBtn.addEventListener('click', () => {
+        hamburgerBtn.classList.toggle('active');
+        navbarMenu.classList.toggle('active');
+    });
+
+    const navItems = navbarMenu.querySelectorAll('a');
+    navItems.forEach(item => {
+        item.addEventListener('click', () => {
+            hamburgerBtn.classList.remove('active');
+            navbarMenu.classList.remove('active');
+        });
+    });
+}
 }
 
 function renderProjects(cardsData) {

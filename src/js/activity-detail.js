@@ -191,7 +191,7 @@ function renderHeader(headerData) {
     const navLinks = headerData.navItems
         .map(item => {
             let href = item.href;
-            if (item.label.toLowerCase().includes('หน้าแรก')) href = 'index.html';
+            if (item.label.toLowerCase().includes('หน้าแรก')) href = 'home.html';
             else if (item.label.toLowerCase().includes('กิจกรรมบริการวิชาการแก่สังคม')) href = 'activity-video.html';
             else if (item.label.toLowerCase().includes('โครงการและกิจกรรม')) href = 'projects.html';
             else if (item.label.toLowerCase().includes('งานงบประมาณ')) href = 'budget.html';
@@ -201,7 +201,35 @@ function renderHeader(headerData) {
         })
         .join("");
         
-    header.innerHTML = `<div class="header-container"><img src="${logoUrl}" alt="Logo" class="logo"><nav class="navbar">${navLinks}</nav></div>`;
+    header.innerHTML = `
+        <div class="header-container">
+            <img src="${headerData.Logo.Logo.url}" alt="Logo" class="logo">
+            <nav class="navbar" id="navbarMenu">${navLinks}</nav>
+            
+            <button class="hamburger-menu" id="hamburgerBtn">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+`;
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const navbarMenu = document.getElementById('navbarMenu');
+
+if (hamburgerBtn && navbarMenu) {
+    hamburgerBtn.addEventListener('click', () => {
+        hamburgerBtn.classList.toggle('active');
+        navbarMenu.classList.toggle('active');
+    });
+
+    const navItems = navbarMenu.querySelectorAll('a');
+    navItems.forEach(item => {
+        item.addEventListener('click', () => {
+            hamburgerBtn.classList.remove('active');
+            navbarMenu.classList.remove('active');
+        });
+    });
+}
 }
 
 // **!!! EDITED: ปรับปรุง renderFooter เพื่อแก้ Error Cannot read 'url' of null !!!**
