@@ -221,7 +221,7 @@ function renderHeader(headerData) {
             
             // Navigation logic
             if (item.label.toLowerCase().includes('หน้าแรก')) {
-                href = 'index.html';
+                href = 'home.html';
             }
             else if (item.label.toLowerCase().includes('กิจกรรมบริการวิชาการแก่สังคม')) {
                 href = 'activity-video.html';
