@@ -173,17 +173,22 @@ function renderProjects(cardsData) {
         
         if (!container) return;
 
+        
+        container.innerHTML = '';
+
         const quarterHeader = document.querySelector(`#quarter-${quarterId} .quarter-header h2`);
         if (quarterHeader && quarterData.Title && quarterData.Title.title) {
             quarterHeader.textContent = quarterData.Title.title;
         }
 
-        if (quarterData.Card && Array.isArray(quarterData.Card)) {
+        
+        if (quarterData.Card && Array.isArray(quarterData.Card) && quarterData.Card.length > 0) {
             container.innerHTML = quarterData.Card.map(project => 
                 createProjectCard(project)
             ).join("");
         } else {
-            container.innerHTML = '<p style="text-align: center; color: #666; font-size: 1.6rem; padding: 3rem;">ไม่มีโปรเจคในไตรมาสนี้</p>';
+            
+            container.innerHTML = '<p style="text-align: center; color: #666; font-size: 1.6rem; padding: 3rem; width: 100%;">ไม่มีโปรเจคในไตรมาสนี้</p>';
         }
     });
 }
