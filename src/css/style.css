@@ -399,41 +399,141 @@ footer {
     max-width: 600px;
 }
 
-/* Responsive */
+/* =========================================
+   Desktop Base Styles (สำหรับจอคอม)
+========================================= */
+/* บังคับซ่อนแฮมเบอร์เกอร์บนจอคอม */
+.hamburger-menu {
+    display: none;
+}
+
+/* =========================================
+   Responsive Design (สำหรับมือถือ max-width: 768px)
+========================================= */
 @media (max-width: 768px) {
+    
+    /* --- 1. ส่วน Header และเมนูแฮมเบอร์เกอร์ (ของคุณ) --- */
     .header-container {
-        padding: 1rem 2rem;
-        flex-direction: column;
-        height: auto;
+        padding: 1rem 2rem; 
+        height: 80px; 
+        background-color: var(--header-bg); 
+        justify-content: space-between; 
+        flex-direction: row; /* บังคับให้อยู่ซ้าย-ขวา ไม่ซ้อนทับกัน */
     }
 
     .logo {
-        margin-top: 0;
-        height: 80px;
-        width: auto;
+        width: 120px;
+        height: auto;
+        margin-top: 5px;
+        padding-bottom: 0;
     }
 
     .navbar {
-        margin-top: 1rem;
+        position: absolute;
+        top: 80px; 
+        left: -100%; 
+        width: 100%;
+        height: calc(100vh - 80px); 
+        background-color: var(--header-bg); 
+        flex-direction: column; 
+        justify-content: flex-start; 
+        padding: 4rem 2rem;
+        gap: 2rem;
+        transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+        z-index: 999;
+        overflow-y: auto;
+        margin-top: 0; /* ล้างค่า margin ของเดิมทิ้ง */
     }
 
-    .slider {
+    .navbar.active {
+        left: 0; 
+    }
+
+    .navbar a {
+        font-size: 1.8rem; 
+        width: 100%;
+        text-align: center;
+        padding: 1.5rem;
+        border-radius: 10px;
+    }
+
+    .hamburger-menu {
+        display: block; 
+        cursor: pointer;
+        background: transparent;
+        border: none;
+        z-index: 1001; 
+    }
+
+    .hamburger-menu .bar {
+        display: block;
+        width: 25px;
+        height: 3px;
+        margin: 5px auto;
+        background-color: white; 
+        transition: 0.3s;
+    }
+
+    .hamburger-menu.active .bar:nth-child(2) {
+        opacity: 0; 
+    }
+    .hamburger-menu.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg); 
+    }
+    .hamburger-menu.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg); 
+    }
+
+    /* --- 2. ส่วนเนื้อหาเว็บและ Footer (ของเพื่อน - ห้ามลบ) --- */
+    .page-title {
         margin-top: 120px;
-        height: 60vh;
-        
+        padding: 4rem 0 3rem;
     }
 
-    .section-heading {
-        padding: 2rem;
+    .page-title h1 {
+        font-size: 3rem;
     }
 
-    .youtube-section, .calendar-section {
-        padding: 2rem;
+    .page-title p {
+        font-size: 1.5rem;
     }
 
-    .youtube-container iframe,
-    .calendar-container iframe {
-        height: 300px;
+    .quarter-section {
+        margin-bottom: 4rem;
+        padding: 2rem 1rem;
+    }
+
+    .quarter-header h2 {
+        font-size: 2.5rem;
+    }
+
+    .projects-wrapper {
+        padding: 0 1rem;
+    }
+
+    .project-card {
+        flex: 0 0 300px;
+    }
+
+    .project-images {
+        height: 200px;
+    }
+
+    .project-content {
+        padding: 1.5rem;
+    }
+
+    .project-content h3 {
+        font-size: 1.8rem;
+    }
+
+    .project-content p {
+        font-size: 1.3rem;
+    }
+
+    .scroll-btn {
+        padding: 1rem 1.5rem;
+        font-size: 1.5rem;
     }
 
     footer {
@@ -444,138 +544,4 @@ footer {
         flex-direction: column;
         gap: 2rem;
     }
-
-    .calendar-section {
-        padding: 4rem 2rem;
-        border-radius: 30px 30px 0 0;
-    }
-    
-    .calendar-container iframe {
-        height: 400px;
-        border-width: 8px; /* ลดขอบขาวในมือถือ */
-    }
-   /* =========================================
-                    for phone
-   ========================================= */
-@media (max-width: 768px) {
-    
-    /* 1. จัดระเบียบ Header */
-    .header-container {
-        padding: 1rem 2rem; /* ลด Padding ลง */
-        height: 80px; /* ล็อกความสูงพอดีๆ */
-        background-color: var(--header-bg); /* พับเก็บพื้นหลังทึบเลย */
-        justify-content: space-between; /* โลโก้อยู่ซ้าย ปุ่มอยู่ขวา */
-    }
-
-    /* 2. หดโลโก้ */
-    .logo {
-        width: 120px;
-        height: auto;
-        margin-top: 5px;
-        padding-bottom: 0;
-    }
-
-    /* 3. 🔥 แปลงร่าง Navbar เป็นเมนูรูดลงมา 🔥 */
-    .navbar {
-        position: absolute;
-        top: 80px; /* เริ่มต้นต่อท้าย Header พอดี */
-        left: -100%; /* ซ่อนเมนูไว้ทางซ้ายของจอ */
-        width: 100%;
-        height: calc(100vh - 80px); /* สูงเต็มจอที่เหลือ */
-        background-color: var(--header-bg); /* สีพื้นหลังเหมือน Header */
-        flex-direction: column; /* เรียงเมนูบน-ล่าง */
-        justify-content: flex-start; /* เริ่มจากข้างบน */
-        padding: 4rem 2rem;
-        gap: 2rem;
-        transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* เอฟเฟกต์รูดลื่นๆ */
-        z-index: 999;
-        overflow-y: auto; /* ถ้าเมนูเยอะ ให้เลื่อนขึ้นลงได้ */
-    }
-
-    /* 4. เมื่อเมนูถูกเปิด (ใช้ JS มาเติมคลาส .active) */
-    .navbar.active {
-        left: 0; /* รูดกลับมาแสดงผล */
-    }
-
-    /* 5. ปรับแต่งลิงก์เมนูให้เด่นขึ้นบนมือถือ */
-    .navbar a {
-        font-size: 1.8rem; /* ตัวใหญ่ๆ กดง่าย */
-        width: 100%;
-        text-align: center;
-        padding: 1.5rem;
-        border-radius: 10px;
-    }
-
-    /* 6. 🔥 สร้างปุ่มแฮมเบอร์เกอร์ 🔥 */
-    .hamburger-menu {
-        display: block; /* แสดงผลเฉพาะบนมือถือ */
-        cursor: pointer;
-        background: transparent;
-        border: none;
-        z-index: 1001; /* อยู่เหนือทุกสิ่ง */
-    }
-
-    /* แต่งเส้น 3 ขีด */
-    .hamburger-menu .bar {
-        display: block;
-        width: 25px;
-        height: 3px;
-        margin: 5px auto;
-        background-color: white; /* สีเส้น */
-        transition: 0.3s;
-    }
-
-    /* 7. ✨ เอฟเฟกต์เปลี่ยนเป็นรูป X ตอนเปิดเมนู ✨ */
-    .hamburger-menu.active .bar:nth-child(2) {
-        opacity: 0; /* ซ่อนเส้นกลาง */
-    }
-    .hamburger-menu.active .bar:nth-child(1) {
-        transform: translateY(8px) rotate(45deg); /* เส้นบนเอียง */
-    }
-    .hamburger-menu.active .bar:nth-child(3) {
-        transform: translateY(-8px) rotate(-45deg); /* เส้นล่างเอียง */
-    }
-}
-
-/* ซ่อนปุ่มแฮมเบอร์เกอร์บนจอคอมกว้างๆ */
-@media (min-width: 769px) {
-    .hamburger-menu {
-        display: none;
-    }
-}@media (max-width: 768px) {
-    
-    /* 1. ปรับแถบ Header ให้ซ้อนกัน (โลโก้บน เมนูล่าง) และลด Padding */
-    .header-container {
-        padding: 1rem;
-        height: auto; /* ปล่อยให้ความสูงยืดหยุ่นตามเนื้อหา */
-        min-height: 80px;
-        flex-direction: column; /* จับเรียงบน-ล่าง */
-        justify-content: center;
-        gap: 10px;
-        /* บังคับพื้นหลังทึบบนมือถือเลย จะได้ไม่ลายตาเวลาเลื่อนทับรูป */
-        background-color: var(--header-bg); 
-    }
-
-    /* 2. หดโลโก้ให้เล็กลง ตัด margin/padding ที่ไม่จำเป็นออก */
-    .logo {
-        width: 140px;
-        height: auto;
-        margin-top: 5px;
-        padding-bottom: 0;
-    }
-
-    /* 3. ปรับเมนูให้พอดีจอ ถ้าที่เต็มก็ปัดลงบรรทัดใหม่ (Wrap) */
-    .navbar {
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap; 
-        gap: 0.5rem;
-    }
-
-    /* 4. ลดขนาดตัวหนังสือและปุ่มเมนู */
-    .navbar a {
-        font-size: 1.2rem;
-        padding: 0.5rem 1.2rem;
-    }
-}
 }
