@@ -689,7 +689,10 @@ footer {
         transform: translateY(-7px) rotate(-45deg);
         width: 22px;
     }
-    /* Hero Slider */
+     /* ── HERO SLIDER (หน้าแรก) ── */
+    .slider {
+        height: 60vh;
+    }
     .slider-nav {
         width: 28px;
         height: 28px;
@@ -697,29 +700,164 @@ footer {
     }
     .slider-nav.prev { left: 0.8rem; }
     .slider-nav.next { right: 0.8rem; }
-
     .indicator { width: 14px; }
     .indicator.active { width: 24px; }
 
-    /* Footer */
+    /* ── SECTION HEADING ── */
+    .section-heading {
+        padding: 2.5rem 2rem 0;
+    }
+    .section-heading h2 {
+        font-size: 1.6rem;
+    }
+    .section-heading h2::before,
+    .section-heading h2::after {
+        width: 30px;
+    }
+
+    /* ── CARDS (หน้าแรก) ── */
+    .cards-wrapper {
+        padding: 1.2rem 1.5rem 2rem;
+    }
+    .card {
+        flex: 0 0 200px;
+    }
+    .card img {
+        height: 120px;
+    }
+    .card h3 { font-size: 1.3rem; }
+    .card p { font-size: 1.1rem; }
+
+    /* ── YOUTUBE ── */
+    .youtube-section {
+        padding: 2.5rem 1.5rem;
+    }
+    .youtube-section h3 {
+        font-size: 1.4rem;
+        margin-bottom: 1.5rem;
+    }
+    .youtube-section h3::before,
+    .youtube-section h3::after {
+        width: 30px;
+    }
+    .youtube-container iframe {
+        height: 220px;
+    }
+
+    /* ── CALENDAR ── */
+    .calendar-section {
+        padding: 2.5rem 1.5rem;
+    }
+    .calendar-section h3 {
+        font-size: 1.4rem;
+        margin-bottom: 1.5rem;
+    }
+    .calendar-section h3::before,
+    .calendar-section h3::after {
+        width: 30px;
+    }
+    .calendar-container iframe {
+        height: 400px;
+    }
+
+    /* ── PAGE TITLE (projects + activity-video) ── */
+    .page-title,
+    .page-header {
+        height: 280px;
+        padding-top: 64px;
+    }
+    .page-title h1,
+    .page-header h1 {
+        font-size: 2.8rem;
+    }
+    .page-title p,
+    .page-header p {
+        font-size: 1.2rem;
+    }
+    .page-title-accent {
+        left: 1.5rem;
+    }
+
+    /* ── PROJECTS CARDS ── */
+    .projects-section {
+        padding: 2.5rem 0;
+    }
+    .quarter-section {
+        padding: 2rem 1.5rem 0;
+    }
+    .quarter-header h2 {
+        font-size: 1.5rem;
+    }
+    .project-card {
+        flex: 0 0 180px;
+    }
+    .project-images {
+        height: 120px;
+    }
+    .project-content h3 { font-size: 1.3rem; }
+    .project-content p { font-size: 1.1rem; }
+    .quarter-divider {
+        margin: 0 1.5rem;
+    }
+
+    /* ── VIDEO CARDS ── */
+    .video-gallery {
+        padding: 2rem 1.5rem;
+    }
+    .video-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    .video-thumbnail {
+        height: 120px;
+    }
+    .play-button {
+        width: 34px;
+        height: 34px;
+    }
+    .video-title { font-size: 1.2rem; }
+    .load-more-btn {
+        font-size: 1.2rem;
+        padding: 0.8rem 2rem;
+    }
+
+    /* ── MODAL ── */
+    .modal-content {
+        margin: 10% auto;
+        width: 95%;
+    }
+    .modal-video {
+        padding: 1.5rem;
+    }
+    .modal-video h3 {
+        font-size: 1.4rem;
+        margin-bottom: 1.2rem;
+    }
+    .modal-video iframe {
+        height: 220px;
+    }
+
+    /* ── FOOTER ── */
     .footer-inner {
         grid-template-columns: 1fr;
-        gap: 2rem;
+        gap: 1.5rem;
         padding: 2rem;
     }
     .footer-map {
-        height: 160px;
+        height: 140px;
+    }
+    .footer-logo {
+        width: 120px;
+    }
+    .footer-col-title {
+        font-size: 0.9rem;
+    }
+    .footer-nav-links a {
+        font-size: 1.1rem;
+        padding: 0.5rem 0;
     }
     .footer-bottom {
         padding: 1rem 2rem;
         font-size: 1rem;
-    }
-
-    /* Section heading */
-    .section-heading {
-        padding: 3rem 2rem 1.5rem;
-    }
-    .section-heading h2 {
-        font-size: 2.2rem;
     }
 }
