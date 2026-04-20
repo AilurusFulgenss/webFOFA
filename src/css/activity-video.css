@@ -880,17 +880,19 @@ footer {
         padding: 2rem 1.5rem;
     }
     .video-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1rem;
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
     }
     .video-thumbnail {
-        height: 120px;
+        height: 200px;
     }
     .play-button {
         width: 34px;
         height: 34px;
     }
-    .video-title { font-size: 1.2rem; }
+    .video-title {
+        font-size: 1.4rem;
+    }
     .load-more-btn {
         font-size: 1.2rem;
         padding: 0.8rem 2rem;
@@ -898,28 +900,30 @@ footer {
 
     /* ── MODAL ── */
     .modal-content {
-        margin: 10% auto;
-        width: 95%;
+        margin: 20% auto;
+        width: 92%;
     }
     .modal-video {
-        padding: 1.5rem;
+        padding: 1.2rem;
     }
     .modal-video h3 {
-        font-size: 1.4rem;
-        margin-bottom: 1.2rem;
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        padding: 0 1rem;
     }
     .modal-video iframe {
-        height: 220px;
+        height: 200px;
+        border-radius: 4px;
     }
 
     /* ── FOOTER ── */
     .footer-inner {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
         gap: 1.5rem;
         padding: 2rem;
     }
     .footer-map {
-        height: 140px;
+        display: none;
     }
     .footer-logo {
         width: 120px;

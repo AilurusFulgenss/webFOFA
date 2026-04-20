@@ -235,60 +235,63 @@ if (hamburgerBtn && navbarMenu) {
 // **!!! EDITED: ปรับปรุง renderFooter เพื่อแก้ Error Cannot read 'url' of null !!!**
 function renderFooter(footerData, globalViewData = null) {
     const footer = getElement("footer");
-    if (!footerData) return; // เพิ่มป้องกัน null
+    if (!footerData) return;
 
-    // แก้ไข: เพิ่ม Optional Chaining สำหรับ Social Icons
     const socialIcons = footerData.Icon?.slice(1).map(icon => {
-        const logoUrl = icon.Logo?.url || ''; 
-        if (!logoUrl) return ``;
-        
+        const logoUrl = icon.Logo?.url || '';
+        if (!logoUrl) return '';
         return `
             <a href="${icon.href}" target="_blank">
                 <img src="${logoUrl}" alt="${icon.label}">
             </a>
         `;
-    }).join("") || ''; // ป้องกันถ้า Icon เป็น null/undefined
+    }).join("") || '';
 
-    const totalViews = globalViewData?.totalViews ?? 'N/A'; 
-    const footerLogoUrl = footerData.Icon?.[0]?.Logo?.url || 'placeholder.png'; // ป้องกัน Logo หลักเป็น null
-    
-    const viewCounterHTML = `
-        <div class="view-counter" style="
-            text-align: center; 
-            margin-top: 2rem; 
-            padding-top: 1rem; 
-            border-top: 1px solid #ccc;
-            font-size: 1.4rem; 
-            color: #555;
-            width: 100%;
-        ">
-            <i class="fas fa-eye"></i> จำนวนผู้เข้าชม: 
-            <span style="font-weight: 700; color: var(--brown);">${totalViews}</span>
-        </div>
-    `;
+    const totalViews = globalViewData?.totalViews ?? 'N/A';
+    const footerLogoUrl = footerData.Icon?.[0]?.Logo?.url || 'placeholder.png';
 
     footer.innerHTML = `
         <div class="footer-container">
-            <div class="footer-left">
-                <img src="${footerLogoUrl}" alt="Website Logo" class="footer-logo">
-                <div class="footer-socials">${socialIcons}</div>
-                <p class="footer-text">${footerData.text || ''}</p>
+            <div class="footer-inner">
+                <div>
+                    <div class="footer-col-title">เกี่ยวกับเรา</div>
+                    <img src="${footerLogoUrl}" alt="Website Logo" class="footer-logo">
+                    <p class="footer-text">${footerData.text || ''}</p>
+                    <div class="footer-socials">${socialIcons}</div>
+                    <div class="view-counter">
+                        <i class="fas fa-eye"></i>
+                        จำนวนผู้เข้าชม: <span>${totalViews}</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="footer-col-title">เมนู</div>
+                    <div class="footer-nav-links">
+                        <a href="home.html">หน้าแรก</a>
+                        <a href="projects.html">โครงการและกิจกรรม</a>
+                        <a href="activity-video.html">กิจกรรมบริการวิชาการแก่สังคม</a>
+                    </div>
+                </div>
+                <div>
+                    <div class="footer-col-title">ที่ตั้ง</div>
+                    <div class="footer-map">
+                        ${footerData.map?.map || ''}
+                    </div>
+                </div>
             </div>
-            <div class="footer-right">
-                ${footerData.map?.map || ''}
+            <div class="footer-bottom">
+                © Faculty of Fine Arts Srinakharinwirot University · All rights reserved
             </div>
         </div>
-        ${viewCounterHTML}
     `;
-    
-    if (footer) {
-        const style = document.createElement('style');
-        style.textContent = `
-            .view-counter i { margin-right: 0.5rem; color: #8A411B; }
-            .footer-container { margin-bottom: 2rem; }
-        `;
-        document.head.appendChild(style); 
-    }
+
+    window.addEventListener('scroll', () => {
+        const headerContainer = document.querySelector('.header-container');
+        if (window.scrollY > 10) {
+            headerContainer.classList.add('scrolled');
+        } else {
+            headerContainer.classList.remove('scrolled');
+        }
+    });
 }
 
 // *** Initialization ***
