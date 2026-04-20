@@ -201,15 +201,11 @@ function renderSectionHeading(headingBlock) {
 
 function renderCards(cardBlock) {
     if (!cardBlock || !cardBlock.Card) return;
-
     const container = getElement("cards-container");
-
     container.innerHTML = cardBlock.Card.map(card => {
-        const imageUrl = card.cardImage?.[0]?.url 
-            ? card.cardImage[0].url 
-            : 'placeholder.jpg'; 
-
-        // ***การแก้ไขที่สำคัญ: เพิ่ม onclick และ onerror***
+        const imageUrl = card.cardImage?.[0]?.url
+            ? card.cardImage[0].url
+            : 'placeholder.jpg';
         return `
             <div class="card" onclick="openProjectModal(${card.id})">
                 <img src="${imageUrl}" alt="${card.Heading}" onerror="handleImageError(this)">
@@ -217,6 +213,7 @@ function renderCards(cardBlock) {
                     <h3>${card.Heading}</h3>
                     <p>${card.text}</p>
                 </div>
+                <div class="card-bottom-line"></div>
             </div>
         `;
     }).join("");
@@ -253,52 +250,48 @@ function renderCalendar(calendarBlock) {
 // **!! NEW: ปรับปรุง renderFooter ให้อ่านค่าจาก data.totalViews โดยตรง !!**
 function renderFooter(footerData, globalViewData = null) {
     const footer = getElement("footer");
+
     const socialIcons = footerData.Icon.slice(1).map(icon => `
         <a href="${icon.href}" target="_blank">
             <img src="${icon.Logo.url}" alt="${icon.label}">
         </a>
     `).join("");
 
-    // เปลี่ยนจาก .attributes.totalViews เป็น .totalViews
-    const totalViews = globalViewData?.totalViews ?? 'N/A'; 
-    
-    const viewCounterHTML = `
-        <div class="view-counter" style="
-            text-align: center; 
-            margin-top: 2rem; 
-            padding-top: 1rem; 
-            border-top: 1px solid #ccc;
-            font-size: 1.4rem; 
-            color: #555;
-            width: 100%;
-        ">
-            <i class="fas fa-eye"></i> จำนวนผู้เข้าชม: 
-            <span style="font-weight: 700; color: var(--brown);">${totalViews}</span>
-        </div>
-    `;
+    const totalViews = globalViewData?.totalViews ?? 'N/A';
 
     footer.innerHTML = `
         <div class="footer-container">
-            <div class="footer-left">
-                <img src="${footerData.Icon[0].Logo.url}" alt="Website Logo" class="footer-logo">
-                <div class="footer-socials">${socialIcons}</div>
-                <p class="footer-text">${footerData.text}</p>
+            <div class="footer-inner">
+                <div>
+                    <div class="footer-col-title">เกี่ยวกับเรา</div>
+                    <img src="${footerData.Icon[0].Logo.url}" alt="Website Logo" class="footer-logo">
+                    <p class="footer-text">${footerData.text}</p>
+                    <div class="footer-socials">${socialIcons}</div>
+                    <div class="view-counter">
+                        <i class="fas fa-eye"></i>
+                        จำนวนผู้เข้าชม: <span>${totalViews}</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="footer-col-title">เมนู</div>
+                    <div class="footer-nav-links">
+                        <a href="home.html">หน้าแรก</a>
+                        <a href="projects.html">โครงการและกิจกรรม</a>
+                        <a href="activity-video.html">กิจกรรมบริการวิชาการแก่สังคม</a>
+                    </div>
+                </div>
+                <div>
+                    <div class="footer-col-title">ที่ตั้ง</div>
+                    <div class="footer-map">
+                        ${footerData.map?.map || ''}
+                    </div>
+                </div>
             </div>
-            <div class="footer-right">
-                ${footerData.map?.map || ''}
+            <div class="footer-bottom">
+                © Faculty of Fine Arts Srinakharinwirot University · All rights reserved
             </div>
         </div>
-        ${viewCounterHTML}
     `;
-    
-    if (footer) {
-        const style = document.createElement('style');
-        style.textContent = `
-            .view-counter i { margin-right: 0.5rem; color: #8A411B; }
-            .footer-container { margin-bottom: 2rem; }
-        `;
-        document.head.appendChild(style); 
-    }
 }
 
 // Slider functions
