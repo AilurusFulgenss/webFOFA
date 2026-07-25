@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="/gallery/" />
+  <title>News &amp; Events | FOFA Gallery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <script data-goatcounter="https://fofacounter.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+
+<body class="overflow-x-hidden bg-cover bg-center">
+  <div class="flex flex-col justify-center w-full pt-[60px] lg:pt-0">
+    <div class="content-container relative min-h-screen">
+
+      <!-- Header Section (Logo) -->
+      <div class="flex justify-center pt-8 pb-4">
+        <a href="/index.html?lang=th">
+          <img src="images/Fofalogo.png" alt="Fofa Gallery Logo" class="object-contain w-[60vw] md:w-[30vw] max-h-[183px]" />
+        </a>
+      </div>
+
+      <!-- ===================== NAVBAR ===================== -->
+      <div class="mx-auto w-full lg:w-[1255px] relative">
+        <div class="bg-navbar fixed lg:relative w-full top-0 z-50">
+          <div class="lg:hidden flex justify-between items-center px-4 py-4">
+            <button id="hamburgerBtn" class="text-white text-2xl">
+              <i class="fas fa-bars"></i>
+            </button>
+            <div class="relative">
+              <button id="langButtonMobile" class="min-w-[110px] text-white text-lg py-2 px-3">EN ▼</button>
+              <div id="langDropdownMobile" class="dropdown absolute right-0 mt-2">
+                <a data-lang-link="en" href="#" class="block px-4 py-2 text-white hover:bg-[#5c4838]">English</a>
+                <a data-lang-link="th" href="#" class="block px-4 py-2 text-white hover:bg-[#5c4838]">Thai</a>
+              </div>
+            </div>
+          </div>
+          <div id="navMenu" class="hidden lg:flex flex-nowrap w-full h-[110px] items-center justify-center px-4 lg:px-12 gap-x-3">
+            <a id="nav-news" href="news.html?lang=th" class="nav-link">ข่าวสารและกิจกรรม</a>
+            <a id="nav-experts" href="experts.html?lang=th" class="nav-link">ผู้ทรงคุณวุฒิ</a>
+            <a id="nav-peer" href="peer-review.html?lang=th" class="nav-link">ผู้ทรงคุณวุฒิพิจารณาผลงาน</a>
+            <div class="relative group">
+              <button id="nav-exhibition" class="nav-link">FOFA Gallery Exhibition</button>
+              <div class="dropdown absolute left-0 mt-0 bg-accent-dark shadow-lg rounded-lg z-50 min-w-full hidden group-hover:block">
+                <a href="exhibition.html?year=2025&lang=th" class="block px-4 py-2 text-main hover:bg-accent">Fofa Gallery 2025</a>
+                <a href="exhibition.html?year=2024&lang=th" class="block px-4 py-2 text-main hover:bg-accent">Fofa Gallery 2024</a>
+              </div>
+            </div>
+            <a id="nav-submission" href="submission.html?lang=th" class="nav-link">สมัครส่งผลงาน</a>
+            <a id="nav-about" href="about.html?lang=th" class="nav-link">เกี่ยวกับเรา</a>
+            <a id="nav-contact" href="contact.html?lang=th" class="nav-link">ติดต่อเรา</a>
+            <div class="relative group">
+              <button id="langButton" class="min-w-[110px]">EN ▼</button>
+              <div class="dropdown absolute left-0 mt-0 bg-[#705944] shadow-lg rounded-lg z-50 w-full min-w-full hidden group-hover:block">
+                <a data-lang-link="en" href="#" class="block px-4 py-2 text-white hover:bg-[#5c4838]">English</a>
+                <a data-lang-link="th" href="#" class="block px-4 py-2 text-white hover:bg-[#5c4838]">Thai</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="mobileMenu" class="lg:hidden">
+          <div class="mobile-menu-header">
+            <button id="closeMenuBtn" class="text-white text-2xl"><i class="fas fa-times"></i></button>
+          </div>
+          <div class="py-10">
+            <a href="news.html?lang=th" class="block text-white text-xl py-3 px-6">ข่าวสารและกิจกรรม</a>
+            <a href="experts.html?lang=th" class="block text-white text-xl py-3 px-6">ผู้ทรงคุณวุฒิ</a>
+            <a href="peer-review.html?lang=th" class="block text-white text-xl py-3 px-6">ผู้ทรงคุณวุฒิพิจารณาผลงาน</a>
+            <div class="relative">
+              <button id="nav-exhibition-mobile" class="flex justify-between items-center w-full text-white text-xl py-3 px-6">
+                <span>FOFA Gallery Exhibition</span><i class="fas fa-chevron-down ml-2"></i>
+              </button>
+              <div class="dropdown">
+                <a href="exhibition.html?year=2025&lang=th" class="block text-white py-3 px-10">FOFA Gallery 2025</a>
+                <a href="exhibition.html?year=2024&lang=th" class="block text-white py-3 px-10">FOFA Gallery 2024</a>
+              </div>
+            </div>
+            <a href="submission.html?lang=th" class="block text-white text-xl py-3 px-6">สมัครส่งผลงาน</a>
+            <a href="about.html?lang=th" class="block text-white text-xl py-3 px-6">เกี่ยวกับเรา</a>
+            <a href="contact.html?lang=th" class="block text-white text-xl py-3 px-6">ติดต่อเรา</a>
+          </div>
+        </div>
+      </div>
+      <!-- ===================== END NAVBAR ===================== -->
+
+      <!-- News Section -->
+      <div class="card-bg p-4 lg:p-12 overflow-hidden">
+        <h2 id="news-heading" class="font-bold text-white text-2xl lg:text-3xl mb-5">ข่าวสาร</h2>
+        <div class="w-48 h-1 section-underline mb-10"></div>
+        <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <p class="text-gray-500">Loading...</p>
+        </div>
+      </div>
+
+      <!-- Events Section -->
+      <div class="card-bg p-4 lg:p-12 overflow-hidden">
+        <h2 id="events-heading" class="font-bold text-white text-2xl lg:text-3xl mb-5">กิจกรรม</h2>
+        <div class="w-48 h-1 section-underline mb-10 mt-0"></div>
+        <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <p class="text-gray-500">Loading...</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <div class="mx-auto w-full lg:w-[1255px] mt-16 py-16 px-4 lg:px-8" style="background: #000000">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div class="flex flex-col items-center">
+        <hr class="w-2/3 border border-black mb-4" />
+        <img src="images/Fofalogo.png" alt="Fofa Gallery Logo" class="h-[100px] object-contain" />
+        <hr class="w-2/3 border border-black mt-4" />
+        <div class="text-sm mt-4 space-y-1" style="color: rgba(191,183,161,0.7)">
+          <div>📅 <span id="footer-date"></span></div>
+          <div>👥 เข้าชมวันนี้: <span id="footer-today">...</span> คน</div>
+          <div>รวมทั้งหมด: <span id="footer-total">...</span> คน</div>
+        </div>
+      </div>
+      <div>
+        <h2 class="font-bold" style="color:var(--text-main); font-size:1.5rem; margin-bottom:3rem;">Menu</h2>
+        <ul class="space-y-2">
+          <li><a href="news.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">ข่าวสารและกิจกรรม</a></li>
+          <li><a href="experts.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">ผู้ทรงคุณวุฒิ</a></li>
+          <li><a href="peer-review.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">ผู้ทรงคุณวุฒิพิจารณาผลงาน</a></li>
+          <li><a href="exhibition.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">นิทรรศการ FOFAGallery</a></li>
+          <li><a href="submission.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">สมัครส่งผลงาน</a></li>
+          <li><a href="about.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">เกี่ยวกับเรา</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-bold text-white text-2xl lg:text-3xl mb-12">Contact</h2>
+        <p>FOFAGallery@gmail.com</p>
+        <p>09x - xxx - xxxx</p>
+        <p>International Sofiafofa Festival Thailand</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.getElementById('footer-date').textContent = new Date().toISOString().slice(0,10);
+    fetch('https://fofacounter.goatcounter.com/counter//_.json')
+      .then(r => r.json())
+      .then(d => { document.getElementById('footer-total').textContent = d.count; })
+      .catch(() => {});
+    fetch('https://fofacounter.goatcounter.com/counter//_.json?period=day')
+      .then(r => r.json())
+      .then(d => { document.getElementById('footer-today').textContent = d.count; })
+      .catch(() => {});
+  </script>
+  <!-- ===================== END FOOTER ===================== -->
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="js/script.js" defer></script>
+  <script>
+    const STRAPI_URL = "https://healing-deer-4066e16ac3.strapiapp.com";
+    function getImageUrl(item) {
+      const img = item?.img?.url || item?.img?.formats?.medium?.url || "";
+      if (!img) return "/images/placeholder.jpg";
+      if (img.startsWith("http")) return img;
+      return STRAPI_URL + img;
+    }
+
+    function getFirstDescText(description) {
+      if (Array.isArray(description) && description.length > 0) {
+        return description[0]?.children?.[0]?.text || "";
+      }
+      if (typeof description === "string") return description;
+      return "";
+    }
+
+    async function loadNewsPage() {
+      const lang = localStorage.getItem('lang') || 'th';
+      handleLanguage(lang);
+      document.getElementById("news-heading").textContent = lang === "th" ? "ข่าวสาร" : "News";
+      document.getElementById("events-heading").textContent = lang === "th" ? "กิจกรรม" : "Events";
+
+      try {
+        const [newsRes, eventsRes] = await Promise.all([
+          fetch(`${STRAPI_URL}/api/news?locale=${lang}&populate=img`),
+          fetch(`${STRAPI_URL}/api/events?locale=${lang}&populate=img`)
+        ]);
+        const newsData = await newsRes.json();
+        const eventsData = await eventsRes.json();
+
+        const newsItems = newsData.data || [];
+        const eventItems = eventsData.data || [];
+
+        const newsGrid = document.getElementById("news-grid");
+        if (!newsItems.length) {
+          newsGrid.innerHTML = `<p class="text-gray-500">No news available</p>`;
+        } else {
+          newsGrid.innerHTML = newsItems.map(item => `
+            <a href="news.html-detail.html?id=${item.documentId}&lang=${lang}"
+               class="block bg-gray-100 p-4 shadow-md rounded hover:shadow-xl hover:scale-105 transition transform duration-300">
+              <img src="${getImageUrl(item)}" alt="News Image" class="w-full h-52 object-cover mb-4 rounded" />
+              <h3 class="font-bold text-black text-xl lg:text-2xl mb-2">${item.title || "Untitled"}</h3>
+              <p class="text-gray-600 line-clamp-2">${getFirstDescText(item.description) || "No description"}</p>
+            </a>
+          `).join("");
+        }
+
+        const eventsGrid = document.getElementById("events-grid");
+        if (!eventItems.length) {
+          eventsGrid.innerHTML = `<p class="text-gray-500">No events available</p>`;
+        } else {
+          eventsGrid.innerHTML = eventItems.map(event => `
+            <a href="events-detail.html?id=${event.documentId}&lang=${lang}"
+               class="block bg-gray-100 p-4 shadow-md rounded hover:shadow-xl hover:scale-105 transition transform duration-300">
+              <img src="${getImageUrl(event)}" alt="Event Image" class="w-full h-52 object-cover mb-4 rounded" />
+              <h3 class="font-bold text-black text-xl lg:text-2xl mb-2">${event.title || "Untitled"}</h3>
+              <p class="text-gray-600 mb-2">${event.date || "No date specified"}</p>
+              <p class="text-gray-600 line-clamp-2">${getFirstDescText(event.description) || "No description"}</p>
+            </a>
+          `).join("");
+        }
+      } catch (err) {
+        console.error("Failed to load news/events:", err);
+        document.getElementById("news-grid").innerHTML = `<p class="text-gray-500">Failed to load news.</p>`;
+        document.getElementById("events-grid").innerHTML = `<p class="text-gray-500">Failed to load events.</p>`;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadNewsPage();
+      document.querySelectorAll('[data-lang-link]').forEach(a => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          localStorage.setItem('lang', a.dataset.langLink);
+          loadNewsPage();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
