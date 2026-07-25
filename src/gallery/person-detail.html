@@ -87,18 +87,23 @@
     <!-- ===================== END NAVBAR ===================== -->
 
     <!-- Person Detail Section -->
-    <section class="card-bg p-4 lg:p-12 overflow-x-hidden">
-      <div class="card-bg p-8 shadow-md rounded grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+    <section class="card-bg p-4 lg:p-12 overflow-x-hidden rounded-3xl">
+      <a href="experts.html?lang=th" class="back-link mb-6"><i class="fas fa-arrow-left"></i> กลับ</a>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
 
         <!-- Image -->
-        <div class="flex justify-center">
-          <img id="person-img" src="images/placeholder.jpg" alt="Person" class="object-contain max-w-full h-auto rounded-lg shadow" />
+        <div class="flex justify-center reveal-scale">
+          <div class="framed-image w-full max-w-md">
+            <img id="person-img" src="images/placeholder.jpg" alt="Person" class="w-full h-auto object-cover" />
+          </div>
         </div>
 
         <!-- Detail -->
-        <div class="flex flex-col justify-center">
-          <h2 id="person-name" class="font-bold text-3xl text-main mb-4">Loading...</h2>
-          <div id="person-bio" class="text-base text-muted">
+        <div class="flex flex-col justify-center reveal">
+          <p class="eyebrow">Profile</p>
+          <h1 id="person-name" class="font-bold text-3xl lg:text-4xl text-main mb-6">Loading...</h1>
+          <div id="person-bio" class="prose-fofa">
             <p class="text-lg text-muted italic">Loading biography...</p>
           </div>
         </div>
@@ -243,6 +248,7 @@
       imgEl.alt = person.name || "";
 
       document.getElementById("person-bio").innerHTML = convertRichText(person.bio);
+      window.observeReveals && window.observeReveals();
     }
 
     document.addEventListener("DOMContentLoaded", () => {

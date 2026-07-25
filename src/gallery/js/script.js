@@ -152,6 +152,40 @@ mask.classList.remove('hide-left', 'hide-right');
 }
 
 /* =========================
+Scroll reveal animations
+========================= */
+function observeReveals(root) {
+  root = root || document;
+  const els = root.querySelectorAll('.reveal:not(.in-view), .reveal-scale:not(.in-view)');
+  if (!els.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(el => el.classList.add('in-view'));
+    return;
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+  els.forEach((el, i) => {
+    if (!el.style.transitionDelay) {
+      el.style.transitionDelay = `${(i % 6) * 90}ms`;
+    }
+    io.observe(el);
+  });
+}
+window.observeReveals = observeReveals;
+
+/* =========================
 เรียกใช้เมื่อ DOM โหลดเสร็จ
 ========================= */
-document.addEventListener("DOMContentLoaded", initNavigation);
+document.addEventListener("DOMContentLoaded", () => {
+  initNavigation();
+  observeReveals();
+});

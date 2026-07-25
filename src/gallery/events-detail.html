@@ -88,21 +88,23 @@
       <!-- ===================== END NAVBAR ===================== -->
 
       <!-- Event Detail Section -->
-      <div class="card-bg p-4 lg:p-12 overflow-hidden">
-        <h2 id="event-title" class="font-bold text-white text-2xl lg:text-3xl mb-5">Loading...</h2>
-        <div class="w-48 h-1 section-underline mb-10"></div>
+      <div class="card-bg p-4 lg:p-12 overflow-hidden rounded-3xl">
+        <a href="news.html?lang=th" class="back-link mb-6"><i class="fas fa-arrow-left"></i> ข่าวสารและกิจกรรม</a>
 
-        <div class="card-bg p-8 shadow-md rounded grid grid-cols-1 gap-8">
-          <!-- Date -->
-          <div id="event-date" class="text-sm text-muted mb-4 hidden"></div>
+        <p class="eyebrow reveal">Event</p>
+        <div id="event-date" class="meta-badge mb-4 hidden reveal"></div>
+        <h1 id="event-title" class="font-bold text-white text-3xl lg:text-4xl mb-8 reveal">Loading...</h1>
 
+        <div class="grid grid-cols-1 gap-10 reveal-scale">
           <!-- Image -->
-          <div class="flex justify-center mb-4">
-            <img id="event-img" src="" alt="Event Image" class="object-contain max-w-lg w-full h-auto rounded shadow hidden" />
+          <div class="flex justify-center">
+            <div class="framed-image max-w-xl hidden" id="event-img-frame">
+              <img id="event-img" src="" alt="Event Image" class="w-full h-auto object-cover" />
+            </div>
           </div>
 
           <!-- Description -->
-          <div id="event-description" class="text-muted text-base">No description available</div>
+          <div id="event-description" class="prose-fofa max-w-3xl mx-auto w-full">No description available</div>
         </div>
       </div>
 
@@ -213,15 +215,16 @@
 
         if (item.date) {
           const dateEl = document.getElementById("event-date");
-          dateEl.textContent = "Event date: " + item.date;
+          dateEl.innerHTML = `<i class="fas fa-calendar-days"></i> ${item.date}`;
           dateEl.classList.remove("hidden");
         }
 
         const imgEl = document.getElementById("event-img");
         imgEl.src = getImageUrl(item);
-        imgEl.classList.remove("hidden");
+        document.getElementById("event-img-frame").classList.remove("hidden");
 
         document.getElementById("event-description").innerHTML = convertRichText(item.description) || "No description available";
+        window.observeReveals && window.observeReveals();
       } catch (err) {
         console.error("Failed to load event:", err);
         document.getElementById("event-title").textContent = "Failed to load event";

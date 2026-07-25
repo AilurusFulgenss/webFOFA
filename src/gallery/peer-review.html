@@ -86,10 +86,17 @@
     </div>
     <!-- ===================== END NAVBAR ===================== -->
 
-    <!-- PeerReview Section -->
-    <section class="card-bg p-4 lg:p-12 overflow-x-hidden">
-      <h2 id="peer-heading" class="font-bold text-white text-2xl lg:text-3xl mb-5 text-center">ผู้ทรงคุณวุฒิพิจารณาผลงาน</h2>
+    <!-- PeerReview Hero -->
+    <div class="page-hero reveal">
+      <div class="glow-orb glow-orb-gold w-64 h-64 -top-10 left-[10%] animate-drift"></div>
+      <div class="glow-orb glow-orb-plum w-72 h-72 -bottom-16 right-[8%] animate-drift-slow"></div>
+      <p class="eyebrow relative">Curatorial Committee</p>
+      <h1 id="peer-heading" class="relative">ผู้ทรงคุณวุฒิพิจารณาผลงาน</h1>
+      <p class="subtitle relative">คณะกรรมการผู้ทรงคุณวุฒิที่พิจารณาคัดสรรผลงานศิลปะสำหรับนิทรรศการ</p>
+    </div>
 
+    <!-- PeerReview Section -->
+    <section class="card-bg p-4 lg:p-12 overflow-x-hidden mt-8 rounded-3xl">
       <div class="swiper mySwiper w-full max-w-5xl h-[500px] mx-auto pb-20">
         <div id="peers-wrapper" class="swiper-wrapper">
           <div class="swiper-slide flex justify-center items-center text-muted text-xl w-[300px]">
@@ -176,9 +183,9 @@
         } else {
           wrapper.innerHTML = peers.map(peer => `
             <a href="person-detail.html?id=${peer.documentId}&lang=${lang}"
-               class="swiper-slide flex flex-col items-center justify-center card-bg rounded-lg shadow-lg p-6 w-[300px] hover:bg-accent-dark transition">
-              <img src="${getImageUrl(peer)}" alt="${peer.name || ''}" class="h-64 w-full object-cover rounded mb-4" />
-              <div class="text-center font-semibold">${peer.name || "Untitled"}</div>
+               class="swiper-slide person-card flex flex-col items-center justify-center w-[300px] p-6">
+              <img src="${getImageUrl(peer)}" alt="${peer.name || ''}" class="h-64 w-full object-cover rounded-lg mb-4" />
+              <div class="text-center font-semibold text-main">${peer.name || "Untitled"}</div>
             </a>
           `).join("");
         }

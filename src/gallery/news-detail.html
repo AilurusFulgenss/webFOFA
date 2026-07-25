@@ -88,18 +88,22 @@
       <!-- ===================== END NAVBAR ===================== -->
 
       <!-- News Detail Section -->
-      <div class="card-bg p-4 lg:p-12 overflow-hidden">
-        <h2 id="news-title" class="font-bold text-white text-2xl lg:text-3xl mb-5">Loading...</h2>
-        <div class="w-48 h-1 section-underline mb-10"></div>
+      <div class="card-bg p-4 lg:p-12 overflow-hidden rounded-3xl">
+        <a href="news.html?lang=th" class="back-link mb-6"><i class="fas fa-arrow-left"></i> ข่าวสารและกิจกรรม</a>
 
-        <div class="card-bg p-8 shadow-md rounded grid grid-cols-1 gap-8">
+        <p class="eyebrow reveal">News</p>
+        <h1 id="news-title" class="font-bold text-white text-3xl lg:text-4xl mb-8 reveal">Loading...</h1>
+
+        <div class="grid grid-cols-1 gap-10 reveal-scale">
           <!-- Image -->
-          <div class="flex justify-center mb-4">
-            <img id="news-img" src="" alt="News Image" class="object-contain max-w-xs w-full h-auto rounded shadow hidden" />
+          <div class="flex justify-center">
+            <div class="framed-image max-w-xl hidden" id="news-img-frame">
+              <img id="news-img" src="" alt="News Image" class="w-full h-auto object-cover" />
+            </div>
           </div>
 
           <!-- Description -->
-          <div id="news-description" class="text-muted text-base"><p>No description available</p></div>
+          <div id="news-description" class="prose-fofa max-w-3xl mx-auto w-full"><p>No description available</p></div>
         </div>
       </div>
 
@@ -210,9 +214,10 @@
 
         const imgEl = document.getElementById("news-img");
         imgEl.src = getImageUrl(item);
-        imgEl.classList.remove("hidden");
+        document.getElementById("news-img-frame").classList.remove("hidden");
 
         document.getElementById("news-description").innerHTML = convertRichText(item.description) || "<p>No description available</p>";
+        window.observeReveals && window.observeReveals();
       } catch (err) {
         console.error("Failed to load news:", err);
         document.getElementById("news-title").textContent = "Failed to load news";

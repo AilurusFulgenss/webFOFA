@@ -87,28 +87,54 @@
       </div>
       <!-- ===================== END NAVBAR ===================== -->
 
+      <!-- Contact Hero -->
+      <div class="page-hero reveal">
+        <div class="glow-orb glow-orb-gold w-64 h-64 -top-10 left-[10%] animate-drift"></div>
+        <div class="glow-orb glow-orb-plum w-72 h-72 -bottom-16 right-[8%] animate-drift-slow"></div>
+        <p class="eyebrow relative">Get In Touch</p>
+        <h1 id="contact-heading" class="relative">ติดต่อเรา</h1>
+        <p class="subtitle relative">มีคำถามหรือต้องการร่วมงานกับเรา? ติดต่อ FOFA Gallery ได้ตามช่องทางด้านล่าง</p>
+      </div>
+
       <!-- Contact Section -->
-      <div class="card-bg p-4 lg:p-12 overflow-hidden text-center">
-        <h2 id="contact-heading" class="font-bold text-3xl lg:text-4xl text-main mb-8">ติดต่อเรา</h2>
+      <div class="card-bg p-4 lg:p-12 overflow-hidden mt-8 rounded-3xl">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
 
-        <!-- Email with Icon -->
-        <p class="text-2xl lg:text-3xl mb-4 flex justify-center items-center gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-accent-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.29 7.29a4 4 0 005.42 0L21 8M21 12v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6"></path>
-          </svg>
-          <span id="contact-email">Loading...</span>
-        </p>
+          <!-- Email -->
+          <div class="icon-card reveal">
+            <div class="icon-circle">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.29 7.29a4 4 0 005.42 0L21 8M21 12v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6"></path>
+              </svg>
+            </div>
+            <p class="text-xs uppercase tracking-widest text-muted">Email</p>
+            <span id="contact-email" class="text-lg lg:text-xl font-semibold text-main break-all">Loading...</span>
+          </div>
 
-        <!-- Phone with Icon -->
-        <p class="text-2xl lg:text-3xl mb-4 flex justify-center items-center gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-accent-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4v16a2 2 0 002 2h14a2 2 0 002-2V4H3z"></path>
-          </svg>
-          <span id="contact-tel">Loading...</span>
-        </p>
+          <!-- Phone -->
+          <div class="icon-card reveal" style="transition-delay:90ms">
+            <div class="icon-circle">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4v16a2 2 0 002 2h14a2 2 0 002-2V4H3z"></path>
+              </svg>
+            </div>
+            <p class="text-xs uppercase tracking-widest text-muted">Phone</p>
+            <span id="contact-tel" class="text-lg lg:text-xl font-semibold text-main">Loading...</span>
+          </div>
 
-        <!-- Page Name -->
-        <p id="contact-page" class="text-2xl lg:text-3xl"></p>
+          <!-- Location / Page -->
+          <div class="icon-card reveal" style="transition-delay:180ms">
+            <div class="icon-circle">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+            </div>
+            <p class="text-xs uppercase tracking-widest text-muted">Location</p>
+            <p id="contact-page" class="text-lg lg:text-xl font-semibold text-main"></p>
+          </div>
+
+        </div>
       </div>
 
       <div class="my-16"></div>

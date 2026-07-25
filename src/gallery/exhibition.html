@@ -108,24 +108,29 @@
       <!-- ===================== END NAVBAR ===================== -->
 
       <!-- Hero Banner -->
-      <div class="relative w-full h-[500px] flex flex-col items-center justify-center text-center overflow-hidden card-bg">
+      <div class="relative w-full h-[500px] flex flex-col items-center justify-center text-center overflow-hidden card-bg rounded-b-3xl">
         <div class="absolute inset-0 bg-cover bg-center opacity-40" style="background-image: url('images/BG.jpg');"></div>
-        <img src="images/bg1.jpg" class="absolute top-4 left-10 w-24 h-24 object-cover rounded-lg opacity-80 animate-float" />
-        <img src="images/bg2.jpg" class="absolute top-10 right-12 w-28 h-28 object-cover rounded-lg opacity-80 animate-float-slow" />
-        <img src="images/bg3.jpg" class="absolute bottom-10 left-16 w-20 h-20 object-cover rounded-lg opacity-70 animate-float-fast" />
-        <img src="images/bg4.jpeg" class="absolute bottom-8 right-20 w-24 h-24 object-cover rounded-lg opacity-75 animate-float" />
-        <h1 class="relative text-4xl lg:text-6xl font-bold mb-4 animate-slideUp text-main">Find Inspiration Wherever You Are</h1>
-        <p id="exhibition-year-label" class="relative text-4xl text-muted mb-4 animate-slideUp">Fofa Gallery</p>
+        <div class="absolute inset-0" style="background: radial-gradient(circle at center, transparent 0%, var(--bg-overlay) 75%);"></div>
+        <div class="glow-orb glow-orb-gold w-72 h-72 top-0 left-[15%] animate-drift"></div>
+        <div class="glow-orb glow-orb-plum w-80 h-80 bottom-0 right-[12%] animate-drift-slow"></div>
+        <img src="images/bg1.jpg" class="absolute top-4 left-10 w-24 h-24 object-cover rounded-lg opacity-80 animate-float shadow-lg border border-white/10" />
+        <img src="images/bg2.jpg" class="absolute top-10 right-12 w-28 h-28 object-cover rounded-lg opacity-80 animate-float-slow shadow-lg border border-white/10" />
+        <img src="images/bg3.jpg" class="absolute bottom-10 left-16 w-20 h-20 object-cover rounded-lg opacity-70 animate-float-fast shadow-lg border border-white/10" />
+        <img src="images/bg4.jpeg" class="absolute bottom-8 right-20 w-24 h-24 object-cover rounded-lg opacity-75 animate-float shadow-lg border border-white/10" />
+        <p class="eyebrow relative">FOFA Gallery Exhibition</p>
+        <h1 class="relative text-4xl lg:text-6xl font-bold mb-4 animate-slideUp text-gradient-gold">Find Inspiration Wherever You Are</h1>
+        <p id="exhibition-year-label" class="relative text-2xl lg:text-3xl text-muted mb-4 animate-slideUp">Fofa Gallery</p>
       </div>
 
       <!-- Round Selector + Artworks -->
-      <div class="card-bg p-4 lg:p-5 overflow-hidden text-center">
-        <div class="flex gap-2 justify-center mb-8 mt-8">
-          <button onclick="showRound(1)" id="btn1" class="px-4 py-2 rounded btn-round text-sm">รอบที่ 1</button>
-          <button onclick="showRound(2)" id="btn2" class="px-4 py-2 rounded btn-round text-sm text-main">รอบที่ 2</button>
+      <div class="card-bg p-4 lg:p-5 overflow-hidden text-center relative mt-8 rounded-3xl">
+        <div class="glow-orb glow-orb-gold w-56 h-56 top-0 right-0 opacity-30"></div>
+        <div class="flex gap-3 justify-center mb-8 mt-8 relative reveal">
+          <button onclick="showRound(1)" id="btn1" class="px-6 py-2.5 rounded-full btn-round text-sm font-semibold">รอบที่ 1</button>
+          <button onclick="showRound(2)" id="btn2" class="px-6 py-2.5 rounded-full btn-round text-sm font-semibold text-main">รอบที่ 2</button>
         </div>
 
-        <div id="round-content" class="columns-1 sm:columns-2 lg:columns-3 gap-4 px-4 lg:px-12 mb-16 space-y-4 transition-all duration-500">
+        <div id="round-content" class="columns-1 sm:columns-2 lg:columns-3 gap-5 px-4 lg:px-12 mb-16 space-y-5 transition-all duration-500 relative">
           <p class="text-muted">Loading artworks...</p>
         </div>
       </div>
@@ -210,17 +215,20 @@
         container.innerHTML = "<p class='text-muted'>No artworks available.</p>";
         return;
       }
-      container.innerHTML = artworks.map(art => `
-        <div class="artwork round-${art.round || 1} card-bg rounded overflow-hidden shadow mb-4">
-          <img src="${getImageUrl(art)}" class="w-full object-cover" />
-          <div class="p-4">
+      container.innerHTML = artworks.map((art, i) => `
+        <div class="artwork round-${art.round || 1} gallery-card reveal break-inside-avoid mb-5 text-left" style="transition-delay:${(i % 6) * 90}ms">
+          <div class="card-img-wrap">
+            <img src="${getImageUrl(art)}" class="w-full object-cover" />
+          </div>
+          <div class="card-body">
             <h3 class="font-bold text-xl mb-1">${art.title || "Untitled"}</h3>
-            <p>${art.description || ""}</p>
-            <p class="text-sm text-gray-600">Artist: ${art.artist || ""}</p>
+            <p class="mb-2">${art.description || ""}</p>
+            <p class="text-sm text-accent">Artist: ${art.artist || ""}</p>
           </div>
         </div>
       `).join("");
       showRound(1);
+      window.observeReveals && window.observeReveals(container);
     }
 
     async function loadExhibition() {

@@ -29,32 +29,42 @@ function getImageUrl(item) {
 function renderNews(items, lang) {
   const container = document.getElementById("news-container");
   if (!container) return;
-  if (!items.length) { container.innerHTML = "<p>No news available</p>"; return; }
+  if (!items.length) { container.innerHTML = "<p class='text-muted'>No news available</p>"; return; }
   container.innerHTML = items.map(item => `
     <div class="swiper-slide overflow-visible">
       <a href="/gallery/news-detail.html?id=${item.documentId}&lang=${lang}"
-        class="block bg-gray-100 p-4 shadow-md rounded transition-transform duration-300 w-[350px] hover:shadow-xl hover:scale-105">
-        <img src="${getImageUrl(item)}" alt="News Image" class="w-full h-52 object-cover mb-4 rounded" />
-        <h3 class="font-bold text-black text-xl lg:text-2xl mb-2">${item.title || "Untitled"}</h3>
-        <p class="text-base text-gray-600 line-clamp-2">${item.description?.[0]?.children?.[0]?.text || ""}</p>
+        class="gallery-card block w-[350px]">
+        <div class="card-img-wrap h-52">
+          <img src="${getImageUrl(item)}" alt="News Image" class="w-full h-full object-cover" />
+        </div>
+        <div class="card-body">
+          <h3 class="font-bold text-xl lg:text-2xl mb-2">${item.title || "Untitled"}</h3>
+          <p class="line-clamp-2">${item.description?.[0]?.children?.[0]?.text || ""}</p>
+        </div>
       </a>
     </div>
   `).join("");
+  window.observeReveals && window.observeReveals(container);
 }
 
 function renderEvents(items, lang) {
   const container = document.getElementById("events-container");
   if (!container) return;
-  if (!items.length) { container.innerHTML = "<p>No events available</p>"; return; }
-  container.innerHTML = items.map(item => `
+  if (!items.length) { container.innerHTML = "<p class='text-muted'>No events available</p>"; return; }
+  container.innerHTML = items.map((item, i) => `
     <a href="/gallery/events-detail.html?id=${item.documentId}&lang=${lang}"
-       class="block bg-gray-100 p-4 shadow-md rounded hover:shadow-xl hover:scale-105 transition transform duration-300">
-      <img src="${getImageUrl(item)}" alt="Event Image" class="w-full h-52 object-cover mb-4 rounded" />
-      <h3 class="font-bold text-black text-xl lg:text-2xl mb-2">${item.title || "Untitled"}</h3>
-      <p class="text-gray-600 mb-2">${item.date || ""}</p>
-      <p class="text-gray-600 line-clamp-2">${item.description?.[0]?.children?.[0]?.text || "No description"}</p>
+       class="gallery-card reveal block" style="transition-delay:${(i % 6) * 90}ms">
+      <div class="card-img-wrap h-52">
+        <img src="${getImageUrl(item)}" alt="Event Image" class="w-full h-full object-cover" />
+      </div>
+      <div class="card-body">
+        <span class="meta-badge mb-3">${item.date || "TBA"}</span>
+        <h3 class="font-bold text-xl lg:text-2xl mt-3 mb-2">${item.title || "Untitled"}</h3>
+        <p class="line-clamp-2">${item.description?.[0]?.children?.[0]?.text || "No description"}</p>
+      </div>
     </a>
   `).join("");
+  window.observeReveals && window.observeReveals(container);
 }
 
 document.addEventListener("DOMContentLoaded", loadHomePage);

@@ -110,22 +110,33 @@
     <!-- ===================== END NAVBAR ===================== -->
 
     <!-- Hero Section -->
-    <div class="relative w-full h-[500px] overflow-hidden max-w-full pt-[60px] lg:pt-0">
-      <img src="images/hero-banner.jpg" alt="Fofa Gallery Hero" class="absolute inset-0 w-full h-full object-cover opacity-90 animate-fadeIn" />
-      <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
-        <div class="text-center text-white px-4 animate-slideUp">
-          <h1 class="text-4xl lg:text-6xl font-bold mb-4">Welcome to FOFA Gallery</h1>
-          <p class="text-xl lg:text-2xl">Where Art Meets Innovation</p>
+    <div class="relative w-full h-[560px] overflow-hidden max-w-full pt-[60px] lg:pt-0">
+      <img src="images/hero-banner.jpg" alt="Fofa Gallery Hero" class="absolute inset-0 w-full h-full object-cover opacity-90 animate-fadeIn scale-105" />
+      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(12,10,12,0.35) 0%, rgba(12,10,12,0.55) 55%, var(--bg-center) 100%);"></div>
+      <div class="glow-orb glow-orb-gold w-72 h-72 top-10 left-[10%] animate-drift"></div>
+      <div class="glow-orb glow-orb-plum w-96 h-96 bottom-0 right-[8%] animate-drift-slow"></div>
+      <div class="absolute inset-0 flex flex-col items-center justify-center">
+        <div class="text-center text-white px-4 animate-slideUp relative z-10">
+          <p class="eyebrow">FOFA Gallery · International Art Festival</p>
+          <h1 class="text-4xl lg:text-6xl font-bold mb-4 text-gradient-gold">Welcome to FOFA Gallery</h1>
+          <p class="text-xl lg:text-2xl text-muted-soft">Where Art Meets Innovation</p>
+        </div>
+        <div class="absolute bottom-6 animate-bounce-soft text-accent text-2xl">
+          <i class="fas fa-chevron-down"></i>
         </div>
       </div>
     </div>
 
     <!-- News Section -->
-    <div class="card-bg p-4 lg:p-12 overflow-hidden">
-      <h2 class="font-bold text-white text-2xl lg:text-3xl mb-5">
-        ข่าวสารล่าสุด
-      </h2>
-      <div class="w-48 h-1 section-underline mb-10"></div>
+    <div class="card-bg p-4 lg:p-12 overflow-hidden relative">
+      <div class="glow-orb glow-orb-gold w-64 h-64 -top-10 right-0 opacity-40"></div>
+      <div class="section-head reveal relative">
+        <p class="eyebrow">Latest Updates</p>
+        <h2 class="font-bold text-white text-2xl lg:text-3xl mb-5">
+          ข่าวสารล่าสุด
+        </h2>
+        <div class="w-48 h-1 section-underline mb-10"></div>
+      </div>
 
       <div class="relative swiper-mask overflow-hidden py-6 lg:py-8">
         <div class="swiper myNewsSwiper overflow-visible">
@@ -138,12 +149,16 @@
     </div>
 
     <!-- Events Section -->
-    <div class="card-bg p-4 lg:p-12 overflow-hidden">
-      <h2 class="font-bold text-white text-2xl lg:text-3xl mb-5">
-        กิจกรรมใหม่
-      </h2>
-      <div class="w-48 h-1 section-underline mb-10"></div>
-      <div id="events-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    <div class="card-bg p-4 lg:p-12 overflow-hidden relative">
+      <div class="glow-orb glow-orb-plum w-64 h-64 -bottom-10 left-0 opacity-40"></div>
+      <div class="section-head reveal relative">
+        <p class="eyebrow">Don't Miss Out</p>
+        <h2 class="font-bold text-white text-2xl lg:text-3xl mb-5">
+          กิจกรรมใหม่
+        </h2>
+        <div class="w-48 h-1 section-underline mb-10"></div>
+      </div>
+      <div id="events-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative"></div>
     </div>
 
   </div>

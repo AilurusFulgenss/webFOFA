@@ -87,21 +87,36 @@
       </div>
       <!-- ===================== END NAVBAR ===================== -->
 
+      <!-- News & Events Hero -->
+      <div class="page-hero reveal">
+        <div class="glow-orb glow-orb-gold w-64 h-64 -top-10 left-[10%] animate-drift"></div>
+        <div class="glow-orb glow-orb-plum w-72 h-72 -bottom-16 right-[8%] animate-drift-slow"></div>
+        <p class="eyebrow relative">Stay Updated</p>
+        <h1 class="relative">ข่าวสารและกิจกรรม</h1>
+        <p class="subtitle relative">ติดตามความเคลื่อนไหวและกิจกรรมล่าสุดจาก FOFA Gallery</p>
+      </div>
+
       <!-- News Section -->
-      <div class="card-bg p-4 lg:p-12 overflow-hidden">
-        <h2 id="news-heading" class="font-bold text-white text-2xl lg:text-3xl mb-5">ข่าวสาร</h2>
-        <div class="w-48 h-1 section-underline mb-10"></div>
+      <div class="card-bg p-4 lg:p-12 overflow-hidden mt-8 rounded-3xl">
+        <div class="section-head reveal">
+          <p class="eyebrow">Latest</p>
+          <h2 id="news-heading" class="font-bold text-white text-2xl lg:text-3xl mb-5">ข่าวสาร</h2>
+          <div class="w-48 h-1 section-underline mb-10"></div>
+        </div>
         <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <p class="text-gray-500">Loading...</p>
+          <p class="text-muted">Loading...</p>
         </div>
       </div>
 
       <!-- Events Section -->
-      <div class="card-bg p-4 lg:p-12 overflow-hidden">
-        <h2 id="events-heading" class="font-bold text-white text-2xl lg:text-3xl mb-5">กิจกรรม</h2>
-        <div class="w-48 h-1 section-underline mb-10 mt-0"></div>
+      <div class="card-bg p-4 lg:p-12 overflow-hidden mt-8 rounded-3xl">
+        <div class="section-head reveal">
+          <p class="eyebrow">Upcoming</p>
+          <h2 id="events-heading" class="font-bold text-white text-2xl lg:text-3xl mb-5">กิจกรรม</h2>
+          <div class="w-48 h-1 section-underline mb-10 mt-0"></div>
+        </div>
         <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <p class="text-gray-500">Loading...</p>
+          <p class="text-muted">Loading...</p>
         </div>
       </div>
 
@@ -191,36 +206,46 @@
 
         const newsGrid = document.getElementById("news-grid");
         if (!newsItems.length) {
-          newsGrid.innerHTML = `<p class="text-gray-500">No news available</p>`;
+          newsGrid.innerHTML = `<p class="text-muted">No news available</p>`;
         } else {
-          newsGrid.innerHTML = newsItems.map(item => `
-            <a href="news.html-detail.html?id=${item.documentId}&lang=${lang}"
-               class="block bg-gray-100 p-4 shadow-md rounded hover:shadow-xl hover:scale-105 transition transform duration-300">
-              <img src="${getImageUrl(item)}" alt="News Image" class="w-full h-52 object-cover mb-4 rounded" />
-              <h3 class="font-bold text-black text-xl lg:text-2xl mb-2">${item.title || "Untitled"}</h3>
-              <p class="text-gray-600 line-clamp-2">${getFirstDescText(item.description) || "No description"}</p>
+          newsGrid.innerHTML = newsItems.map((item, i) => `
+            <a href="news-detail.html?id=${item.documentId}&lang=${lang}"
+               class="gallery-card reveal block" style="transition-delay:${(i % 6) * 90}ms">
+              <div class="card-img-wrap h-52">
+                <img src="${getImageUrl(item)}" alt="News Image" class="w-full h-full object-cover" />
+              </div>
+              <div class="card-body">
+                <h3 class="font-bold text-xl lg:text-2xl mb-2">${item.title || "Untitled"}</h3>
+                <p class="line-clamp-2">${getFirstDescText(item.description) || "No description"}</p>
+              </div>
             </a>
           `).join("");
         }
+        window.observeReveals && window.observeReveals(newsGrid);
 
         const eventsGrid = document.getElementById("events-grid");
         if (!eventItems.length) {
-          eventsGrid.innerHTML = `<p class="text-gray-500">No events available</p>`;
+          eventsGrid.innerHTML = `<p class="text-muted">No events available</p>`;
         } else {
-          eventsGrid.innerHTML = eventItems.map(event => `
+          eventsGrid.innerHTML = eventItems.map((event, i) => `
             <a href="events-detail.html?id=${event.documentId}&lang=${lang}"
-               class="block bg-gray-100 p-4 shadow-md rounded hover:shadow-xl hover:scale-105 transition transform duration-300">
-              <img src="${getImageUrl(event)}" alt="Event Image" class="w-full h-52 object-cover mb-4 rounded" />
-              <h3 class="font-bold text-black text-xl lg:text-2xl mb-2">${event.title || "Untitled"}</h3>
-              <p class="text-gray-600 mb-2">${event.date || "No date specified"}</p>
-              <p class="text-gray-600 line-clamp-2">${getFirstDescText(event.description) || "No description"}</p>
+               class="gallery-card reveal block" style="transition-delay:${(i % 6) * 90}ms">
+              <div class="card-img-wrap h-52">
+                <img src="${getImageUrl(event)}" alt="Event Image" class="w-full h-full object-cover" />
+              </div>
+              <div class="card-body">
+                <span class="meta-badge mb-3">${event.date || "No date specified"}</span>
+                <h3 class="font-bold text-xl lg:text-2xl mt-3 mb-2">${event.title || "Untitled"}</h3>
+                <p class="line-clamp-2">${getFirstDescText(event.description) || "No description"}</p>
+              </div>
             </a>
           `).join("");
         }
+        window.observeReveals && window.observeReveals(eventsGrid);
       } catch (err) {
         console.error("Failed to load news/events:", err);
-        document.getElementById("news-grid").innerHTML = `<p class="text-gray-500">Failed to load news.</p>`;
-        document.getElementById("events-grid").innerHTML = `<p class="text-gray-500">Failed to load events.</p>`;
+        document.getElementById("news-grid").innerHTML = `<p class="text-muted">Failed to load news.</p>`;
+        document.getElementById("events-grid").innerHTML = `<p class="text-muted">Failed to load events.</p>`;
       }
     }
 
