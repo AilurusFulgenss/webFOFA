@@ -14,7 +14,7 @@ langButton: { en: "EN ▼", th: "TH ▼" }
 };
 
 Object.keys(menuItems).forEach(key => {
-const elements = document.querySelectorAll(`#nav-${key}, #langButton, #langButtonMobile`);
+const elements = document.querySelectorAll(`#nav-${key}, #footer-${key}, #langButton, #langButtonMobile`);
 elements.forEach(el => {
 if (!el) return;
 const span = el.querySelector('span');

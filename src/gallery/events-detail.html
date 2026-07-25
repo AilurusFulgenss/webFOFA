@@ -88,23 +88,22 @@
       <!-- ===================== END NAVBAR ===================== -->
 
       <!-- Event Detail Section -->
-      <div class="card-bg p-4 lg:p-12 overflow-hidden rounded-3xl">
-        <a href="news.html?lang=th" class="back-link mb-6"><i class="fas fa-arrow-left"></i> ข่าวสารและกิจกรรม</a>
+      <div class="card-bg overflow-hidden rounded-3xl">
+        <div class="p-4 lg:p-8 pb-0">
+          <a href="news.html?lang=th" class="back-link"><i class="fas fa-arrow-left"></i> ข่าวสารและกิจกรรม</a>
+        </div>
 
-        <p class="eyebrow reveal">Event</p>
-        <div id="event-date" class="meta-badge mb-4 hidden reveal"></div>
-        <h1 id="event-title" class="font-bold text-white text-3xl lg:text-4xl mb-8 reveal">Loading...</h1>
+        <!-- Cover -->
+        <div class="article-cover hidden reveal-scale" id="event-img-frame">
+          <img id="event-img" src="" alt="Event Image" />
+          <div class="article-cover-overlay"></div>
+        </div>
 
-        <div class="grid grid-cols-1 gap-10 reveal-scale">
-          <!-- Image -->
-          <div class="flex justify-center">
-            <div class="framed-image max-w-xl hidden" id="event-img-frame">
-              <img id="event-img" src="" alt="Event Image" class="w-full h-auto object-cover" />
-            </div>
-          </div>
-
-          <!-- Description -->
-          <div id="event-description" class="prose-fofa max-w-3xl mx-auto w-full">No description available</div>
+        <div class="p-4 lg:p-12 pt-6">
+          <p class="eyebrow reveal">Event</p>
+          <div id="event-date" class="meta-badge mb-4 hidden reveal"></div>
+          <h1 id="event-title" class="font-bold text-white text-3xl lg:text-4xl mb-8 reveal max-w-3xl">Loading...</h1>
+          <div id="event-description" class="prose-fofa max-w-3xl w-full reveal">No description available</div>
         </div>
       </div>
 
@@ -127,12 +126,12 @@
       <div>
         <h2 class="font-bold" style="color:var(--text-main); font-size:1.5rem; margin-bottom:3rem;">Menu</h2>
         <ul class="space-y-2">
-          <li><a href="news.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">ข่าวสารและกิจกรรม</a></li>
-          <li><a href="experts.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">ผู้ทรงคุณวุฒิ</a></li>
-          <li><a href="peer-review.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">ผู้ทรงคุณวุฒิพิจารณาผลงาน</a></li>
-          <li><a href="exhibition.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">นิทรรศการ FOFAGallery</a></li>
-          <li><a href="submission.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">สมัครส่งผลงาน</a></li>
-          <li><a href="about.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">เกี่ยวกับเรา</a></li>
+          <li><a id="footer-news" href="news.html?lang=th" class="footer-link">ข่าวสารและกิจกรรม</a></li>
+          <li><a id="footer-experts" href="experts.html?lang=th" class="footer-link">ผู้ทรงคุณวุฒิ</a></li>
+          <li><a id="footer-peer" href="peer-review.html?lang=th" class="footer-link">ผู้ทรงคุณวุฒิพิจารณาผลงาน</a></li>
+          <li><a id="footer-exhibition" href="exhibition.html?lang=th" class="footer-link">นิทรรศการ FOFA Gallery</a></li>
+          <li><a id="footer-submission" href="submission.html?lang=th" class="footer-link">สมัครส่งผลงาน</a></li>
+          <li><a id="footer-about" href="about.html?lang=th" class="footer-link">เกี่ยวกับเรา</a></li>
         </ul>
       </div>
       <div>

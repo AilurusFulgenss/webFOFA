@@ -87,13 +87,18 @@
     <!-- ===================== END NAVBAR ===================== -->
 
     <!-- Person Detail Section -->
-    <section class="card-bg p-4 lg:p-12 overflow-x-hidden rounded-3xl">
-      <a href="experts.html?lang=th" class="back-link mb-6"><i class="fas fa-arrow-left"></i> กลับ</a>
+    <section class="card-bg p-4 lg:p-12 overflow-hidden rounded-3xl relative">
+      <div class="glow-orb glow-orb-gold w-64 h-64 -top-10 left-[10%] animate-drift"></div>
+      <div class="glow-orb glow-orb-plum w-64 h-64 -bottom-10 right-[10%] animate-drift-slow"></div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+      <a href="experts.html?lang=th" class="back-link mb-6 relative"><i class="fas fa-arrow-left"></i> กลับ</a>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative">
 
         <!-- Image -->
-        <div class="flex justify-center reveal-scale">
+        <div class="flex justify-center reveal-scale relative">
+          <div class="hero-corner hero-corner-tl" style="border-color: rgba(212,184,106,0.35);"></div>
+          <div class="hero-corner hero-corner-br" style="border-color: rgba(212,184,106,0.35);"></div>
           <div class="framed-image w-full max-w-md">
             <img id="person-img" src="images/placeholder.jpg" alt="Person" class="w-full h-auto object-cover" />
           </div>
@@ -102,7 +107,8 @@
         <!-- Detail -->
         <div class="flex flex-col justify-center reveal">
           <p class="eyebrow">Profile</p>
-          <h1 id="person-name" class="font-bold text-3xl lg:text-4xl text-main mb-6">Loading...</h1>
+          <h1 id="person-name" class="font-bold text-3xl lg:text-4xl text-main mb-3">Loading...</h1>
+          <div class="w-16 h-[3px] mb-6" style="background: linear-gradient(90deg, var(--accent-dark), var(--accent)); border-radius:999px;"></div>
           <div id="person-bio" class="prose-fofa">
             <p class="text-lg text-muted italic">Loading biography...</p>
           </div>
@@ -129,12 +135,12 @@
       <div>
         <h2 class="font-bold" style="color:var(--text-main); font-size:1.5rem; margin-bottom:3rem;">Menu</h2>
         <ul class="space-y-2">
-          <li><a href="news.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">ข่าวสารและกิจกรรม</a></li>
-          <li><a href="experts.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">ผู้ทรงคุณวุฒิ</a></li>
-          <li><a href="peer-review.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">ผู้ทรงคุณวุฒิพิจารณาผลงาน</a></li>
-          <li><a href="exhibition.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">นิทรรศการ FOFAGallery</a></li>
-          <li><a href="submission.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">สมัครส่งผลงาน</a></li>
-          <li><a href="about.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">เกี่ยวกับเรา</a></li>
+          <li><a id="footer-news" href="news.html?lang=th" class="footer-link">ข่าวสารและกิจกรรม</a></li>
+          <li><a id="footer-experts" href="experts.html?lang=th" class="footer-link">ผู้ทรงคุณวุฒิ</a></li>
+          <li><a id="footer-peer" href="peer-review.html?lang=th" class="footer-link">ผู้ทรงคุณวุฒิพิจารณาผลงาน</a></li>
+          <li><a id="footer-exhibition" href="exhibition.html?lang=th" class="footer-link">นิทรรศการ FOFA Gallery</a></li>
+          <li><a id="footer-submission" href="submission.html?lang=th" class="footer-link">สมัครส่งผลงาน</a></li>
+          <li><a id="footer-about" href="about.html?lang=th" class="footer-link">เกี่ยวกับเรา</a></li>
         </ul>
       </div>
       <div>

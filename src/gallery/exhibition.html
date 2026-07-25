@@ -29,6 +29,116 @@
     .animate-float { animation: float 6s ease-in-out infinite; }
     .animate-float-slow { animation: floatSlow 8s ease-in-out infinite; }
     .animate-float-fast { animation: floatFast 4s ease-in-out infinite; }
+
+    /* ---- Exhibition-only "gallery wall" art direction ---- */
+    .exhibition-serif {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+    }
+    .exhibition-plaque {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: .8rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(212,184,106,0.35);
+      padding: .4rem 1.1rem;
+      border-radius: 999px;
+      margin-bottom: 1.1rem;
+    }
+    .exhibition-plaque i { font-size: .65rem; }
+
+    .exhibition-wall {
+      position: relative;
+      background:
+        radial-gradient(ellipse at 15% 15%, rgba(212,184,106,0.055), transparent 55%),
+        radial-gradient(ellipse at 85% 75%, rgba(164,102,58,0.06), transparent 55%),
+        var(--card-bg);
+    }
+    .exhibition-wall::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url('images/bg-pattern.jpg');
+      background-size: cover;
+      opacity: .05;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+
+    .round-tab {
+      position: relative;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--muted);
+      padding: .35rem .2rem;
+      letter-spacing: .01em;
+      background: none;
+      transition: color .3s ease;
+    }
+    .round-tab::after {
+      content: '';
+      position: absolute; left: 0; bottom: -4px;
+      width: 100%; height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform .4s ease;
+    }
+    .round-tab.active { color: var(--accent); }
+    .round-tab.active::after { transform: scaleX(1); }
+    .round-divider { width: 1px; height: 1.5rem; background: rgba(212,184,106,0.25); }
+
+    /* Framed print on a museum mat, set against the dark wall */
+    .artwork-card {
+      background: #f4efe4;
+      padding: 12px 12px 0;
+      border-radius: 2px;
+      box-shadow: 0 25px 45px -20px rgba(0,0,0,0.65);
+      transition: transform .5s cubic-bezier(.16,.84,.44,1), box-shadow .5s ease;
+    }
+    .artwork-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 32px 55px -18px rgba(0,0,0,0.75);
+    }
+    .artwork-card .frame-img { overflow: hidden; background: #000; }
+    .artwork-card .frame-img img { display: block; width: 100%; transition: transform .7s ease; }
+    .artwork-card:hover .frame-img img { transform: scale(1.05); }
+    .artwork-card .placard {
+      padding: .9rem .5rem 1.1rem;
+      text-align: center;
+      border-top: 1px solid rgba(27,11,24,0.1);
+      margin-top: .75rem;
+    }
+    .artwork-card .placard .artwork-index {
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #a47d3a;
+      margin-bottom: .3rem;
+    }
+    .artwork-card .placard .artwork-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 700;
+      color: #1b0b18;
+      font-size: 1.05rem;
+      margin-bottom: .25rem;
+    }
+    .artwork-card .placard .artwork-desc {
+      color: #4a4238;
+      font-size: .85rem;
+      margin-bottom: .35rem;
+    }
+    .artwork-card .placard .artwork-artist {
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .7rem;
+      color: #6b5a3f;
+    }
   </style>
   <script data-goatcounter="https://fofacounter.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -117,20 +227,20 @@
         <img src="images/bg2.jpg" class="absolute top-10 right-12 w-28 h-28 object-cover rounded-lg opacity-80 animate-float-slow shadow-lg border border-white/10" />
         <img src="images/bg3.jpg" class="absolute bottom-10 left-16 w-20 h-20 object-cover rounded-lg opacity-70 animate-float-fast shadow-lg border border-white/10" />
         <img src="images/bg4.jpeg" class="absolute bottom-8 right-20 w-24 h-24 object-cover rounded-lg opacity-75 animate-float shadow-lg border border-white/10" />
-        <p class="eyebrow relative">FOFA Gallery Exhibition</p>
-        <h1 class="relative text-4xl lg:text-6xl font-bold mb-4 animate-slideUp text-gradient-gold">Find Inspiration Wherever You Are</h1>
-        <p id="exhibition-year-label" class="relative text-2xl lg:text-3xl text-muted mb-4 animate-slideUp">Fofa Gallery</p>
+        <div class="exhibition-plaque relative"><i class="fas fa-compass-drafting"></i> Now Showing</div>
+        <h1 class="exhibition-serif relative text-4xl lg:text-6xl font-bold mb-4 animate-slideUp text-gradient-gold">Find Inspiration Wherever You Are</h1>
+        <p id="exhibition-year-label" class="exhibition-serif relative text-2xl lg:text-3xl text-muted mb-4 animate-slideUp">Fofa Gallery</p>
       </div>
 
       <!-- Round Selector + Artworks -->
-      <div class="card-bg p-4 lg:p-5 overflow-hidden text-center relative mt-8 rounded-3xl">
-        <div class="glow-orb glow-orb-gold w-56 h-56 top-0 right-0 opacity-30"></div>
-        <div class="flex gap-3 justify-center mb-8 mt-8 relative reveal">
-          <button onclick="showRound(1)" id="btn1" class="px-6 py-2.5 rounded-full btn-round text-sm font-semibold">รอบที่ 1</button>
-          <button onclick="showRound(2)" id="btn2" class="px-6 py-2.5 rounded-full btn-round text-sm font-semibold text-main">รอบที่ 2</button>
+      <div class="exhibition-wall p-4 lg:p-5 overflow-hidden text-center relative mt-8 rounded-3xl">
+        <div class="flex items-center gap-5 justify-center mb-10 mt-10 relative reveal">
+          <button onclick="showRound(1)" id="btn1" class="round-tab active">รอบที่ 1</button>
+          <span class="round-divider"></span>
+          <button onclick="showRound(2)" id="btn2" class="round-tab">รอบที่ 2</button>
         </div>
 
-        <div id="round-content" class="columns-1 sm:columns-2 lg:columns-3 gap-5 px-4 lg:px-12 mb-16 space-y-5 transition-all duration-500 relative">
+        <div id="round-content" class="columns-1 sm:columns-2 lg:columns-3 gap-6 px-4 lg:px-12 mb-16 space-y-6 transition-all duration-500 relative">
           <p class="text-muted">Loading artworks...</p>
         </div>
       </div>
@@ -154,12 +264,12 @@
       <div>
         <h2 class="font-bold" style="color:var(--text-main); font-size:1.5rem; margin-bottom:3rem;">Menu</h2>
         <ul class="space-y-2">
-          <li><a href="news.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">ข่าวสารและกิจกรรม</a></li>
-          <li><a href="experts.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">ผู้ทรงคุณวุฒิ</a></li>
-          <li><a href="peer-review.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">ผู้ทรงคุณวุฒิพิจารณาผลงาน</a></li>
-          <li><a href="exhibition.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">นิทรรศการ FOFAGallery</a></li>
-          <li><a href="submission.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">สมัครส่งผลงาน</a></li>
-          <li><a href="about.html?lang=th" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';">เกี่ยวกับเรา</a></li>
+          <li><a id="footer-news" href="news.html?lang=th" class="footer-link">ข่าวสารและกิจกรรม</a></li>
+          <li><a id="footer-experts" href="experts.html?lang=th" class="footer-link">ผู้ทรงคุณวุฒิ</a></li>
+          <li><a id="footer-peer" href="peer-review.html?lang=th" class="footer-link">ผู้ทรงคุณวุฒิพิจารณาผลงาน</a></li>
+          <li><a id="footer-exhibition" href="exhibition.html?lang=th" class="footer-link">นิทรรศการ FOFA Gallery</a></li>
+          <li><a id="footer-submission" href="submission.html?lang=th" class="footer-link">สมัครส่งผลงาน</a></li>
+          <li><a id="footer-about" href="about.html?lang=th" class="footer-link">เกี่ยวกับเรา</a></li>
         </ul>
       </div>
       <div>
@@ -205,7 +315,7 @@
       document.querySelectorAll('.artwork').forEach(el => {
         el.style.display = el.classList.contains('round-' + round) ? 'block' : 'none';
       });
-      document.querySelectorAll('.btn-round').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.round-tab').forEach(btn => btn.classList.remove('active'));
       document.getElementById('btn' + round).classList.add('active');
     }
 
@@ -216,14 +326,15 @@
         return;
       }
       container.innerHTML = artworks.map((art, i) => `
-        <div class="artwork round-${art.round || 1} gallery-card reveal break-inside-avoid mb-5 text-left" style="transition-delay:${(i % 6) * 90}ms">
-          <div class="card-img-wrap">
+        <div class="artwork round-${art.round || 1} artwork-card reveal break-inside-avoid mb-6" style="transition-delay:${(i % 6) * 90}ms">
+          <div class="frame-img">
             <img src="${getImageUrl(art)}" class="w-full object-cover" />
           </div>
-          <div class="card-body">
-            <h3 class="font-bold text-xl mb-1">${art.title || "Untitled"}</h3>
-            <p class="mb-2">${art.description || ""}</p>
-            <p class="text-sm text-accent">Artist: ${art.artist || ""}</p>
+          <div class="placard">
+            <div class="artwork-index">No. ${String(i + 1).padStart(2, '0')} · รอบที่ ${art.round || 1}</div>
+            <div class="artwork-title">${art.title || "Untitled"}</div>
+            ${art.description ? `<div class="artwork-desc">${art.description}</div>` : ""}
+            <div class="artwork-artist">${art.artist || ""}</div>
           </div>
         </div>
       `).join("");

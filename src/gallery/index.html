@@ -110,16 +110,37 @@
     <!-- ===================== END NAVBAR ===================== -->
 
     <!-- Hero Section -->
-    <div class="relative w-full h-[560px] overflow-hidden max-w-full pt-[60px] lg:pt-0">
+    <div class="hero-stage relative w-full h-[640px] overflow-hidden max-w-full pt-[60px] lg:pt-0">
       <img src="images/hero-banner.jpg" alt="Fofa Gallery Hero" class="absolute inset-0 w-full h-full object-cover opacity-90 animate-fadeIn scale-105" />
-      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(12,10,12,0.35) 0%, rgba(12,10,12,0.55) 55%, var(--bg-center) 100%);"></div>
+      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(12,10,12,0.4) 0%, rgba(12,10,12,0.55) 55%, var(--bg-center) 100%);"></div>
+      <div class="absolute inset-0" style="background: radial-gradient(ellipse at center, transparent 30%, rgba(12,10,12,0.55) 100%);"></div>
+
       <div class="glow-orb glow-orb-gold w-72 h-72 top-10 left-[10%] animate-drift"></div>
       <div class="glow-orb glow-orb-plum w-96 h-96 bottom-0 right-[8%] animate-drift-slow"></div>
+
+      <!-- Corner frame accents -->
+      <div class="hero-corner hero-corner-tl"></div>
+      <div class="hero-corner hero-corner-br"></div>
+
+      <!-- Floating artwork thumbnails -->
+      <img src="images/bg1.jpg" class="hero-float hidden lg:block w-20 h-20 top-24 left-[6%] -rotate-6 animate-float" />
+      <img src="images/bg2.jpg" class="hero-float hidden lg:block w-24 h-24 top-16 right-[9%] rotate-6 animate-float-slow" />
+      <img src="images/bg3.jpg" class="hero-float hidden lg:block w-16 h-16 bottom-28 left-[13%] rotate-3 animate-float-fast" />
+      <img src="images/bg4.jpeg" class="hero-float hidden lg:block w-20 h-20 bottom-20 right-[14%] -rotate-3 animate-float" />
+
       <div class="absolute inset-0 flex flex-col items-center justify-center">
         <div class="text-center text-white px-4 animate-slideUp relative z-10">
-          <p class="eyebrow">FOFA Gallery · International Art Festival</p>
-          <h1 class="text-4xl lg:text-6xl font-bold mb-4 text-gradient-gold">Welcome to FOFA Gallery</h1>
-          <p class="text-xl lg:text-2xl text-muted-soft">Where Art Meets Innovation</p>
+          <p class="eyebrow flex items-center justify-center gap-3">
+            <span class="hero-eyebrow-line"></span>
+            FOFA Gallery · International Art Festival
+            <span class="hero-eyebrow-line"></span>
+          </p>
+          <h1 class="text-4xl lg:text-7xl font-bold mb-4 text-gradient-gold">Welcome to FOFA Gallery</h1>
+          <p class="text-xl lg:text-2xl text-muted-soft mb-9">Where Art Meets Innovation</p>
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <a href="exhibition.html?year=2025&lang=th" class="btn-gradient"><i class="fas fa-images"></i> ชมนิทรรศการ</a>
+            <a href="news.html?lang=th" class="btn-outline-accent"><i class="fas fa-bell"></i> ข่าวสารล่าสุด</a>
+          </div>
         </div>
         <div class="absolute bottom-6 animate-bounce-soft text-accent text-2xl">
           <i class="fas fa-chevron-down"></i>
@@ -127,39 +148,53 @@
       </div>
     </div>
 
-    <!-- News Section -->
+    <!-- Updates Section (News + Events, tabbed together) -->
     <div class="card-bg p-4 lg:p-12 overflow-hidden relative">
       <div class="glow-orb glow-orb-gold w-64 h-64 -top-10 right-0 opacity-40"></div>
-      <div class="section-head reveal relative">
-        <p class="eyebrow">Latest Updates</p>
-        <h2 class="font-bold text-white text-2xl lg:text-3xl mb-5">
-          ข่าวสารล่าสุด
-        </h2>
-        <div class="w-48 h-1 section-underline mb-10"></div>
-      </div>
+      <div class="glow-orb glow-orb-plum w-64 h-64 -bottom-10 left-0 opacity-30"></div>
 
-      <div class="relative swiper-mask overflow-hidden py-6 lg:py-8">
-        <div class="swiper myNewsSwiper overflow-visible">
-          <div id="news-container" class="swiper-wrapper overflow-visible"></div>
-          <!-- Arrows -->
-          <div class="swiper-button-next !z-[50]"></div>
-          <div class="swiper-button-prev !z-[50]"></div>
+      <div class="section-head reveal relative flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+        <div>
+          <p class="eyebrow">Stay In The Loop</p>
+          <h2 class="font-bold text-white text-2xl lg:text-3xl">ข่าวสารและกิจกรรม</h2>
+          <div class="w-48 h-1 section-underline mt-5 mb-0"></div>
+        </div>
+
+        <div class="flex gap-2 relative z-10">
+          <button onclick="showUpdatesTab('news')" id="tab-news" class="update-tab active">
+            <i class="fas fa-newspaper"></i> ข่าวสารล่าสุด
+          </button>
+          <button onclick="showUpdatesTab('events')" id="tab-events" class="update-tab">
+            <i class="fas fa-calendar-days"></i> กิจกรรมใหม่
+          </button>
         </div>
       </div>
-    </div>
 
-    <!-- Events Section -->
-    <div class="card-bg p-4 lg:p-12 overflow-hidden relative">
-      <div class="glow-orb glow-orb-plum w-64 h-64 -bottom-10 left-0 opacity-40"></div>
-      <div class="section-head reveal relative">
-        <p class="eyebrow">Don't Miss Out</p>
-        <h2 class="font-bold text-white text-2xl lg:text-3xl mb-5">
-          กิจกรรมใหม่
-        </h2>
-        <div class="w-48 h-1 section-underline mb-10"></div>
+      <!-- News panel -->
+      <div id="panel-news" class="update-panel">
+        <div class="relative swiper-mask overflow-hidden py-6 lg:py-8">
+          <div class="swiper myNewsSwiper overflow-visible">
+            <div id="news-container" class="swiper-wrapper overflow-visible"></div>
+            <!-- Arrows -->
+            <div class="swiper-button-next !z-[50]"></div>
+            <div class="swiper-button-prev !z-[50]"></div>
+          </div>
+        </div>
       </div>
-      <div id="events-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative"></div>
+
+      <!-- Events panel -->
+      <div id="panel-events" class="update-panel hidden">
+        <div id="events-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative"></div>
+      </div>
     </div>
+    <script>
+      function showUpdatesTab(tab) {
+        document.getElementById('panel-news').classList.toggle('hidden', tab !== 'news');
+        document.getElementById('panel-events').classList.toggle('hidden', tab !== 'events');
+        document.getElementById('tab-news').classList.toggle('active', tab === 'news');
+        document.getElementById('tab-events').classList.toggle('active', tab === 'events');
+      }
+    </script>
 
   </div>
   <!-- ===================== FOOTER ===================== -->
@@ -182,12 +217,12 @@
       <div>
         <h2 class="font-bold" style="color:var(--text-main); font-size:1.5rem; margin-bottom:3rem;">Menu</h2>
         <ul class="space-y-2">
-          <li><a href="news.html?lang=th" class="relative transition group" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';"><span class="relative">ข่าวสารและกิจกรรม<span class="absolute left-1/2 -bottom-1 w-0 h-[2px]" style="background: linear-gradient(90deg,var(--accent-dark),var(--accent));"></span></span></a></li>
-          <li><a href="experts.html?lang=th" class="relative transition group" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';"><span class="relative">ผู้ทรงคุณวุฒิ<span class="absolute left-1/2 -bottom-1 w-0 h-[2px]" style="background: linear-gradient(90deg,var(--accent-dark),var(--accent));"></span></span></a></li>
-          <li><a href="peer-review.html?lang=th" class="relative transition group" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';"><span class="relative">ผู้ทรงคุณวุฒิพิจารณาผลงาน<span class="absolute left-1/2 -bottom-1 w-0 h-[2px]" style="background: linear-gradient(90deg,var(--accent-dark),var(--accent));"></span></span></a></li>
-          <li><a href="exhibition.html?lang=th" class="relative transition group" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';"><span class="relative">นิทรรศการ FOFAGallery<span class="absolute left-1/2 -bottom-1 w-0 h-[2px]" style="background: linear-gradient(90deg,var(--accent-dark),var(--accent));"></span></span></a></li>
-          <li><a href="submission.html?lang=th" class="relative transition group" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';"><span class="relative">สมัครส่งผลงาน<span class="absolute left-1/2 -bottom-1 w-0 h-[2px]" style="background: linear-gradient(90deg,var(--accent-dark),var(--accent));"></span></span></a></li>
-          <li><a href="about.html?lang=th" class="relative transition group" style="color:var(--muted);" onmouseover="this.style.color='var(--accent)';" onmouseout="this.style.color='var(--muted)';"><span class="relative">เกี่ยวกับเรา<span class="absolute left-1/2 -bottom-1 w-0 h-[2px]" style="background: linear-gradient(90deg,var(--accent-dark),var(--accent));"></span></span></a></li>
+          <li><a id="footer-news" href="news.html?lang=th" class="footer-link">ข่าวสารและกิจกรรม</a></li>
+          <li><a id="footer-experts" href="experts.html?lang=th" class="footer-link">ผู้ทรงคุณวุฒิ</a></li>
+          <li><a id="footer-peer" href="peer-review.html?lang=th" class="footer-link">ผู้ทรงคุณวุฒิพิจารณาผลงาน</a></li>
+          <li><a id="footer-exhibition" href="exhibition.html?lang=th" class="footer-link">นิทรรศการ FOFA Gallery</a></li>
+          <li><a id="footer-submission" href="submission.html?lang=th" class="footer-link">สมัครส่งผลงาน</a></li>
+          <li><a id="footer-about" href="about.html?lang=th" class="footer-link">เกี่ยวกับเรา</a></li>
         </ul>
       </div>
 

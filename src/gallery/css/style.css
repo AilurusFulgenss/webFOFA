@@ -594,7 +594,7 @@ body::before {
   position: relative;
   overflow: hidden;
   border-radius: 1.75rem;
-  padding: 4rem 1.5rem 3.5rem;
+  padding: 2.75rem 1.5rem 2.25rem;
   text-align: center;
   background: linear-gradient(160deg, rgba(212,184,106,0.09), transparent 65%), var(--card-bg);
   border: 1px solid rgba(212,184,106,0.14);
@@ -605,7 +605,7 @@ body::before {
   font-size: clamp(2.1rem, 4.5vw, 3.25rem);
   font-weight: 700;
   color: var(--text-main);
-  margin-bottom: .85rem;
+  margin-bottom: .65rem;
   line-height: 1.15;
 }
 .page-hero p.subtitle {
@@ -614,6 +614,7 @@ body::before {
   max-width: 42rem;
   margin: 0 auto;
 }
+.page-hero + * { margin-top: 1.25rem !important; }
 
 /* ---- Gallery / content cards ---- */
 .gallery-card {
@@ -777,6 +778,144 @@ body::before {
 /* ---- Round selector active glow ---- */
 .btn-round.active { box-shadow: 0 10px 24px -8px rgba(212,184,106,0.45); }
 
+/* =====================================================================
+   NAVBAR POLISH — refines visuals only; menu items/structure unchanged
+   ===================================================================== */
+.bg-navbar {
+  background: linear-gradient(180deg, rgba(20,17,15,0.94), rgba(16,13,12,0.82)) !important;
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border-bottom: 1px solid rgba(212,184,106,0.18) !important;
+  box-shadow: 0 12px 32px -16px rgba(0,0,0,0.6);
+}
+
+.nav-link {
+  font-weight: 500;
+  letter-spacing: .01em;
+  border-radius: .5rem;
+}
+
+.nav-link::after {
+  height: 2px;
+  border-radius: 999px;
+}
+
+.nav-active {
+  text-shadow: 0 0 20px rgba(212,184,106,0.4);
+}
+
+#nav-exhibition, #langButton {
+  border-radius: .6rem;
+  transition: background .3s ease, color .3s ease;
+}
+#nav-exhibition:hover, #langButton:hover {
+  background: rgba(212,184,106,0.08);
+  color: var(--text-main);
+}
+
+#hamburgerBtn, #closeMenuBtn {
+  transition: color .3s ease, transform .3s ease;
+}
+#hamburgerBtn:hover, #closeMenuBtn:hover {
+  color: var(--accent);
+  transform: scale(1.08);
+}
+
+.dropdown {
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 40px -16px rgba(0,0,0,0.6);
+}
+
+/* =====================================================================
+   HOME HERO — corner frame, floating art thumbnails, eyebrow flanking lines
+   ===================================================================== */
+.hero-corner {
+  position: absolute;
+  width: 90px; height: 90px;
+  border: 1.5px solid rgba(212,184,106,0.5);
+  z-index: 2;
+  pointer-events: none;
+}
+.hero-corner-tl { top: 28px; left: 28px; border-right: none; border-bottom: none; }
+.hero-corner-br { bottom: 28px; right: 28px; border-left: none; border-top: none; }
+@media (max-width: 1023px) { .hero-corner { display: none; } }
+
+.hero-float {
+  position: absolute;
+  object-fit: cover;
+  border-radius: .6rem;
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 14px 30px -10px rgba(0,0,0,0.6);
+  opacity: .85;
+  z-index: 1;
+}
+
+.hero-eyebrow-line {
+  display: inline-block;
+  width: 2rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent));
+}
+.eyebrow .hero-eyebrow-line:last-child {
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+/* ---- Updates section tab switcher (home page: News / Events) ---- */
+.update-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .65rem 1.4rem;
+  border-radius: 999px;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--muted);
+  border: 1px solid rgba(212,184,106,0.18);
+  transition: background .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease;
+  white-space: nowrap;
+}
+.update-tab:hover { color: var(--text-main); border-color: rgba(212,184,106,0.4); }
+.update-tab.active {
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  color: #1b0b18;
+  border-color: transparent;
+  box-shadow: 0 10px 24px -8px rgba(212,184,106,0.45);
+}
+.update-panel { animation: fadeIn .45s ease; }
+
+/* ---- Article detail pages (news-detail / events-detail) ---- */
+.article-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+  margin-top: .5rem;
+}
+.article-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.article-cover-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 40%, var(--card-bg) 100%);
+}
+@media (max-width: 640px) { .article-cover { aspect-ratio: 4 / 3; } }
+
+/* ---- Footer nav links (language-aware, animated underline) ---- */
+.footer-link {
+  position: relative;
+  display: inline-block;
+  color: var(--muted);
+  transition: color .3s ease;
+}
+.footer-link::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -3px;
+  width: 0; height: 1px;
+  background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+  transition: width .3s ease;
+}
+.footer-link:hover { color: var(--accent); }
+.footer-link:hover::after { width: 100%; }
+
 /* ---- Person card (used inside Swiper coverflow — no translateY hover,
    since Swiper already drives transform for 3D positioning) ---- */
 .person-card {
@@ -792,3 +931,22 @@ body::before {
 }
 .person-card img { transition: transform .6s cubic-bezier(.16,.84,.44,1); }
 .person-card:hover img { transform: scale(1.06); }
+
+.person-card-ring {
+  padding: 4px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  transition: transform .5s cubic-bezier(.16,.84,.44,1);
+}
+.person-card:hover .person-card-ring { transform: rotate(4deg) scale(1.03); }
+.person-card-ring img {
+  display: block;
+  border: 3px solid var(--card-bg);
+  border-radius: 999px;
+}
+.person-card-divider {
+  width: 2.25rem; height: 2px;
+  margin: .85rem auto;
+  background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+  border-radius: 999px;
+}
