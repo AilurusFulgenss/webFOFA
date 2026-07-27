@@ -183,9 +183,43 @@ function observeReveals(root) {
 window.observeReveals = observeReveals;
 
 /* =========================
+เมนู Exhibition แบบไดนามิค (ดึงปีจาก API)
+========================= */
+const EXHIBITION_STRAPI_URL = "https://healing-deer-4066e16ac3.strapiapp.com";
+
+async function loadExhibitionYears() {
+  const desktopMenus = document.querySelectorAll('#exhibition-years-desktop');
+  const mobileMenus = document.querySelectorAll('#exhibition-years-mobile');
+  if (!desktopMenus.length && !mobileMenus.length) return;
+
+  try {
+    const lang = localStorage.getItem('lang') || 'th';
+    const res = await fetch(`${EXHIBITION_STRAPI_URL}/api/artworks?locale=${lang}&fields[0]=year&pagination[pageSize]=100`);
+    const data = await res.json();
+    const years = [...new Set((data.data || []).map(item => item.year).filter(Boolean))]
+      .sort((a, b) => b - a);
+
+    if (!years.length) return;
+
+    const desktopHtml = years.map(year =>
+      `<a href="exhibition?year=${year}&lang=th" class="block px-4 py-2 text-main hover:bg-accent">Fofa Gallery ${year}</a>`
+    ).join("");
+    const mobileHtml = years.map(year =>
+      `<a href="exhibition?year=${year}&lang=th" class="block text-white py-3 px-10">Fofa Gallery ${year}</a>`
+    ).join("");
+
+    desktopMenus.forEach(el => el.innerHTML = desktopHtml);
+    mobileMenus.forEach(el => el.innerHTML = mobileHtml);
+  } catch (err) {
+    console.error("Failed to load exhibition years:", err);
+  }
+}
+
+/* =========================
 เรียกใช้เมื่อ DOM โหลดเสร็จ
 ========================= */
 document.addEventListener("DOMContentLoaded", () => {
   initNavigation();
   observeReveals();
+  loadExhibitionYears();
 });
