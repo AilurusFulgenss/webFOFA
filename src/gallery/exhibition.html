@@ -171,20 +171,17 @@
     }
     .artwork-modal {
       position: relative;
-      width: 100%; max-width: 980px; max-height: 88vh;
-      display: grid;
-      grid-template-columns: 1fr;
+      width: 100%; max-width: 900px; max-height: 90vh;
+      display: flex;
+      flex-direction: column;
       background: linear-gradient(155deg, #16101a 0%, #0f1214 65%, #150d13 100%);
       border: 1px solid rgba(212,184,106,0.25);
       border-radius: 1.5rem;
-      overflow: hidden;
+      overflow-y: auto;
       box-shadow: 0 0 0 1px rgba(212,184,106,0.06), 0 40px 90px -20px rgba(0,0,0,0.85), 0 0 60px -10px rgba(212,184,106,0.12);
       transform: scale(.92) translateY(24px);
       opacity: 0;
       transition: transform .55s cubic-bezier(.16,.84,.44,1), opacity .5s ease;
-    }
-    @media (min-width: 800px) {
-      .artwork-modal { grid-template-columns: 1.05fr 1fr; }
     }
     .artwork-modal-overlay.active .artwork-modal {
       transform: scale(1) translateY(0);
@@ -192,25 +189,24 @@
     }
     .artwork-modal-image {
       position: relative;
-      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       background: #000;
-      min-height: 260px;
-      max-height: 40vh;
-    }
-    @media (min-width: 800px) {
-      .artwork-modal-image { max-height: 88vh; }
+      flex-shrink: 0;
     }
     .artwork-modal-image::after {
       content: '';
       position: absolute; inset: 0;
-      box-shadow: inset 0 0 0 1px rgba(212,184,106,0.18), inset 0 -60px 60px -40px rgba(0,0,0,0.6);
+      box-shadow: inset 0 0 0 1px rgba(212,184,106,0.18);
       pointer-events: none;
     }
     .artwork-modal-image img {
-      width: 100%; height: 100%;
-      object-fit: cover;
       display: block;
-      transform: scale(1.08);
+      width: auto; height: auto;
+      max-width: 100%;
+      max-height: 60vh;
+      transform: scale(1.04);
       opacity: 0;
       transition: transform .9s cubic-bezier(.16,.84,.44,1), opacity .6s ease;
     }
@@ -220,14 +216,9 @@
     }
     .artwork-modal-details {
       position: relative;
-      min-height: 0;
-      max-height: 46vh;
       padding: 2.2rem 2rem 1.6rem;
       display: flex;
       flex-direction: column;
-    }
-    @media (min-width: 800px) {
-      .artwork-modal-details { max-height: 88vh; }
     }
     .artwork-modal-header { flex-shrink: 0; }
     .artwork-modal-scroll {
@@ -314,6 +305,104 @@
       border-color: var(--accent);
     }
     body.modal-open { overflow: hidden; }
+
+    /* ---- Hero fan carousel ---- */
+    .hero-carousel { background: #0c0a0d; }
+    .hero-track {
+      position: relative;
+      height: 540px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    @media (max-width: 640px) {
+      .hero-track { height: 400px; }
+    }
+    .hero-slide {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 280px; height: 480px;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #000;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.65);
+      transition: transform .6s cubic-bezier(.16,.84,.44,1), opacity .6s ease;
+    }
+    @media (max-width: 640px) {
+      .hero-slide { width: 190px; height: 330px; }
+    }
+    .hero-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-slide::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.15) 45%, transparent 70%);
+      opacity: 0;
+      transition: opacity .4s ease;
+    }
+    .hero-slide.is-center::after { opacity: 1; }
+    .hero-slide-tag {
+      position: absolute; top: .9rem; left: .9rem; z-index: 1;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: .7rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #f4efe4;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(212,184,106,0.4);
+      padding: .3rem .7rem;
+      border-radius: 999px;
+      opacity: 0;
+      transition: opacity .5s ease .1s;
+    }
+    .hero-slide.is-center .hero-slide-tag { opacity: 1; }
+    .hero-slide-caption {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+      padding: 0 1.3rem 1.5rem;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .5s ease .12s, transform .5s ease .12s;
+      pointer-events: none;
+    }
+    .hero-slide.is-center .hero-slide-caption { opacity: 1; transform: translateY(0); }
+    .hero-slide-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 700;
+      color: #fff;
+      font-size: 1.15rem;
+      line-height: 1.3;
+    }
+    .hero-slide-artist {
+      color: rgba(244,239,228,0.8);
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-top: .35rem;
+    }
+    .hero-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 42px; height: 42px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 20;
+      transition: background .3s ease, border-color .3s ease;
+    }
+    .hero-arrow:hover { background: rgba(212,184,106,0.25); border-color: var(--accent); }
+    .hero-arrow-left { left: 1rem; }
+    .hero-arrow-right { right: 1rem; }
+    @media (max-width: 640px) {
+      .hero-arrow { width: 34px; height: 34px; }
+      .hero-arrow-left { left: .4rem; }
+      .hero-arrow-right { right: .4rem; }
+    }
+    .hero-dots { display: flex; justify-content: center; gap: .5rem; padding: 1.1rem 0 2rem; position: relative; z-index: 10; }
+    .hero-dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.3); transition: all .3s ease; cursor: pointer; }
+    .hero-dot.active { background: var(--accent); width: 22px; }
   </style>
   <script data-goatcounter="https://fofacounter.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -392,19 +481,25 @@
       </div>
       <!-- ===================== END NAVBAR ===================== -->
 
-      <!-- Hero Banner -->
-      <div class="relative w-full h-[500px] flex flex-col items-center justify-center text-center overflow-hidden card-bg rounded-b-3xl">
-        <div class="absolute inset-0 bg-cover bg-center opacity-40" style="background-image: url('images/BG.jpg');"></div>
-        <div class="absolute inset-0" style="background: radial-gradient(circle at center, transparent 0%, var(--bg-overlay) 75%);"></div>
+      <!-- Hero Banner (fan carousel) -->
+      <div id="hero-carousel" class="hero-carousel relative w-full overflow-hidden rounded-b-3xl" onmouseenter="stopHeroAutoplay()" onmouseleave="startHeroAutoplay()">
+        <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('images/BG.jpg'); filter: blur(6px);"></div>
+        <div class="absolute inset-0" style="background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.75) 78%);"></div>
         <div class="glow-orb glow-orb-gold w-72 h-72 top-0 left-[15%] animate-drift"></div>
         <div class="glow-orb glow-orb-plum w-80 h-80 bottom-0 right-[12%] animate-drift-slow"></div>
-        <img src="images/bg1.jpg" class="absolute top-4 left-10 w-24 h-24 object-cover rounded-lg opacity-80 animate-float shadow-lg border border-white/10" />
-        <img src="images/bg2.jpg" class="absolute top-10 right-12 w-28 h-28 object-cover rounded-lg opacity-80 animate-float-slow shadow-lg border border-white/10" />
-        <img src="images/bg3.jpg" class="absolute bottom-10 left-16 w-20 h-20 object-cover rounded-lg opacity-70 animate-float-fast shadow-lg border border-white/10" />
-        <img src="images/bg4.jpeg" class="absolute bottom-8 right-20 w-24 h-24 object-cover rounded-lg opacity-75 animate-float shadow-lg border border-white/10" />
-        <div class="exhibition-plaque relative"><i class="fas fa-compass-drafting"></i> Now Showing</div>
-        <h1 class="exhibition-serif relative text-4xl lg:text-6xl font-bold mb-4 animate-slideUp text-gradient-gold">Find Inspiration Wherever You Are</h1>
-        <p id="exhibition-year-label" class="exhibition-serif relative text-2xl lg:text-3xl text-muted mb-4 animate-slideUp">Fofa Gallery</p>
+
+        <div class="relative z-10 text-center px-4 pt-10 pb-6">
+          <p id="exhibition-year-label" class="exhibition-serif text-2xl lg:text-3xl text-muted">Fofa Gallery</p>
+        </div>
+
+        <div id="hero-track" class="hero-track relative z-10">
+          <p class="text-muted">Loading artworks...</p>
+        </div>
+
+        <button id="hero-prev" class="hero-arrow hero-arrow-left" onclick="heroPrev()" aria-label="Previous artwork"><i class="fas fa-chevron-left"></i></button>
+        <button id="hero-next" class="hero-arrow hero-arrow-right" onclick="heroNext()" aria-label="Next artwork"><i class="fas fa-chevron-right"></i></button>
+
+        <div id="hero-dots" class="hero-dots"></div>
       </div>
 
       <!-- Round Selector + Artworks -->
@@ -576,6 +671,97 @@
     document.getElementById("modal-scroll").addEventListener("scroll", updateModalFade);
     window.addEventListener("resize", updateModalFade);
 
+    /* ---- Hero fan carousel ---- */
+    let heroArtworks = [];
+    let heroCurrent = 0;
+    let heroTimer = null;
+
+    function buildHeroSlides(artworks) {
+      heroArtworks = artworks.slice(0, 7);
+      const track = document.getElementById("hero-track");
+      const dotsWrap = document.getElementById("hero-dots");
+
+      if (!heroArtworks.length) {
+        track.innerHTML = "<p class='text-muted'>No artworks available.</p>";
+        dotsWrap.innerHTML = "";
+        return;
+      }
+
+      track.innerHTML = heroArtworks.map((art, i) => `
+        <div class="hero-slide" data-index="${i}" onclick="heroGoTo(${i})">
+          <img src="${getLargeImageUrl(art)}" alt="${art.title || 'Untitled'}" />
+          <div class="hero-slide-tag">${art.round ? 'รอบที่ ' + art.round : ''}</div>
+          <div class="hero-slide-caption">
+            <div class="hero-slide-title">${art.title || "Untitled"}</div>
+            <div class="hero-slide-artist">${art.artist || ""}</div>
+          </div>
+        </div>
+      `).join("");
+
+      dotsWrap.innerHTML = heroArtworks.map((_, i) => `<span class="hero-dot" onclick="heroGoTo(${i})"></span>`).join("");
+
+      heroCurrent = 0;
+      positionHeroSlides();
+      startHeroAutoplay();
+    }
+
+    function positionHeroSlides() {
+      const n = heroArtworks.length;
+      if (!n) return;
+      const slides = document.querySelectorAll("#hero-track .hero-slide");
+      const dots = document.querySelectorAll("#hero-dots .hero-dot");
+      const isMobile = window.innerWidth < 640;
+      const gap = isMobile ? 110 : 230;
+      const scaleStep = isMobile ? 0.16 : 0.13;
+
+      slides.forEach((slide, i) => {
+        let offset = i - heroCurrent;
+        if (offset > n / 2) offset -= n;
+        if (offset < -n / 2) offset += n;
+        const abs = Math.abs(offset);
+
+        slide.classList.toggle("is-center", offset === 0);
+
+        if (abs > 2) {
+          slide.style.opacity = 0;
+          slide.style.zIndex = 0;
+          slide.style.pointerEvents = "none";
+          slide.style.transform = `translate(-50%,-50%) translateX(${offset * gap}px) scale(.4)`;
+          return;
+        }
+
+        const scale = 1 - abs * scaleStep;
+        const opacity = abs === 0 ? 1 : abs === 1 ? 0.9 : 0.55;
+
+        slide.style.opacity = opacity;
+        slide.style.zIndex = 10 - abs;
+        slide.style.pointerEvents = "auto";
+        slide.style.transform = `translate(-50%,-50%) translateX(${offset * gap}px) scale(${scale})`;
+      });
+
+      dots.forEach((d, i) => d.classList.toggle("active", i === heroCurrent));
+    }
+
+    function heroGoTo(i) {
+      if (!heroArtworks.length) return;
+      heroCurrent = ((i % heroArtworks.length) + heroArtworks.length) % heroArtworks.length;
+      positionHeroSlides();
+      startHeroAutoplay();
+    }
+
+    function heroNext() { heroGoTo(heroCurrent + 1); }
+    function heroPrev() { heroGoTo(heroCurrent - 1); }
+
+    function startHeroAutoplay() {
+      stopHeroAutoplay();
+      if (heroArtworks.length > 1) heroTimer = setInterval(heroNext, 6000);
+    }
+    function stopHeroAutoplay() {
+      if (heroTimer) clearInterval(heroTimer);
+    }
+
+    window.addEventListener("resize", () => positionHeroSlides());
+
     function showRound(round) {
       document.querySelectorAll('.artwork').forEach(el => {
         el.style.display = el.classList.contains('round-' + round) ? 'block' : 'none';
@@ -619,6 +805,7 @@
         const data = await res.json();
         allArtworks = data.data || [];
         renderArtworks(allArtworks);
+        buildHeroSlides(allArtworks);
         console.log(data);
         console.log(data.data);
         console.log(allArtworks);
