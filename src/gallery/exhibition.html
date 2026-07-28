@@ -172,8 +172,7 @@
     .artwork-modal {
       position: relative;
       width: 100%; max-width: 900px; max-height: 90vh;
-      display: flex;
-      flex-direction: column;
+      display: block;
       background: linear-gradient(155deg, #16101a 0%, #0f1214 65%, #150d13 100%);
       border: 1px solid rgba(212,184,106,0.25);
       border-radius: 1.5rem;
@@ -187,13 +186,21 @@
       transform: scale(1) translateY(0);
       opacity: 1;
     }
+    .artwork-modal-scrollport {
+      max-height: 90vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212,184,106,0.4) transparent;
+    }
+    .artwork-modal-scrollport::-webkit-scrollbar { width: 6px; }
+    .artwork-modal-scrollport::-webkit-scrollbar-thumb { background: rgba(212,184,106,0.35); border-radius: 999px; }
     .artwork-modal-image {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       background: #000;
-      flex-shrink: 0;
     }
     .artwork-modal-image::after {
       content: '';
@@ -205,7 +212,7 @@
       display: block;
       width: auto; height: auto;
       max-width: 100%;
-      max-height: 48vh;
+      max-height: 55vh;
       transform: scale(1.04);
       opacity: 0;
       transition: transform .9s cubic-bezier(.16,.84,.44,1), opacity .6s ease;
@@ -216,29 +223,22 @@
     }
     .artwork-modal-details {
       position: relative;
-      min-height: 0;
-      flex: 1 1 auto;
-      padding: 2.2rem 2rem 1.6rem;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
     }
-    .artwork-modal-header { flex-shrink: 0; }
+    .artwork-modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: linear-gradient(180deg, #14101a 0%, #14101a 70%, rgba(20,16,26,0) 100%);
+      padding: 1.5rem 2rem 1.8rem;
+    }
     .artwork-modal-scroll {
-      flex: 1 1 auto;
-      min-height: 0;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      padding-right: .6rem;
-      padding-bottom: .3rem;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(212,184,106,0.4) transparent;
+      padding: 1.6rem 2rem 2.2rem;
     }
-    .artwork-modal-scroll::-webkit-scrollbar { width: 6px; }
-    .artwork-modal-scroll::-webkit-scrollbar-thumb { background: rgba(212,184,106,0.35); border-radius: 999px; }
     .artwork-modal-fade {
-      position: absolute;
-      left: 2rem; right: 1.4rem; bottom: 1.6rem;
+      position: sticky;
+      z-index: 4;
+      left: 0; right: 0; bottom: 0;
+      margin-top: -44px;
       height: 44px;
       background: linear-gradient(to bottom, rgba(15,14,16,0), #0f0e10 82%);
       pointer-events: none;
@@ -527,24 +527,26 @@
       <button class="artwork-modal-close" onclick="closeArtworkModal()" aria-label="Close">
         <i class="fas fa-times"></i>
       </button>
-      <div class="artwork-modal-image">
-        <img id="modal-img" src="" alt="" />
-      </div>
-      <div class="artwork-modal-details">
-        <div class="artwork-modal-header">
-          <div class="exhibition-plaque" style="align-self:flex-start;"><i class="fas fa-compass-drafting"></i> <span id="modal-round"></span></div>
-          <h2 class="artwork-modal-title" id="modal-title"></h2>
-          <div class="artwork-modal-meta">
-            <span id="modal-artist"></span>
-            <span class="artwork-modal-dot" id="modal-meta-dot">•</span>
-            <span id="modal-year"></span>
+      <div class="artwork-modal-scrollport" id="artwork-modal-scrollport">
+        <div class="artwork-modal-image">
+          <img id="modal-img" src="" alt="" />
+        </div>
+        <div class="artwork-modal-details">
+          <div class="artwork-modal-header">
+            <div class="exhibition-plaque" style="align-self:flex-start;"><i class="fas fa-compass-drafting"></i> <span id="modal-round"></span></div>
+            <h2 class="artwork-modal-title" id="modal-title"></h2>
+            <div class="artwork-modal-meta">
+              <span id="modal-artist"></span>
+              <span class="artwork-modal-dot" id="modal-meta-dot">•</span>
+              <span id="modal-year"></span>
+            </div>
+            <div class="artwork-modal-divider"></div>
           </div>
-          <div class="artwork-modal-divider"></div>
+          <div class="artwork-modal-scroll" id="modal-scroll">
+            <p class="artwork-modal-desc" id="modal-desc"></p>
+          </div>
+          <div class="artwork-modal-fade" id="modal-fade" aria-hidden="true"></div>
         </div>
-        <div class="artwork-modal-scroll" id="modal-scroll">
-          <p class="artwork-modal-desc" id="modal-desc"></p>
-        </div>
-        <div class="artwork-modal-fade" id="modal-fade" aria-hidden="true"></div>
       </div>
     </div>
   </div>
@@ -626,7 +628,7 @@
     }
 
     function updateModalFade() {
-      const scrollEl = document.getElementById("modal-scroll");
+      const scrollEl = document.getElementById("artwork-modal-scrollport");
       const fadeEl = document.getElementById("modal-fade");
       if (!scrollEl || !fadeEl) return;
       const hasMore = scrollEl.scrollHeight - scrollEl.scrollTop - scrollEl.clientHeight > 4;
@@ -649,7 +651,7 @@
       descEl.textContent = art.description || "";
       descEl.style.display = art.description ? "block" : "none";
 
-      const scrollEl = document.getElementById("modal-scroll");
+      const scrollEl = document.getElementById("artwork-modal-scrollport");
       scrollEl.scrollTop = 0;
 
       document.getElementById("artwork-modal-overlay").classList.add("active");
@@ -671,7 +673,7 @@
       if (e.key === "Escape") closeArtworkModal();
     });
 
-    document.getElementById("modal-scroll").addEventListener("scroll", updateModalFade);
+    document.getElementById("artwork-modal-scrollport").addEventListener("scroll", updateModalFade);
     window.addEventListener("resize", updateModalFade);
 
     /* ---- Hero fan carousel ---- */
@@ -680,7 +682,7 @@
     let heroTimer = null;
 
     function buildHeroSlides(artworks) {
-      heroArtworks = artworks.slice(0, 7);
+      heroArtworks = artworks.slice(0, 5);
       const track = document.getElementById("hero-track");
       const dotsWrap = document.getElementById("hero-dots");
 
