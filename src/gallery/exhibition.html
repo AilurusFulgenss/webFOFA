@@ -313,17 +313,17 @@
     .hero-carousel { background: #0c0a0d; }
     .hero-track {
       position: relative;
-      height: 540px;
-      max-width: 1200px;
+      height: 580px;
+      max-width: 1300px;
       margin: 0 auto;
     }
     @media (max-width: 640px) {
-      .hero-track { height: 400px; }
+      .hero-track { height: 440px; }
     }
     .hero-slide {
       position: absolute;
       top: 50%; left: 50%;
-      width: 280px; height: 480px;
+      width: 340px; height: 520px;
       border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
@@ -332,13 +332,13 @@
       transition: transform .6s cubic-bezier(.16,.84,.44,1), opacity .6s ease;
     }
     @media (max-width: 640px) {
-      .hero-slide { width: 190px; height: 330px; }
+      .hero-slide { width: 220px; height: 360px; }
     }
     .hero-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .hero-slide::after {
       content: '';
       position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.15) 45%, transparent 70%);
+      background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.5) 35%, rgba(0,0,0,0.6) 65%, rgba(0,0,0,0.2) 100%);
       opacity: 0;
       transition: opacity .4s ease;
     }
@@ -359,30 +359,48 @@
       transition: opacity .5s ease .1s;
     }
     .hero-slide.is-center .hero-slide-tag { opacity: 1; }
-    .hero-slide-caption {
-      position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
-      padding: 0 1.3rem 1.5rem;
+
+    /* Shared caption overlay: spans the whole carousel, sits above every card
+       so title/artist can visually spill past the center card's edges. */
+    .hero-caption {
+      position: absolute; left: 50%; top: 72%; z-index: 30;
+      transform: translate(-50%, -50%) translateY(10px);
+      width: 90%; max-width: 420px;
       text-align: left;
       opacity: 0;
-      transform: translateY(10px);
-      transition: opacity .5s ease .12s, transform .5s ease .12s;
       pointer-events: none;
+      transition: opacity .4s ease, transform .4s ease;
     }
-    .hero-slide.is-center .hero-slide-caption { opacity: 1; transform: translateY(0); }
-    .hero-slide-title {
+    .hero-caption.visible {
+      opacity: 1;
+      transform: translate(-50%, -50%) translateY(0);
+    }
+    @media (max-width: 640px) {
+      .hero-caption { max-width: 260px; }
+    }
+    .hero-caption-title {
       font-family: Georgia, 'Times New Roman', serif;
       font-style: italic;
       font-weight: 700;
       color: #fff;
-      font-size: 1.15rem;
-      line-height: 1.3;
+      font-size: 2.4rem;
+      line-height: 1.2;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.95), 0 2px 8px rgba(0,0,0,0.9), 0 8px 28px rgba(0,0,0,0.7);
     }
-    .hero-slide-artist {
-      color: rgba(244,239,228,0.8);
-      font-size: .72rem;
-      letter-spacing: .12em;
+    @media (max-width: 640px) {
+      .hero-caption-title { font-size: 1.5rem; }
+    }
+    .hero-caption-divider {
+      width: 56px; height: 2px;
+      margin: .9rem 0;
+      background: var(--accent);
+    }
+    .hero-caption-artist {
+      color: rgba(244,239,228,0.9);
+      font-size: .85rem;
+      letter-spacing: .16em;
       text-transform: uppercase;
-      margin-top: .35rem;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.95), 0 2px 10px rgba(0,0,0,0.85);
     }
     .hero-arrow {
       position: absolute; top: 50%; transform: translateY(-50%);
@@ -496,7 +514,14 @@
         </div>
 
         <div id="hero-track" class="hero-track relative z-10">
-          <p class="text-muted">Loading artworks...</p>
+          <div id="hero-slides-wrap" class="absolute inset-0">
+            <p class="text-muted">Loading artworks...</p>
+          </div>
+          <div id="hero-caption" class="hero-caption">
+            <div class="hero-caption-title" id="hero-caption-title"></div>
+            <div class="hero-caption-divider"></div>
+            <div class="hero-caption-artist" id="hero-caption-artist"></div>
+          </div>
         </div>
 
         <button id="hero-prev" class="hero-arrow hero-arrow-left" onclick="heroPrev()" aria-label="Previous artwork"><i class="fas fa-chevron-left"></i></button>
@@ -681,25 +706,31 @@
     let heroCurrent = 0;
     let heroTimer = null;
 
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
     function buildHeroSlides(artworks) {
-      heroArtworks = artworks.slice(0, 5);
-      const track = document.getElementById("hero-track");
+      heroArtworks = shuffleArray(artworks).slice(0, 5);
+      const slidesWrap = document.getElementById("hero-slides-wrap");
       const dotsWrap = document.getElementById("hero-dots");
 
       if (!heroArtworks.length) {
-        track.innerHTML = "<p class='text-muted'>No artworks available.</p>";
+        slidesWrap.innerHTML = "<p class='text-muted'>No artworks available.</p>";
         dotsWrap.innerHTML = "";
+        document.getElementById("hero-caption").classList.remove("visible");
         return;
       }
 
-      track.innerHTML = heroArtworks.map((art, i) => `
+      slidesWrap.innerHTML = heroArtworks.map((art, i) => `
         <div class="hero-slide" data-index="${i}" onclick="heroGoTo(${i})">
           <img src="${getLargeImageUrl(art)}" alt="${art.title || 'Untitled'}" />
           <div class="hero-slide-tag">${art.round ? 'รอบที่ ' + art.round : ''}</div>
-          <div class="hero-slide-caption">
-            <div class="hero-slide-title">${art.title || "Untitled"}</div>
-            <div class="hero-slide-artist">${art.artist || ""}</div>
-          </div>
         </div>
       `).join("");
 
@@ -707,7 +738,23 @@
 
       heroCurrent = 0;
       positionHeroSlides();
+      updateHeroCaption();
       startHeroAutoplay();
+    }
+
+    let heroCaptionTimer = null;
+    function updateHeroCaption() {
+      const art = heroArtworks[heroCurrent];
+      const captionEl = document.getElementById("hero-caption");
+      if (!art) { captionEl.classList.remove("visible"); return; }
+
+      captionEl.classList.remove("visible");
+      clearTimeout(heroCaptionTimer);
+      heroCaptionTimer = setTimeout(() => {
+        document.getElementById("hero-caption-title").textContent = art.title || "Untitled";
+        document.getElementById("hero-caption-artist").textContent = art.artist || "";
+        captionEl.classList.add("visible");
+      }, 220);
     }
 
     function positionHeroSlides() {
@@ -751,6 +798,7 @@
       if (!heroArtworks.length) return;
       heroCurrent = ((i % heroArtworks.length) + heroArtworks.length) % heroArtworks.length;
       positionHeroSlides();
+      updateHeroCaption();
       startHeroAutoplay();
     }
 
