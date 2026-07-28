@@ -1,8 +1,8 @@
 :root{
   /* Dark glam palette — center-focused gradient */
-  --bg-center: #1b0b18; /* deep plum at center */
-  --bg-edge: #2b1420;   /* warm dark wine, mid tone */
-  --bg-plain: #150a12;  /* near-black plum for edges */
+  --bg-center: #2f2312; /* warm dark bronze/gold-brown at center */
+  --bg-edge: #201608;   /* deep coffee brown, mid tone */
+  --bg-plain: #120b05;  /* near-black warm brown for edges */
   --bg-overlay: rgba(12,10,12,0.68);
 
   --text-main: #f7f5f2; /* off-white */

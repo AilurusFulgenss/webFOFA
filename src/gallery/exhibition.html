@@ -177,7 +177,7 @@
       background: linear-gradient(155deg, #16101a 0%, #0f1214 65%, #150d13 100%);
       border: 1px solid rgba(212,184,106,0.25);
       border-radius: 1.5rem;
-      overflow-y: auto;
+      overflow: hidden;
       box-shadow: 0 0 0 1px rgba(212,184,106,0.06), 0 40px 90px -20px rgba(0,0,0,0.85), 0 0 60px -10px rgba(212,184,106,0.12);
       transform: scale(.92) translateY(24px);
       opacity: 0;
@@ -205,7 +205,7 @@
       display: block;
       width: auto; height: auto;
       max-width: 100%;
-      max-height: 60vh;
+      max-height: 48vh;
       transform: scale(1.04);
       opacity: 0;
       transition: transform .9s cubic-bezier(.16,.84,.44,1), opacity .6s ease;
@@ -216,9 +216,12 @@
     }
     .artwork-modal-details {
       position: relative;
+      min-height: 0;
+      flex: 1 1 auto;
       padding: 2.2rem 2rem 1.6rem;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
     .artwork-modal-header { flex-shrink: 0; }
     .artwork-modal-scroll {
