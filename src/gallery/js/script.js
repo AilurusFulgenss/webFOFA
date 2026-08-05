@@ -186,6 +186,31 @@ window.observeReveals = observeReveals;
 เมนู Exhibition แบบไดนามิค (ดึงปีจาก API)
 ========================= */
 const EXHIBITION_STRAPI_URL = "https://healing-deer-4066e16ac3.strapiapp.com";
+window.FOFA_STRAPI_URL = EXHIBITION_STRAPI_URL;
+
+window.loadFooterContact = async function() {
+  const lang = localStorage.getItem('lang') || 'th';
+  const emailEl = document.getElementById('footer-email');
+  const telEl = document.getElementById('footer-tel');
+  const pageEl = document.getElementById('footer-page');
+  if (!emailEl || !telEl || !pageEl) return;
+
+  try {
+    const res = await fetch(`${window.FOFA_STRAPI_URL}/api/contact?locale=${lang}&populate=*`);
+    const data = await res.json();
+    const item = Array.isArray(data?.data) ? data.data[0] : (data?.data || {});
+    const contact = item?.attributes ? item.attributes : item;
+
+    emailEl.textContent = contact?.email || 'No detail';
+    telEl.textContent = contact?.tel || 'No detail';
+    pageEl.textContent = contact?.page || 'No detail';
+  } catch (err) {
+    console.error('Failed to load footer contact:', err);
+    emailEl.textContent = 'No detail';
+    telEl.textContent = 'No detail';
+    pageEl.textContent = 'No detail';
+  }
+};
 
 async function loadExhibitionYears() {
   const desktopMenus = document.querySelectorAll('#exhibition-years-desktop');
@@ -222,4 +247,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initNavigation();
   observeReveals();
   loadExhibitionYears();
+  window.loadFooterContact();
 });

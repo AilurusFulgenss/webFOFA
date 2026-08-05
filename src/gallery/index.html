@@ -229,9 +229,9 @@
       <!-- Contact -->
       <div>
         <h2 class="font-bold text-white text-2xl lg:text-3xl mb-12">Contact</h2>
-        <p>FOFAGallery@gmail.com</p>
-        <p>09x - xxx - xxxx</p>
-        <p>International Sofiafofa Festival Thailand</p>
+        <p id="footer-email">Loading...</p>
+        <p id="footer-tel">Loading...</p>
+        <p id="footer-page">Loading...</p>
       </div>
 
     </div>
@@ -259,6 +259,9 @@
           e.preventDefault();
           localStorage.setItem('lang', a.dataset.langLink);
           handleLanguage(localStorage.getItem('lang'));
+          if (typeof window.loadFooterContact === 'function') {
+            window.loadFooterContact();
+          }
           loadHomePage();
         });
       });

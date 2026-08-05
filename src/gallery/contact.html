@@ -167,9 +167,9 @@
       </div>
       <div>
         <h2 class="font-bold text-white text-2xl lg:text-3xl mb-12">Contact</h2>
-        <p>FOFAGallery@gmail.com</p>
-        <p>09x - xxx - xxxx</p>
-        <p>International Sofiafofa Festival Thailand</p>
+        <p id="footer-email">Loading...</p>
+        <p id="footer-tel">Loading...</p>
+        <p id="footer-page">Loading...</p>
       </div>
     </div>
   </div>
@@ -198,15 +198,28 @@
       try {
         const res = await fetch(`${STRAPI_URL}/api/contact?locale=${lang}&populate=*`);
         const data = await res.json();
-        const item = data.data || {};
+        const item = Array.isArray(data?.data) ? data.data[0] : (data?.data || {});
+        const contact = item?.attributes ? item.attributes : item;
 
-        document.getElementById("contact-email").textContent = item.email || "No detail";
-        document.getElementById("contact-tel").textContent = item.tel || "No detail";
-        document.getElementById("contact-page").textContent = item.page || "No detail";
+        const email = contact?.email || "No detail";
+        const tel = contact?.tel || "No detail";
+        const page = contact?.page || "No detail";
+
+        document.getElementById("contact-email").textContent = email;
+        document.getElementById("contact-tel").textContent = tel;
+        document.getElementById("contact-page").textContent = page;
+
+        if (typeof window.loadFooterContact === 'function') {
+          window.loadFooterContact();
+        }
       } catch (err) {
         console.error("Failed to load contact:", err);
         document.getElementById("contact-email").textContent = "No detail";
         document.getElementById("contact-tel").textContent = "No detail";
+        document.getElementById("contact-page").textContent = "No detail";
+        if (typeof window.loadFooterContact === 'function') {
+          window.loadFooterContact();
+        }
       }
     }
 
@@ -217,6 +230,9 @@
           e.preventDefault();
           localStorage.setItem('lang', a.dataset.langLink);
           loadContactPage();
+          if (typeof window.loadFooterContact === 'function') {
+            window.loadFooterContact();
+          }
         });
       });
     });
