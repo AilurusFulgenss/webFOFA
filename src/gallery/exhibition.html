@@ -131,6 +131,19 @@
       transition: transform .4s ease;
     }
     .artwork-card:hover .frame-view span { transform: translateY(0); }
+    .artwork-card .img-count-badge {
+      position: absolute; top: 8px; right: 8px; z-index: 2;
+      display: inline-flex; align-items: center; gap: .3rem;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .03em;
+      color: #f4efe4;
+      background: rgba(12,10,12,0.65);
+      border: 1px solid rgba(212,184,106,0.5);
+      padding: .25rem .55rem;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
     .artwork-card .placard {
       padding: .9rem .5rem 1.1rem;
       text-align: center;
@@ -220,6 +233,32 @@
     .artwork-modal-overlay.active .artwork-modal-image img {
       transform: scale(1);
       opacity: 1;
+    }
+    .artwork-modal-thumbs {
+      display: flex;
+      gap: .5rem;
+      padding: .8rem 1.2rem;
+      overflow-x: auto;
+      background: #000;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212,184,106,0.4) transparent;
+    }
+    .artwork-modal-thumbs::-webkit-scrollbar { height: 6px; }
+    .artwork-modal-thumbs::-webkit-scrollbar-thumb { background: rgba(212,184,106,0.35); border-radius: 999px; }
+    .artwork-modal-thumbs img {
+      width: 64px; height: 64px;
+      object-fit: cover;
+      border-radius: 6px;
+      cursor: pointer;
+      opacity: .55;
+      border: 2px solid transparent;
+      transition: opacity .25s ease, border-color .25s ease, transform .25s ease;
+      flex-shrink: 0;
+    }
+    .artwork-modal-thumbs img:hover { opacity: .85; transform: translateY(-2px); }
+    .artwork-modal-thumbs img.active {
+      opacity: 1;
+      border-color: var(--accent, #d4b86a);
     }
     .artwork-modal-details {
       position: relative;
@@ -532,9 +571,9 @@
       <!-- Round Selector + Artworks -->
       <div class="exhibition-wall p-4 lg:p-5 overflow-hidden text-center relative mt-8 rounded-3xl">
         <div class="flex items-center gap-5 justify-center mb-10 mt-10 relative reveal">
-          <button onclick="showRound(1)" id="btn1" class="round-tab active">รอบที่ 1</button>
+          <button onclick="showRound(1)" id="btn1" class="round-tab active" data-round-label-th="รอบที่ 1" data-round-label-en="Round 1">รอบที่ 1</button>
           <span class="round-divider"></span>
-          <button onclick="showRound(2)" id="btn2" class="round-tab">รอบที่ 2</button>
+          <button onclick="showRound(2)" id="btn2" class="round-tab" data-round-label-th="รอบที่ 2" data-round-label-en="Round 2">รอบที่ 2</button>
         </div>
 
         <div id="round-content" class="columns-1 sm:columns-2 lg:columns-3 gap-6 px-4 lg:px-12 mb-16 space-y-6 transition-all duration-500 relative">
@@ -555,6 +594,7 @@
         <div class="artwork-modal-image">
           <img id="modal-img" src="" alt="" />
         </div>
+        <div class="artwork-modal-thumbs" id="modal-thumbs"></div>
         <div class="artwork-modal-details">
           <div class="artwork-modal-header">
             <div class="exhibition-plaque" style="align-self:flex-start;"><i class="fas fa-compass-drafting"></i> <span id="modal-round"></span></div>
@@ -644,6 +684,20 @@
       return img;
     }
 
+    // คืนค่า array ของ URL รูปทั้งหมดของ artwork ชิ้นนึง (ไม่ใช่แค่รูปแรก)
+    // ใช้ตอนสร้าง thumbnail strip ใน modal
+    function getAllImageUrls(item, size) {
+      const imgs = item?.img;
+      if (!Array.isArray(imgs) || !imgs.length) return ["/images/placeholder.jpg"];
+
+      return imgs.map(imgObj => {
+        return (size === "large"
+          ? (imgObj?.formats?.large?.url || imgObj?.formats?.medium?.url)
+          : (imgObj?.formats?.medium?.url)
+        ) || imgObj?.url || "/images/placeholder.jpg";
+      });
+    }
+
     function updateModalFade() {
       const scrollEl = document.getElementById("artwork-modal-scrollport");
       const fadeEl = document.getElementById("modal-fade");
@@ -652,12 +706,38 @@
       fadeEl.classList.toggle("visible", hasMore);
     }
 
+    function setModalImage(url, alt) {
+      document.getElementById("modal-img").src = url;
+      document.getElementById("modal-img").alt = alt || "";
+      document.querySelectorAll("#modal-thumbs img").forEach(t => {
+        t.classList.toggle("active", t.dataset.url === url);
+      });
+    }
+
     function openArtworkModal(index) {
       const art = allArtworks[index];
       if (!art) return;
 
-      document.getElementById("modal-img").src = getLargeImageUrl(art);
-      document.getElementById("modal-img").alt = art.title || "Untitled";
+      const largeUrls = getAllImageUrls(art, "large");
+      const thumbUrls = getAllImageUrls(art, "medium");
+      const title = art.title || "Untitled";
+
+      const thumbsEl = document.getElementById("modal-thumbs");
+      if (largeUrls.length > 1) {
+        thumbsEl.style.display = "flex";
+        thumbsEl.innerHTML = thumbUrls.map((url, i) =>
+          `<img src="${url}" data-url="${largeUrls[i]}" alt="${title} ${i + 1}" data-thumb />`
+        ).join("");
+        // ใช้ data attribute + event delegation แทน inline onclick กัน URL/title ที่มี quote ทำให้ syntax พัง
+        thumbsEl.querySelectorAll("img[data-thumb]").forEach(t => {
+          t.addEventListener("click", () => setModalImage(t.dataset.url, title));
+        });
+      } else {
+        thumbsEl.style.display = "none";
+        thumbsEl.innerHTML = "";
+      }
+
+      setModalImage(largeUrls[0], title);
       document.getElementById("modal-title").textContent = art.title || "Untitled";
       document.getElementById("modal-round").textContent = `รอบที่ ${art.round || 1}`;
       document.getElementById("modal-artist").textContent = art.artist || "";
@@ -821,9 +901,15 @@
         container.innerHTML = "<p class='text-muted'>No artworks available.</p>";
         return;
       }
-      container.innerHTML = artworks.map((art, i) => `
+      container.innerHTML = artworks.map((art, i) => {
+        const imgCount = Array.isArray(art.img) ? art.img.length : 0;
+        const badge = imgCount > 1
+          ? `<div class="img-count-badge"><i class="fas fa-images"></i> ${imgCount}</div>`
+          : "";
+        return `
         <div class="artwork round-${art.round || 1} artwork-card reveal break-inside-avoid mb-6" style="transition-delay:${(i % 6) * 90}ms" onclick="openArtworkModal(${i})">
           <div class="frame-img">
+            ${badge}
             <img src="${getImageUrl(art)}" class="w-full object-cover" />
             <div class="frame-view"><span><i class="fas fa-eye"></i> View</span></div>
           </div>
@@ -832,7 +918,8 @@
             <div class="artwork-year">${art.year || ""}</div>
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
       showRound(1);
       window.observeReveals && window.observeReveals(container);
     }

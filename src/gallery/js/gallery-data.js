@@ -1,5 +1,19 @@
 const STRAPI_URL = window.FOFA_STRAPI_URL || "https://healing-deer-4066e16ac3.strapiapp.com";
 
+function getSortableTimestamp(item) {
+  const candidates = [item?.publishedAt, item?.createdAt, item?.updatedAt, item?.date];
+  for (const value of candidates) {
+    if (!value) continue;
+    const timestamp = new Date(value).getTime();
+    if (!Number.isNaN(timestamp)) return timestamp;
+  }
+  return 0;
+}
+
+function sortByLatest(items) {
+  return [...items].sort((a, b) => getSortableTimestamp(b) - getSortableTimestamp(a));
+}
+
 async function loadHomePage() {
   const lang = localStorage.getItem('lang') || 'th';
 
@@ -12,8 +26,11 @@ async function loadHomePage() {
     const newsData = await newsRes.json();
     const eventsData = await eventsRes.json();
 
-    renderNews(newsData.data || [], lang);
-    renderEvents(eventsData.data || [], lang);
+    const sortedNews = sortByLatest(newsData.data || []);
+    const sortedEvents = sortByLatest(eventsData.data || []);
+
+    renderNews(sortedNews, lang);
+    renderEvents(sortedEvents, lang);
   } catch(err) {
     console.error("Failed to load data:", err);
   }
@@ -30,19 +47,17 @@ function renderNews(items, lang) {
   const container = document.getElementById("news-container");
   if (!container) return;
   if (!items.length) { container.innerHTML = "<p class='text-muted'>No news available</p>"; return; }
-  container.innerHTML = items.map(item => `
-    <div class="swiper-slide overflow-visible">
-      <a href="/gallery/news-detail.html?id=${item.documentId}&lang=${lang}"
-        class="gallery-card block w-[350px]">
-        <div class="card-img-wrap h-52">
-          <img src="${getImageUrl(item)}" alt="News Image" class="w-full h-full object-cover" />
-        </div>
-        <div class="card-body">
-          <h3 class="font-bold text-xl lg:text-2xl mb-2">${item.title || "Untitled"}</h3>
-          <p class="line-clamp-2">${item.description?.[0]?.children?.[0]?.text || ""}</p>
-        </div>
-      </a>
-    </div>
+  container.innerHTML = items.map((item, i) => `
+    <a href="/gallery/news-detail.html?id=${item.documentId}&lang=${lang}"
+       class="gallery-card reveal block" style="transition-delay:${(i % 6) * 90}ms">
+      <div class="card-img-wrap h-52">
+        <img src="${getImageUrl(item)}" alt="News Image" class="w-full h-full object-cover" />
+      </div>
+      <div class="card-body">
+        <h3 class="font-bold text-xl lg:text-2xl mb-2">${item.title || "Untitled"}</h3>
+        <p class="line-clamp-2">${item.description?.[0]?.children?.[0]?.text || "No description"}</p>
+      </div>
+    </a>
   `).join("");
   window.observeReveals && window.observeReveals(container);
 }

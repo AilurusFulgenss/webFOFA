@@ -42,6 +42,11 @@ function updateStaticText(lang) {
     const el = document.getElementById(id);
     if (el) el.textContent = labels[lang] || labels.th;
   });
+
+  document.querySelectorAll('[data-round-label-th], [data-round-label-en]').forEach(button => {
+    const label = lang === 'en' ? button.dataset.roundLabelEn : button.dataset.roundLabelTh;
+    if (label) button.textContent = label;
+  });
 }
 
 function updateMobileMenuText(lang) {
@@ -195,36 +200,42 @@ setupMobileMenu();
 /* =========================
 Swiper Initialization
 ========================= */
-const swiper2 = new Swiper('.mySwiper', {
-effect: 'coverflow', grabCursor: true, centeredSlides: true, loop: true, speed: 600,
-slidesPerView: 'auto',
-coverflowEffect: { rotate: 50, stretch: 0, depth: 200, modifier: 1, slideShadows: true },
-pagination: { el: '.swiper-pagination', clickable: true }
-});
+const expertSwiperEl = document.querySelector('.mySwiper');
+if (expertSwiperEl) {
+  const swiper2 = new Swiper(expertSwiperEl, {
+    effect: 'coverflow', grabCursor: true, centeredSlides: true, loop: true, speed: 600,
+    slidesPerView: 'auto',
+    coverflowEffect: { rotate: 50, stretch: 0, depth: 200, modifier: 1, slideShadows: true },
+    pagination: { el: '.swiper-pagination', clickable: true }
+  });
+}
 
-const swiper = new Swiper(".myNewsSwiper", {
-slidesPerView: 1.15, spaceBetween: 20,
-breakpoints: { 768: { slidesPerView: 2.2 }, 1024: { slidesPerView: 3.2 } },
-navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
-simulateTouch: true, touchRatio: 1,
-on: { init: function(){ updateMaskState(this); }, slideChange: function(){ updateMaskState(this); } }
-});
+const newsSwiperEl = document.querySelector('.myNewsSwiper');
+if (newsSwiperEl) {
+  const swiper = new Swiper(newsSwiperEl, {
+    slidesPerView: 1.15, spaceBetween: 20,
+    breakpoints: { 768: { slidesPerView: 2.2 }, 1024: { slidesPerView: 3.2 } },
+    navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+    simulateTouch: true, touchRatio: 1,
+    on: { init: function(){ updateMaskState(this); }, slideChange: function(){ updateMaskState(this); } }
+  });
+}
 
 function updateMaskState(swiper) {
-const mask = document.querySelector('.swiper-mask');
-const nextBtn = document.querySelector('.swiper-button-next');
-const prevBtn = document.querySelector('.swiper-button-prev');
-if (!mask) return;
-if (swiper.isBeginning) {
-prevBtn?.classList.add('hidden'); nextBtn?.classList.remove('hidden');
-mask.classList.add('hide-left'); mask.classList.remove('hide-right');
-} else if (swiper.isEnd) {
-nextBtn?.classList.add('hidden'); prevBtn?.classList.remove('hidden');
-mask.classList.add('hide-right'); mask.classList.remove('hide-left');
-} else {
-nextBtn?.classList.remove('hidden'); prevBtn?.classList.remove('hidden');
-mask.classList.remove('hide-left', 'hide-right');
-}
+  const mask = document.querySelector('.swiper-mask');
+  const nextBtn = document.querySelector('.swiper-button-next');
+  const prevBtn = document.querySelector('.swiper-button-prev');
+  if (!mask) return;
+  if (swiper.isBeginning) {
+    prevBtn?.classList.add('hidden'); nextBtn?.classList.remove('hidden');
+    mask.classList.add('hide-left'); mask.classList.remove('hide-right');
+  } else if (swiper.isEnd) {
+    nextBtn?.classList.add('hidden'); prevBtn?.classList.remove('hidden');
+    mask.classList.add('hide-right'); mask.classList.remove('hide-left');
+  } else {
+    nextBtn?.classList.remove('hidden'); prevBtn?.classList.remove('hidden');
+    mask.classList.remove('hide-left', 'hide-right');
+  }
 }
 
 /* =========================
