@@ -218,6 +218,9 @@
           e.preventDefault();
           localStorage.setItem('lang', a.dataset.langLink);
           loadPeerReviews();
+          if (typeof window.loadFooterContact === 'function') {
+            window.loadFooterContact();
+          }
         });
       });
     });

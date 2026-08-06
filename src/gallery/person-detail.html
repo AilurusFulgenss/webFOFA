@@ -264,6 +264,9 @@
           e.preventDefault();
           localStorage.setItem('lang', a.dataset.langLink);
           loadPersonDetail();
+          if (typeof window.loadFooterContact === 'function') {
+            window.loadFooterContact();
+          }
         });
       });
     });

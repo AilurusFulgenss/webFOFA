@@ -256,6 +256,9 @@
           e.preventDefault();
           localStorage.setItem('lang', a.dataset.langLink);
           loadNewsPage();
+          if (typeof window.loadFooterContact === 'function') {
+            window.loadFooterContact();
+          }
         });
       });
     });

@@ -230,6 +230,9 @@
           e.preventDefault();
           localStorage.setItem('lang', a.dataset.langLink);
           loadNewsDetail();
+          if (typeof window.loadFooterContact === 'function') {
+            window.loadFooterContact();
+          }
         });
       });
     });

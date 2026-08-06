@@ -237,6 +237,9 @@
           e.preventDefault();
           localStorage.setItem('lang', a.dataset.langLink);
           loadEventDetail();
+          if (typeof window.loadFooterContact === 'function') {
+            window.loadFooterContact();
+          }
         });
       });
     });
