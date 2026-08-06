@@ -1,4 +1,4 @@
-const STRAPI_URL = "https://outgoing-novelty-64a413dfb7.strapiapp.com";
+const STRAPI_URL = window.FOFA_STRAPI_URL || "https://healing-deer-4066e16ac3.strapiapp.com";
 
 async function loadHomePage() {
   const lang = localStorage.getItem('lang') || 'th';

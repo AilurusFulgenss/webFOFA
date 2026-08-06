@@ -425,7 +425,6 @@
     .hero-dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.3); transition: all .3s ease; cursor: pointer; }
     .hero-dot.active { background: var(--accent); width: 22px; }
   </style>
-  <script data-goatcounter="https://fofacounter.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 
 <body class="overflow-x-hidden">
@@ -610,19 +609,12 @@
   </div>
   <script>
     document.getElementById('footer-date').textContent = new Date().toISOString().slice(0,10);
-    fetch('https://fofacounter.goatcounter.com/counter//_.json')
-      .then(r => r.json())
-      .then(d => { document.getElementById('footer-total').textContent = d.count; })
-      .catch(() => {});
-    fetch('https://fofacounter.goatcounter.com/counter//_.json?period=day')
-      .then(r => r.json())
-      .then(d => { document.getElementById('footer-today').textContent = d.count; })
-      .catch(() => {});
   </script>
   <!-- ===================== END FOOTER ===================== -->
 
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script src="js/script.js" defer></script>
+  <script src="js/visitor-counter.js" defer></script>
   <script>
     const STRAPI_URL = "https://healing-deer-4066e16ac3.strapiapp.com";
     let allArtworks = [];

@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-  <script data-goatcounter="https://fofacounter.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 
 <body class="overflow-x-hidden bg-cover bg-center">
@@ -153,19 +152,12 @@
   </div>
   <script>
     document.getElementById('footer-date').textContent = new Date().toISOString().slice(0,10);
-    fetch('https://fofacounter.goatcounter.com/counter//_.json')
-      .then(r => r.json())
-      .then(d => { document.getElementById('footer-total').textContent = d.count; })
-      .catch(() => {});
-    fetch('https://fofacounter.goatcounter.com/counter//_.json?period=day')
-      .then(r => r.json())
-      .then(d => { document.getElementById('footer-today').textContent = d.count; })
-      .catch(() => {});
   </script>
   <!-- ===================== END FOOTER ===================== -->
 
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script src="js/script.js" defer></script>
+  <script src="js/visitor-counter.js" defer></script>
   <script>
     const STRAPI_URL = "https://healing-deer-4066e16ac3.strapiapp.com";
     function getImageUrl(item) {
