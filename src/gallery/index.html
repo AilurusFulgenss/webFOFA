@@ -129,16 +129,16 @@
 
       <div class="absolute inset-0 flex flex-col items-center justify-center">
         <div class="text-center text-white px-4 animate-slideUp relative z-10">
-          <p class="eyebrow flex items-center justify-center gap-3">
+          <p id="home-hero-eyebrow" class="eyebrow flex items-center justify-center gap-3">
             <span class="hero-eyebrow-line"></span>
             FOFA Gallery · International Art Festival
             <span class="hero-eyebrow-line"></span>
           </p>
-          <h1 class="text-4xl lg:text-7xl font-bold mb-4 text-gradient-gold">Welcome to FOFA Gallery</h1>
-          <p class="text-xl lg:text-2xl text-muted-soft mb-9">Where Art Meets Innovation</p>
+          <h1 id="home-hero-title" class="text-4xl lg:text-7xl font-bold mb-4 text-gradient-gold">Welcome to FOFA Gallery</h1>
+          <p id="home-hero-subtitle" class="text-xl lg:text-2xl text-muted-soft mb-9">Where Art Meets Innovation</p>
           <div class="flex flex-wrap items-center justify-center gap-4">
-            <a href="exhibition?year=2025&lang=th" class="btn-gradient"><i class="fas fa-images"></i> ชมนิทรรศการ</a>
-            <a href="news.html?lang=th" class="btn-outline-accent"><i class="fas fa-bell"></i> ข่าวสารล่าสุด</a>
+            <a id="home-hero-view" href="exhibition?year=2025&lang=th" class="btn-gradient"><i class="fas fa-images"></i> ชมนิทรรศการ</a>
+            <a id="home-hero-news" href="news.html?lang=th" class="btn-outline-accent"><i class="fas fa-bell"></i> ข่าวสารล่าสุด</a>
           </div>
         </div>
         <div class="absolute bottom-6 animate-bounce-soft text-accent text-2xl">
@@ -155,16 +155,16 @@
       <div class="section-head reveal relative flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
         <div>
           <p class="eyebrow">Stay In The Loop</p>
-          <h2 class="font-bold text-white text-2xl lg:text-3xl">ข่าวสารและกิจกรรม</h2>
+          <h2 id="home-section-title" class="font-bold text-white text-2xl lg:text-3xl">ข่าวสารและกิจกรรม</h2>
           <div class="w-48 h-1 section-underline mt-5 mb-0"></div>
         </div>
 
         <div class="flex gap-2 relative z-10">
           <button onclick="showUpdatesTab('news')" id="tab-news" class="update-tab active">
-            <i class="fas fa-newspaper"></i> ข่าวสารล่าสุด
+            <i class="fas fa-newspaper"></i> <span id="home-tab-news">ข่าวสารล่าสุด</span>
           </button>
           <button onclick="showUpdatesTab('events')" id="tab-events" class="update-tab">
-            <i class="fas fa-calendar-days"></i> กิจกรรมใหม่
+            <i class="fas fa-calendar-days"></i> <span id="home-tab-events">กิจกรรมใหม่</span>
           </button>
         </div>
       </div>

@@ -1,6 +1,78 @@
 /* =========================
 ฟังก์ชันจัดการเมนูภาษา
 ========================= */
+function updateBackLinks(lang) {
+  document.querySelectorAll('.back-link').forEach(link => {
+    const icon = link.querySelector('i');
+    const iconHtml = icon ? icon.outerHTML : '';
+    const text = lang === 'en'
+      ? (link.dataset.backTextEn || link.textContent.trim())
+      : (link.dataset.backTextTh || link.textContent.trim());
+    const href = lang === 'en'
+      ? (link.dataset.backHrefEn || link.getAttribute('href'))
+      : (link.dataset.backHrefTh || link.getAttribute('href'));
+
+    if (href) link.setAttribute('href', href);
+
+    const safeText = text || '';
+    link.innerHTML = `${iconHtml}${iconHtml && safeText ? ' ' : ''}${safeText}`;
+  });
+}
+
+function updateStaticText(lang) {
+  const textMap = {
+    'home-hero-view': { th: 'ชมนิทรรศการ', en: 'View Exhibition' },
+    'home-hero-news': { th: 'ข่าวสารล่าสุด', en: 'Latest News' },
+    'home-section-title': { th: 'ข่าวสารและกิจกรรม', en: 'News & Events' },
+    'home-tab-news': { th: 'ข่าวสารล่าสุด', en: 'Latest News' },
+    'home-tab-events': { th: 'กิจกรรมใหม่', en: 'New Events' },
+    'home-hero-eyebrow': { th: 'FOFA Gallery · International Art Festival', en: 'FOFA Gallery · International Art Festival' },
+    'home-hero-title': { th: 'Welcome to FOFA Gallery', en: 'Welcome to FOFA Gallery' },
+    'home-hero-subtitle': { th: 'Where Art Meets Innovation', en: 'Where Art Meets Innovation' },
+    'about-heading': { th: 'เกี่ยวกับเรา', en: 'About Us' },
+    'contact-heading': { th: 'ติดต่อเรา', en: 'Contact' },
+    'submission-heading': { th: 'ส่งผลงาน', en: 'Work Submission' },
+    'news-heading': { th: 'ข่าวสาร', en: 'News' },
+    'events-heading': { th: 'กิจกรรม', en: 'Events' },
+    'peer-heading': { th: 'ผู้ทรงคุณวุฒิพิจารณาผลงาน', en: 'Peer Review' },
+    'experts-heading': { th: 'ผู้ทรงคุณวุฒิ', en: 'Experts' }
+  };
+
+  Object.entries(textMap).forEach(([id, labels]) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = labels[lang] || labels.th;
+  });
+}
+
+function updateMobileMenuText(lang) {
+  const menuText = {
+    'news.html': { th: 'ข่าวสารและกิจกรรม', en: 'News & Events' },
+    'experts.html': { th: 'ผู้ทรงคุณวุฒิ', en: 'Experts' },
+    'peer-review.html': { th: 'ผู้ทรงคุณวุฒิพิจารณาผลงาน', en: 'Peer Review' },
+    'submission.html': { th: 'สมัครส่งผลงาน', en: 'Submission' },
+    'about.html': { th: 'เกี่ยวกับเรา', en: 'About us' },
+    'contact.html': { th: 'ติดต่อเรา', en: 'Contact' },
+    'exhibition': { th: 'FOFA Gallery Exhibition', en: 'FOFA Gallery Exhibition' }
+  };
+
+  document.querySelectorAll('#mobileMenu a[href], #mobileMenu button').forEach(el => {
+    const href = el.getAttribute('href') || '';
+    const key = Object.keys(menuText).find(item => href.includes(item) || el.id === 'nav-exhibition-mobile');
+    if (!key) return;
+
+    const label = menuText[key][lang] || menuText[key].th;
+    if (el.querySelector('span')) {
+      el.querySelector('span').textContent = label;
+    } else if (el.id === 'nav-exhibition-mobile') {
+      const span = el.querySelector('span');
+      if (span) span.textContent = label;
+      else el.firstChild.textContent = label;
+    } else {
+      el.textContent = label;
+    }
+  });
+}
+
 function handleLanguage(lang) {
 const menuItems = {
 news: { en: "News & Events", th: "ข่าวสารและกิจกรรม" },
@@ -31,6 +103,10 @@ navItems.forEach(item => {
 if (lang === "th") item.classList.add('thai-language');
 else item.classList.remove('thai-language');
 });
+
+updateBackLinks(lang);
+updateStaticText(lang);
+updateMobileMenuText(lang);
 }
 
 /* =========================
