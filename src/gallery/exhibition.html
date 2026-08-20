@@ -92,7 +92,6 @@
     .round-tab.active::after { transform: scaleX(1); }
     .round-divider { width: 1px; height: 1.5rem; background: rgba(212,184,106,0.25); }
 
-    /* Framed print on a museum mat, set against the dark wall */
     .artwork-card {
       background: #f4efe4;
       padding: 12px 12px 0;
@@ -105,22 +104,27 @@
       transform: translateY(-8px);
       box-shadow: 0 32px 55px -18px rgba(0,0,0,0.75);
     }
-    .artwork-card .frame-img { position: relative; overflow: hidden; background: #000; }
+    .artwork-card .frame-img {
+      position: relative;
+      overflow: hidden;
+      background: #000;
+    }
     .artwork-card .frame-img img { display: block; width: 100%; transition: transform .7s ease; }
     .artwork-card:hover .frame-img img { transform: scale(1.06); }
     .artwork-card .frame-view {
       position: absolute; inset: 0;
       display: flex; align-items: center; justify-content: center;
       background: rgba(12,10,12,0.55);
+      inset: 1px;
       opacity: 0;
       transition: opacity .4s ease;
     }
     .artwork-card:hover .frame-view { opacity: 1; }
-    .artwork-card .frame-view span {
-      display: inline-flex; align-items: center; gap: .5rem;
+    .artwork-card .frame-view > span {
+      display: inline-flex; align-items: center; gap: .4rem;
       font-family: Georgia, 'Times New Roman', serif;
       font-style: italic;
-      letter-spacing: .1em;
+      letter-spacing: .08em;
       font-size: .8rem;
       text-transform: uppercase;
       color: #f4efe4;
@@ -130,7 +134,7 @@
       transform: translateY(8px);
       transition: transform .4s ease;
     }
-    .artwork-card:hover .frame-view span { transform: translateY(0); }
+    .artwork-card:hover .frame-view > span { transform: translateY(0); }
     .artwork-card .img-count-badge {
       position: absolute; top: 8px; right: 8px; z-index: 2;
       display: inline-flex; align-items: center; gap: .3rem;
@@ -214,6 +218,7 @@
       align-items: center;
       justify-content: center;
       background: #000;
+      overflow: hidden;
     }
     .artwork-modal-image::after {
       content: '';
@@ -226,13 +231,41 @@
       width: auto; height: auto;
       max-width: 100%;
       max-height: 55vh;
-      transform: scale(1.04);
+      transform: scale(var(--modal-zoom, 1));
       opacity: 0;
-      transition: transform .9s cubic-bezier(.16,.84,.44,1), opacity .6s ease;
+      transition: transform .25s ease, opacity .6s ease;
+      transform-origin: center center;
+      will-change: transform;
     }
     .artwork-modal-overlay.active .artwork-modal-image img {
-      transform: scale(1);
       opacity: 1;
+    }
+    .artwork-modal-tools {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      z-index: 5;
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+    }
+    .artwork-modal-tool {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(212,184,106,0.35);
+      background: rgba(12,10,12,0.55);
+      color: var(--text-main);
+      backdrop-filter: blur(6px);
+      transition: transform .25s ease, background .25s ease, border-color .25s ease;
+    }
+    .artwork-modal-tool:hover {
+      transform: translateY(-1px);
+      background: rgba(212,184,106,0.18);
+      border-color: var(--accent);
     }
     .artwork-modal-thumbs {
       display: flex;
@@ -585,6 +618,11 @@
   <!-- ===================== ARTWORK DETAIL MODAL ===================== -->
   <div id="artwork-modal-overlay" class="artwork-modal-overlay" onclick="closeArtworkModalBackdrop(event)">
     <div class="artwork-modal" id="artwork-modal">
+      <div class="artwork-modal-tools">
+        <button class="artwork-modal-tool" onclick="zoomArtworkModal(-0.2)" aria-label="Zoom out"><i class="fas fa-minus"></i></button>
+        <button class="artwork-modal-tool" onclick="zoomArtworkModal(0.2)" aria-label="Zoom in"><i class="fas fa-plus"></i></button>
+        <button class="artwork-modal-tool" onclick="fitArtworkModal()" aria-label="Fit to scale"><i class="fas fa-expand"></i></button>
+      </div>
       <button class="artwork-modal-close" onclick="closeArtworkModal()" aria-label="Close">
         <i class="fas fa-times"></i>
       </button>
@@ -656,6 +694,13 @@
     const STRAPI_URL = "https://healing-deer-4066e16ac3.strapiapp.com";
     let allArtworks = [];
 
+    function roundLabel(round) {
+      const btn = document.getElementById('btn' + (round || 1));
+      if (!btn) return '';
+      const lang = localStorage.getItem('lang') || 'th';
+      return lang === 'en' ? btn.dataset.roundLabelEn : btn.dataset.roundLabelTh;
+    }
+
     function getImageUrl(item) {
       const imgObj = item?.img?.[0];
 
@@ -703,12 +748,26 @@
       fadeEl.classList.toggle("visible", hasMore);
     }
 
+    let modalZoomLevel = 1;
+
     function setModalImage(url, alt) {
-      document.getElementById("modal-img").src = url;
-      document.getElementById("modal-img").alt = alt || "";
+      const modalImg = document.getElementById("modal-img");
+      modalImg.src = url;
+      modalImg.alt = alt || "";
+      modalImg.style.setProperty('--modal-zoom', modalZoomLevel);
       document.querySelectorAll("#modal-thumbs img").forEach(t => {
         t.classList.toggle("active", t.dataset.url === url);
       });
+    }
+
+    function zoomArtworkModal(delta) {
+      modalZoomLevel = Math.min(2.5, Math.max(1, Number((modalZoomLevel + delta).toFixed(2))));
+      document.getElementById("modal-img").style.setProperty('--modal-zoom', modalZoomLevel);
+    }
+
+    function fitArtworkModal() {
+      modalZoomLevel = 1;
+      document.getElementById("modal-img").style.setProperty('--modal-zoom', modalZoomLevel);
     }
 
     function openArtworkModal(index) {
@@ -736,7 +795,7 @@
 
       setModalImage(largeUrls[0], title);
       document.getElementById("modal-title").textContent = art.title || "Untitled";
-      document.getElementById("modal-round").textContent = `รอบที่ ${art.round || 1}`;
+      document.getElementById("modal-round").textContent = roundLabel(art.round || 1);
       document.getElementById("modal-artist").textContent = art.artist || "";
       document.getElementById("modal-year").textContent = art.year || "";
       document.getElementById("modal-meta-dot").style.display = (art.artist && art.year) ? "inline" : "none";
@@ -747,6 +806,8 @@
 
       const scrollEl = document.getElementById("artwork-modal-scrollport");
       scrollEl.scrollTop = 0;
+      modalZoomLevel = 1;
+      document.getElementById("modal-img").style.setProperty('--modal-zoom', modalZoomLevel);
 
       document.getElementById("artwork-modal-overlay").classList.add("active");
       document.body.classList.add("modal-open");
@@ -799,7 +860,7 @@
       slidesWrap.innerHTML = heroArtworks.map((art, i) => `
         <div class="hero-slide" data-index="${i}" onclick="heroGoTo(${i})">
           <img src="${getLargeImageUrl(art)}" alt="${art.title || 'Untitled'}" />
-          <div class="hero-slide-tag">${art.round ? 'รอบที่ ' + art.round : ''}</div>
+          <div class="hero-slide-tag">${roundLabel(art.round)}</div>
         </div>
       `).join("");
 
@@ -908,7 +969,7 @@
           <div class="frame-img">
             ${badge}
             <img src="${getImageUrl(art)}" class="w-full object-cover" />
-            <div class="frame-view"><span><i class="fas fa-eye"></i> View</span></div>
+            <div class="frame-view"><span class="artwork-view-label"><i class="fas fa-eye"></i> <span class="label-text">ดูผลงาน</span></span></div>
           </div>
           <div class="placard">
             <div class="artwork-title">${art.title || "Untitled"}</div>
@@ -917,6 +978,10 @@
         </div>
       `;
       }).join("");
+      const lang = localStorage.getItem('lang') || 'th';
+      document.querySelectorAll('.artwork-view-label .label-text').forEach(label => {
+        label.textContent = lang === 'en' ? 'View' : 'ดูผลงาน';
+      });
       showRound(1);
       window.observeReveals && window.observeReveals(container);
     }

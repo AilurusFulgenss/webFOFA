@@ -34,7 +34,9 @@ function updateStaticText(lang) {
     'submission-heading': { th: 'ส่งผลงาน', en: 'Work Submission' },
     'news-heading': { th: 'ข่าวสาร', en: 'News' },
     'events-heading': { th: 'กิจกรรม', en: 'Events' },
-    'experts-heading': { th: 'ผู้ทรงคุณวุฒิ', en: 'Experts' }
+    'experts-heading': { th: 'ผู้ทรงคุณวุฒิ', en: 'Experts' },
+    'footer-today-label': { th: 'เข้าชมวันนี้:', en: 'Views today:' },
+    'footer-total-label': { th: 'รวมทั้งหมด:', en: 'Total views:' }
   };
 
   Object.entries(textMap).forEach(([id, labels]) => {
@@ -45,6 +47,10 @@ function updateStaticText(lang) {
   document.querySelectorAll('[data-round-label-th], [data-round-label-en]').forEach(button => {
     const label = lang === 'en' ? button.dataset.roundLabelEn : button.dataset.roundLabelTh;
     if (label) button.textContent = label;
+  });
+
+  document.querySelectorAll('.artwork-view-label .label-text').forEach(label => {
+    label.textContent = lang === 'en' ? 'View' : 'ดูผลงาน';
   });
 }
 
@@ -86,6 +92,16 @@ about: { en: "About us", th: "เกี่ยวกับเรา" },
 contact: { en: "Contact", th: "ติดต่อเรา" },
 langButton: { en: "EN ▼", th: "TH ▼" }
 };
+
+const footerLabels = {
+  today: { th: 'เข้าชมวันนี้:', en: 'Views today:' },
+  total: { th: 'รวมทั้งหมด:', en: 'Total views:' }
+};
+
+const todayLabelEls = document.querySelectorAll('#footer-today-label');
+const totalLabelEls = document.querySelectorAll('#footer-total-label');
+todayLabelEls.forEach(el => el.textContent = footerLabels.today[lang] || footerLabels.today.th);
+totalLabelEls.forEach(el => el.textContent = footerLabels.total[lang] || footerLabels.total.th);
 
 Object.keys(menuItems).forEach(key => {
 const elements = document.querySelectorAll(`#nav-${key}, #footer-${key}, #langButton, #langButtonMobile`);
@@ -279,20 +295,32 @@ window.loadFooterContact = async function() {
   const pageEl = document.getElementById('footer-page');
   if (!emailEl || !telEl || !pageEl) return;
 
+  const toLink = (value, type) => {
+    if (!value || value === 'No detail') return 'No detail';
+    const text = String(value).trim();
+    if (type === 'email') return `<a href="mailto:${text}" class="footer-contact-link">${text}</a>`;
+    if (type === 'tel') {
+      const href = text.startsWith('http') ? text : text.startsWith('@') ? `https://line.me/R/ti/p/${text}` : `https://line.me/R/ti/p/@${text.replace(/^@/, '')}`;
+      return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="footer-contact-link">${text}</a>`;
+    }
+    const href = text.startsWith('http') ? text : `https://${text.replace(/^https?:\/\//, '')}`;
+    return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="footer-contact-link">${text}</a>`;
+  };
+
   try {
     const res = await fetch(`${window.FOFA_STRAPI_URL}/api/contact?locale=${lang}&populate=*`);
     const data = await res.json();
     const item = Array.isArray(data?.data) ? data.data[0] : (data?.data || {});
     const contact = item?.attributes ? item.attributes : item;
 
-    emailEl.textContent = contact?.email || 'No detail';
-    telEl.textContent = contact?.tel || 'No detail';
-    pageEl.textContent = contact?.page || 'No detail';
+    emailEl.innerHTML = toLink(contact?.email, 'email');
+    telEl.innerHTML = toLink(contact?.tel, 'tel');
+    pageEl.innerHTML = toLink(contact?.page, 'page');
   } catch (err) {
     console.error('Failed to load footer contact:', err);
-    emailEl.textContent = 'No detail';
-    telEl.textContent = 'No detail';
-    pageEl.textContent = 'No detail';
+    emailEl.innerHTML = 'No detail';
+    telEl.innerHTML = 'No detail';
+    pageEl.innerHTML = 'No detail';
   }
 };
 
