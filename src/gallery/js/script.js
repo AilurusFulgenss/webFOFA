@@ -34,7 +34,6 @@ function updateStaticText(lang) {
     'submission-heading': { th: 'ส่งผลงาน', en: 'Work Submission' },
     'news-heading': { th: 'ข่าวสาร', en: 'News' },
     'events-heading': { th: 'กิจกรรม', en: 'Events' },
-    'peer-heading': { th: 'ผู้ทรงคุณวุฒิพิจารณาผลงาน', en: 'Peer Review' },
     'experts-heading': { th: 'ผู้ทรงคุณวุฒิ', en: 'Experts' }
   };
 
@@ -53,7 +52,6 @@ function updateMobileMenuText(lang) {
   const menuText = {
     'news.html': { th: 'ข่าวสารและกิจกรรม', en: 'News & Events' },
     'experts.html': { th: 'ผู้ทรงคุณวุฒิ', en: 'Experts' },
-    'peer-review.html': { th: 'ผู้ทรงคุณวุฒิพิจารณาผลงาน', en: 'Peer Review' },
     'submission.html': { th: 'สมัครส่งผลงาน', en: 'Submission' },
     'about.html': { th: 'เกี่ยวกับเรา', en: 'About us' },
     'contact.html': { th: 'ติดต่อเรา', en: 'Contact' },
@@ -82,7 +80,6 @@ function handleLanguage(lang) {
 const menuItems = {
 news: { en: "News & Events", th: "ข่าวสารและกิจกรรม" },
 experts: { en: "Experts", th: "ผู้ทรงคุณวุฒิ" },
-peer: { en: "Peer Review", th: "ผู้ทรงคุณวุฒิพิจารณาผลงาน" },
 exhibition: { en: "FOFA Gallery Exhibition", th: "นิทรรศการ FOFA Gallery" },
 submission: { en: "Submission", th: "สมัครส่งผลงาน" },
 about: { en: "About us", th: "เกี่ยวกับเรา" },
