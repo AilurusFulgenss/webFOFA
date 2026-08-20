@@ -298,12 +298,13 @@ window.loadFooterContact = async function() {
   const toLink = (value, type) => {
     if (!value || value === 'No detail') return 'No detail';
     const text = String(value).trim();
-    if (type === 'email') return `<a href="mailto:${text}" class="footer-contact-link">${text}</a>`;
-    if (type === 'tel') {
-      const href = text.startsWith('http') ? text : text.startsWith('@') ? `https://line.me/R/ti/p/${text}` : `https://line.me/R/ti/p/@${text.replace(/^@/, '')}`;
-      return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="footer-contact-link">${text}</a>`;
-    }
-    const href = text.startsWith('http') ? text : `https://${text.replace(/^https?:\/\//, '')}`;
+    const hrefs = {
+      email: 'mailto:fofagalleryswu@gmail.com',
+      tel: 'https://line.me/R/ti/p/@691ubtej',
+      page: 'https://www.facebook.com/share/19KLa3rtHK/?mibextid=wwXIfr'
+    };
+    const href = hrefs[type];
+    if (!href) return text;
     return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="footer-contact-link">${text}</a>`;
   };
 
