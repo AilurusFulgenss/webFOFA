@@ -330,6 +330,29 @@ window.fofaFetch = function(url, options = {}) {
   return request.then(response => response.clone());
 };
 
+  /* =========================
+  เช็คว่าเป็นการกด Refresh หรือเปล่า -> ถ้าใช่ เคลียร์ cache เก่าทิ้ง
+  ========================= */
+  function isHardReload() {
+    try {
+      const nav = performance.getEntriesByType('navigation')[0];
+      if (nav) return nav.type === 'reload';
+    } catch (e) {}
+    // fallback สำหรับ browser เก่า
+    return performance.navigation && performance.navigation.type === 1;
+  }
+
+  function clearFofaCache() {
+    Object.keys(sessionStorage)
+      .filter(key => key.startsWith(FOFA_CACHE_PREFIX))
+      .forEach(key => sessionStorage.removeItem(key));
+    fofaRequestCache.clear();
+  }
+
+  if (isHardReload()) {
+    clearFofaCache();
+  }
+
 function preloadGalleryData() {
   const lang = localStorage.getItem('lang') || 'th';
   const requests = [
