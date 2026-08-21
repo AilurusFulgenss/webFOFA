@@ -26,8 +26,8 @@ async function loadHomePage() {
     const newsData = await newsRes.json();
     const eventsData = await eventsRes.json();
 
-    const sortedNews = sortByLatest(newsData.data || []);
-    const sortedEvents = sortByLatest(eventsData.data || []);
+    const sortedNews = sortByLatest(newsData.data || []).slice(0, 6);
+    const sortedEvents = sortByLatest(eventsData.data || []).slice(0, 6);
 
     renderNews(sortedNews, lang);
     renderEvents(sortedEvents, lang);
