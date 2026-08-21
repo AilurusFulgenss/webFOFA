@@ -231,19 +231,23 @@
       width: auto; height: auto;
       max-width: 100%;
       max-height: 55vh;
-      transform: scale(var(--modal-zoom, 1));
+      transform: translate(var(--modal-pan-x, 0px), var(--modal-pan-y, 0px)) scale(var(--modal-zoom, 1));
       opacity: 0;
       transition: transform .25s ease, opacity .6s ease;
       transform-origin: center center;
       will-change: transform;
+      cursor: zoom-in;
+      touch-action: none;
     }
+    .artwork-modal-image img.is-zoomed { cursor: grab; }
+    .artwork-modal-image img.is-dragging { cursor: grabbing; }
     .artwork-modal-overlay.active .artwork-modal-image img {
       opacity: 1;
     }
     .artwork-modal-tools {
       position: absolute;
-      top: 1rem;
-      left: 1rem;
+      right: 1rem;
+      bottom: 1rem;
       z-index: 5;
       display: flex;
       gap: .5rem;
@@ -260,6 +264,7 @@
       background: rgba(12,10,12,0.55);
       color: var(--text-main);
       backdrop-filter: blur(6px);
+      cursor: pointer;
       transition: transform .25s ease, background .25s ease, border-color .25s ease;
     }
     .artwork-modal-tool:hover {
@@ -618,17 +623,17 @@
   <!-- ===================== ARTWORK DETAIL MODAL ===================== -->
   <div id="artwork-modal-overlay" class="artwork-modal-overlay" onclick="closeArtworkModalBackdrop(event)">
     <div class="artwork-modal" id="artwork-modal">
-      <div class="artwork-modal-tools">
-        <button class="artwork-modal-tool" onclick="zoomArtworkModal(-0.2)" aria-label="Zoom out"><i class="fas fa-minus"></i></button>
-        <button class="artwork-modal-tool" onclick="zoomArtworkModal(0.2)" aria-label="Zoom in"><i class="fas fa-plus"></i></button>
-        <button class="artwork-modal-tool" onclick="fitArtworkModal()" aria-label="Fit to scale"><i class="fas fa-expand"></i></button>
-      </div>
       <button class="artwork-modal-close" onclick="closeArtworkModal()" aria-label="Close">
         <i class="fas fa-times"></i>
       </button>
       <div class="artwork-modal-scrollport" id="artwork-modal-scrollport">
         <div class="artwork-modal-image">
           <img id="modal-img" src="" alt="" />
+          <div class="artwork-modal-tools">
+            <button id="modal-zoom-toggle" class="artwork-modal-tool" onclick="toggleArtworkZoom()" aria-label="Zoom artwork">
+              <i class="fas fa-magnifying-glass-plus"></i>
+            </button>
+          </div>
         </div>
         <div class="artwork-modal-thumbs" id="modal-thumbs"></div>
         <div class="artwork-modal-details">
@@ -749,12 +754,44 @@
     }
 
     let modalZoomLevel = 1;
+    let modalPanX = 0;
+    let modalPanY = 0;
+    let modalDragStartX = 0;
+    let modalDragStartY = 0;
+    let modalDragOriginX = 0;
+    let modalDragOriginY = 0;
+
+    function updateModalImageTransform() {
+      const modalImg = document.getElementById("modal-img");
+      if (!modalImg) return;
+      modalImg.style.setProperty('--modal-zoom', modalZoomLevel);
+      modalImg.style.setProperty('--modal-pan-x', `${modalPanX}px`);
+      modalImg.style.setProperty('--modal-pan-y', `${modalPanY}px`);
+    }
+
+    function updateZoomToggle() {
+      const toggle = document.getElementById("modal-zoom-toggle");
+      const modalImg = document.getElementById("modal-img");
+      const isZoomed = modalZoomLevel > 1;
+      if (modalImg) modalImg.classList.toggle('is-zoomed', isZoomed);
+      if (!toggle) return;
+      toggle.innerHTML = `<i class="fas ${isZoomed ? 'fa-expand' : 'fa-magnifying-glass-plus'}"></i>`;
+      toggle.setAttribute('aria-label', isZoomed ? 'Fit to scale' : 'Zoom artwork');
+      toggle.title = isZoomed ? 'Fit to scale' : 'Zoom artwork';
+    }
+
+    function resetModalImagePosition() {
+      modalPanX = 0;
+      modalPanY = 0;
+      updateModalImageTransform();
+    }
 
     function setModalImage(url, alt) {
       const modalImg = document.getElementById("modal-img");
       modalImg.src = url;
       modalImg.alt = alt || "";
-      modalImg.style.setProperty('--modal-zoom', modalZoomLevel);
+      resetModalImagePosition();
+      updateZoomToggle();
       document.querySelectorAll("#modal-thumbs img").forEach(t => {
         t.classList.toggle("active", t.dataset.url === url);
       });
@@ -762,12 +799,26 @@
 
     function zoomArtworkModal(delta) {
       modalZoomLevel = Math.min(2.5, Math.max(1, Number((modalZoomLevel + delta).toFixed(2))));
-      document.getElementById("modal-img").style.setProperty('--modal-zoom', modalZoomLevel);
+      if (modalZoomLevel === 1) resetModalImagePosition();
+      updateModalImageTransform();
+      updateZoomToggle();
     }
 
     function fitArtworkModal() {
       modalZoomLevel = 1;
-      document.getElementById("modal-img").style.setProperty('--modal-zoom', modalZoomLevel);
+      resetModalImagePosition();
+      updateZoomToggle();
+    }
+
+    function toggleArtworkZoom() {
+      if (modalZoomLevel > 1) {
+        fitArtworkModal();
+      } else {
+        modalZoomLevel = 1.8;
+        resetModalImagePosition();
+        updateModalImageTransform();
+        updateZoomToggle();
+      }
     }
 
     function openArtworkModal(index) {
@@ -807,12 +858,47 @@
       const scrollEl = document.getElementById("artwork-modal-scrollport");
       scrollEl.scrollTop = 0;
       modalZoomLevel = 1;
-      document.getElementById("modal-img").style.setProperty('--modal-zoom', modalZoomLevel);
+      resetModalImagePosition();
+      updateZoomToggle();
 
       document.getElementById("artwork-modal-overlay").classList.add("active");
       document.body.classList.add("modal-open");
 
       requestAnimationFrame(updateModalFade);
+    }
+
+    const modalImageViewport = document.querySelector('.artwork-modal-image');
+    const modalImg = document.getElementById('modal-img');
+    if (modalImageViewport && modalImg) {
+      modalImg.addEventListener('wheel', (event) => {
+          event.preventDefault();
+          const delta = event.deltaY < 0 ? 0.2 : -0.2;
+          zoomArtworkModal(delta);
+        }, { passive: false });
+
+      modalImg.addEventListener('pointerdown', (event) => {
+        if (modalZoomLevel <= 1) return;
+        modalImg.setPointerCapture(event.pointerId);
+        modalDragStartX = event.clientX;
+        modalDragStartY = event.clientY;
+        modalDragOriginX = modalPanX;
+        modalDragOriginY = modalPanY;
+        modalImg.classList.add('is-dragging');
+      });
+
+      modalImg.addEventListener('pointermove', (event) => {
+        if (!modalImg.hasPointerCapture(event.pointerId)) return;
+        modalPanX = modalDragOriginX + event.clientX - modalDragStartX;
+        modalPanY = modalDragOriginY + event.clientY - modalDragStartY;
+        updateModalImageTransform();
+      });
+
+      const stopModalDrag = (event) => {
+        if (modalImg.hasPointerCapture(event.pointerId)) modalImg.releasePointerCapture(event.pointerId);
+        modalImg.classList.remove('is-dragging');
+      };
+      modalImg.addEventListener('pointerup', stopModalDrag);
+      modalImg.addEventListener('pointercancel', stopModalDrag);
     }
 
     function closeArtworkModal() {
