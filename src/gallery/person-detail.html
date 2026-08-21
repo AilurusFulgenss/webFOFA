@@ -207,7 +207,7 @@
       let fetchError = false;
 
       try {
-        const res = await fetch(`${STRAPI_URL}/api/experts/${id}?locale=${lang}&populate=img`);
+        const res = await window.fofaFetch(`${STRAPI_URL}/api/experts/${id}?locale=${lang}&populate=img`);
         if (res.ok) {
           const data = await res.json();
           person = data.data;
@@ -216,7 +216,7 @@
 
       if (!person) {
         try {
-          const res = await fetch(`${STRAPI_URL}/api/peer-reviews/${id}?locale=${lang}&populate=img`);
+          const res = await window.fofaFetch(`${STRAPI_URL}/api/peer-reviews/${id}?locale=${lang}&populate=img`);
           if (res.ok) {
             const data = await res.json();
             person = data.data;

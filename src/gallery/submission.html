@@ -154,7 +154,7 @@
       const list = document.getElementById("submissions-list");
 
       try {
-        const res = await fetch(`${STRAPI_URL}/api/submissions?locale=${lang}`);
+        const res = await window.fofaFetch(`${STRAPI_URL}/api/submissions?locale=${lang}`);
         const data = await res.json();
         const items = data.data || [];
 

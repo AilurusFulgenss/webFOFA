@@ -162,7 +162,7 @@
       document.getElementById("experts-heading").textContent = lang === "th" ? "ผู้ทรงคุณวุฒิ" : "Experts";
 
       try {
-        const res = await fetch(`${STRAPI_URL}/api/experts?locale=${lang}&populate=img`);
+        const res = await window.fofaFetch(`${STRAPI_URL}/api/experts?locale=${lang}&populate=img`);
         const data = await res.json();
         const experts = data.data || [];
         const wrapper = document.getElementById("experts-wrapper");

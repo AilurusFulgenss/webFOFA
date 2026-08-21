@@ -19,8 +19,8 @@ async function loadHomePage() {
 
   try {
     const [newsRes, eventsRes] = await Promise.all([
-      fetch(`${STRAPI_URL}/api/news?locale=${lang}&populate=img`),
-      fetch(`${STRAPI_URL}/api/events?locale=${lang}&populate=img`)
+      window.fofaFetch(`${STRAPI_URL}/api/news?locale=${lang}&populate=img`),
+      window.fofaFetch(`${STRAPI_URL}/api/events?locale=${lang}&populate=img`)
     ]);
 
     const newsData = await newsRes.json();

@@ -288,6 +288,63 @@ window.observeReveals = observeReveals;
 const EXHIBITION_STRAPI_URL = "https://healing-deer-4066e16ac3.strapiapp.com";
 window.FOFA_STRAPI_URL = EXHIBITION_STRAPI_URL;
 
+const FOFA_CACHE_PREFIX = 'fofa-api-cache:';
+const fofaRequestCache = new Map();
+
+function fofaCacheKey(url) {
+  return `${FOFA_CACHE_PREFIX}${url}`;
+}
+
+window.fofaFetch = function(url, options = {}) {
+  if (options.method && options.method.toUpperCase() !== 'GET') {
+    return fetch(url, options);
+  }
+
+  if (fofaRequestCache.has(url)) return fofaRequestCache.get(url).then(response => response.clone());
+
+  const cached = sessionStorage.getItem(fofaCacheKey(url));
+  if (cached) {
+    const response = Promise.resolve(new Response(cached, {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' }
+    }));
+    fofaRequestCache.set(url, response);
+    return response.then(result => result.clone());
+  }
+
+  const request = fetch(url, options).then(async response => {
+    if (!response.ok) throw new Error(`FOFA API request failed: ${response.status}`);
+    const body = await response.text();
+    try {
+      sessionStorage.setItem(fofaCacheKey(url), body);
+    } catch (err) {
+      console.warn('FOFA API cache is full:', err);
+    }
+    return new Response(body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: response.headers
+    });
+  });
+  fofaRequestCache.set(url, request);
+  return request.then(response => response.clone());
+};
+
+function preloadGalleryData() {
+  const lang = localStorage.getItem('lang') || 'th';
+  const requests = [
+    `${EXHIBITION_STRAPI_URL}/api/news?locale=${lang}&populate=img`,
+    `${EXHIBITION_STRAPI_URL}/api/events?locale=${lang}&populate=img`,
+    `${EXHIBITION_STRAPI_URL}/api/experts?locale=${lang}&populate=img`,
+    `${EXHIBITION_STRAPI_URL}/api/artworks?locale=${lang}&populate=img&pagination[pageSize]=100`,
+    `${EXHIBITION_STRAPI_URL}/api/contact?locale=${lang}&populate=*`,
+    `${EXHIBITION_STRAPI_URL}/api/submissions?locale=${lang}`
+  ];
+  requests.forEach(url => window.fofaFetch(url).catch(() => {}));
+}
+
+preloadGalleryData();
+
 window.loadFooterContact = async function() {
   const lang = localStorage.getItem('lang') || 'th';
   const emailEl = document.getElementById('footer-email');
@@ -309,7 +366,7 @@ window.loadFooterContact = async function() {
   };
 
   try {
-    const res = await fetch(`${window.FOFA_STRAPI_URL}/api/contact?locale=${lang}&populate=*`);
+    const res = await window.fofaFetch(`${window.FOFA_STRAPI_URL}/api/contact?locale=${lang}&populate=*`);
     const data = await res.json();
     const item = Array.isArray(data?.data) ? data.data[0] : (data?.data || {});
     const contact = item?.attributes ? item.attributes : item;
@@ -332,7 +389,7 @@ async function loadExhibitionYears() {
 
   try {
     const lang = localStorage.getItem('lang') || 'th';
-    const res = await fetch(`${EXHIBITION_STRAPI_URL}/api/artworks?locale=${lang}&fields[0]=year&pagination[pageSize]=100`);
+    const res = await window.fofaFetch(`${EXHIBITION_STRAPI_URL}/api/artworks?locale=${lang}&populate=img&pagination[pageSize]=100`);
     const data = await res.json();
     const years = [...new Set((data.data || []).map(item => item.year).filter(Boolean))]
       .sort((a, b) => b - a);

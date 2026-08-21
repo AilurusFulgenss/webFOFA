@@ -15,8 +15,8 @@
 
 const VISITOR_STRAPI_URL = window.FOFA_STRAPI_URL || "https://healing-deer-4066e16ac3.strapiapp.com";
 const VISITOR_ENDPOINT = `${VISITOR_STRAPI_URL}/api/visitors`;
-// กันไม่ให้นับซ้ำรัว ๆ เวลาผู้ชมคนเดิมเปลี่ยนหน้าไปมาในเซสชันเดียวกัน
-const VISITOR_SESSION_FLAG = "fofa_visitor_logged";
+// ลดการเรียก API ซ้ำในวันเดียวกัน แต่ยังตรวจใหม่เมื่อขึ้นวันใหม่
+const VISITOR_SESSION_FLAG = "fofa_visitor_logged_date";
 
 // ดึง public IP ของผู้เข้าชม (เบราว์เซอร์ทั่วไปไม่สามารถอ่าน IP ตัวเองได้โดยตรง
 // จึงต้องพึ่งบริการภายนอกที่คืนค่า IP กลับมาให้)
@@ -33,12 +33,28 @@ async function getClientIp() {
 
 // บันทึกผู้เข้าชม 1 รายการลง Strapi (visitor content type)
 async function trackVisitor() {
-  if (sessionStorage.getItem(VISITOR_SESSION_FLAG)) return;
-
   const ip = await getClientIp();
   const today = new Date().toISOString().slice(0, 10);
+  if (sessionStorage.getItem(VISITOR_SESSION_FLAG) === today) return;
 
   try {
+    const params = new URLSearchParams({
+      "filters[ip][$eq]": ip,
+      "filters[date][$eq]": today,
+      "pagination[pageSize]": "1"
+    });
+    const existingRes = await fetch(`${VISITOR_ENDPOINT}?${params}`);
+    if (!existingRes.ok) {
+      throw new Error(`GET ${VISITOR_ENDPOINT} -> ${existingRes.status}`);
+    }
+
+    const existingData = await existingRes.json();
+    const existingCount = existingData?.meta?.pagination?.total ?? 0;
+    if (existingCount > 0) {
+      sessionStorage.setItem(VISITOR_SESSION_FLAG, today);
+      return;
+    }
+
     const res = await fetch(VISITOR_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -56,7 +72,7 @@ async function trackVisitor() {
       throw new Error(`POST ${VISITOR_ENDPOINT} -> ${res.status} ${errBody}`);
     }
 
-    sessionStorage.setItem(VISITOR_SESSION_FLAG, "1");
+    sessionStorage.setItem(VISITOR_SESSION_FLAG, today);
   } catch (err) {
     console.error("[visitor-counter] บันทึกผู้เข้าชมไป Strapi ไม่สำเร็จ:", err);
   }

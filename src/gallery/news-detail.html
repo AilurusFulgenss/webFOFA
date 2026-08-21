@@ -193,7 +193,7 @@
       }
 
       try {
-        const res = await fetch(`${STRAPI_URL}/api/news/${id}?locale=${lang}&populate=img`);
+        const res = await window.fofaFetch(`${STRAPI_URL}/api/news/${id}?locale=${lang}&populate=img`);
         const data = await res.json();
         const item = data.data || {};
 

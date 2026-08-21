@@ -110,6 +110,7 @@
       background: #000;
     }
     .artwork-card .frame-img img { display: block; width: 100%; transition: transform .7s ease; }
+    .artwork-card .frame-img video { display: block; width: 100%; }
     .artwork-card:hover .frame-img img { transform: scale(1.06); }
     .artwork-card .frame-view {
       position: absolute; inset: 0;
@@ -241,6 +242,15 @@
     }
     .artwork-modal-image img.is-zoomed { cursor: grab; }
     .artwork-modal-image img.is-dragging { cursor: grabbing; }
+    .artwork-modal-image video {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: 55vh;
+      background: #000;
+    }
+    .artwork-modal-image video.is-hidden,
+    .artwork-modal-image img.is-hidden { display: none; }
     .artwork-modal-overlay.active .artwork-modal-image img {
       opacity: 1;
     }
@@ -411,7 +421,8 @@
     @media (max-width: 640px) {
       .hero-slide { width: 220px; height: 360px; }
     }
-    .hero-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-slide img,
+    .hero-slide video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .hero-slide::after {
       content: '';
       position: absolute; inset: 0;
@@ -629,6 +640,7 @@
       <div class="artwork-modal-scrollport" id="artwork-modal-scrollport">
         <div class="artwork-modal-image">
           <img id="modal-img" src="" alt="" />
+          <video id="modal-video" controls playsinline preload="metadata"></video>
           <div class="artwork-modal-tools">
             <button id="modal-zoom-toggle" class="artwork-modal-tool" onclick="toggleArtworkZoom()" aria-label="Zoom artwork">
               <i class="fas fa-magnifying-glass-plus"></i>
@@ -706,43 +718,44 @@
       return lang === 'en' ? btn.dataset.roundLabelEn : btn.dataset.roundLabelTh;
     }
 
-    function getImageUrl(item) {
-      const imgObj = item?.img?.[0];
+    function getArtworkMedia(item) {
+      const rawMedia = Array.isArray(item?.img)
+        ? item.img
+        : item?.img ? [item.img]
+        : Array.isArray(item?.video) ? item.video
+        : item?.video ? [item.video]
+        : [];
 
-      const img =
-        imgObj?.formats?.medium?.url ||
-        imgObj?.url ||
-        "";
-
-      if (!img) return "/images/placeholder.jpg";
-      return img;
+      return rawMedia.map(media => {
+        const mime = media?.mime || media?.type || '';
+        const url = media?.url || '';
+        const isVideo = mime.startsWith('video/') || /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url);
+        return {
+          type: isVideo ? 'video' : 'image',
+          url: isVideo
+            ? url
+            : (media?.formats?.large?.url || media?.formats?.medium?.url || url),
+          thumbnail: media?.formats?.medium?.url || media?.formats?.small?.url || url,
+          poster: media?.formats?.thumbnail?.url || media?.formats?.medium?.url || ''
+        };
+      }).filter(media => media.url);
     }
 
-    function getLargeImageUrl(item) {
-      const imgObj = item?.img?.[0];
-
-      const img =
-        imgObj?.formats?.large?.url ||
-        imgObj?.formats?.medium?.url ||
-        imgObj?.url ||
-        "";
-
-      if (!img) return "/images/placeholder.jpg";
-      return img;
+    function mediaUrl(url) {
+      if (!url) return '';
+      return url.startsWith('http') ? url : STRAPI_URL + url;
     }
 
-    // คืนค่า array ของ URL รูปทั้งหมดของ artwork ชิ้นนึง (ไม่ใช่แค่รูปแรก)
-    // ใช้ตอนสร้าง thumbnail strip ใน modal
-    function getAllImageUrls(item, size) {
-      const imgs = item?.img;
-      if (!Array.isArray(imgs) || !imgs.length) return ["/images/placeholder.jpg"];
+    function renderArtworkMedia(media, className = '') {
+      if (media.type === 'video') {
+        const poster = media.poster ? ` poster="${mediaUrl(media.poster)}"` : '';
+        return `<video src="${mediaUrl(media.url)}"${poster} class="${className}" muted autoplay loop playsinline preload="metadata"></video>`;
+      }
+      return `<img src="${mediaUrl(media.url) || '/images/placeholder.jpg'}" alt="" class="${className}" />`;
+    }
 
-      return imgs.map(imgObj => {
-        return (size === "large"
-          ? (imgObj?.formats?.large?.url || imgObj?.formats?.medium?.url)
-          : (imgObj?.formats?.medium?.url)
-        ) || imgObj?.url || "/images/placeholder.jpg";
-      });
+    function getPrimaryArtworkMedia(item) {
+      return getArtworkMedia(item)[0] || { type: 'image', url: '/images/placeholder.jpg', thumbnail: '/images/placeholder.jpg' };
     }
 
     function updateModalFade() {
@@ -772,9 +785,11 @@
     function updateZoomToggle() {
       const toggle = document.getElementById("modal-zoom-toggle");
       const modalImg = document.getElementById("modal-img");
-      const isZoomed = modalZoomLevel > 1;
+      const isVideo = modalImg?.dataset.mediaType === 'video';
+      const isZoomed = !isVideo && modalZoomLevel > 1;
       if (modalImg) modalImg.classList.toggle('is-zoomed', isZoomed);
       if (!toggle) return;
+      toggle.style.display = isVideo ? 'none' : 'inline-flex';
       toggle.innerHTML = `<i class="fas ${isZoomed ? 'fa-expand' : 'fa-magnifying-glass-plus'}"></i>`;
       toggle.setAttribute('aria-label', isZoomed ? 'Fit to scale' : 'Zoom artwork');
       toggle.title = isZoomed ? 'Fit to scale' : 'Zoom artwork';
@@ -786,14 +801,29 @@
       updateModalImageTransform();
     }
 
-    function setModalImage(url, alt) {
+    function setModalMedia(media, alt) {
       const modalImg = document.getElementById("modal-img");
-      modalImg.src = url;
+      const modalVideo = document.getElementById("modal-video");
+      const isVideo = media.type === 'video';
+      modalImg.classList.toggle('is-hidden', isVideo);
+      modalVideo.classList.toggle('is-hidden', !isVideo);
+      modalImg.dataset.mediaType = media.type;
+      modalImg.src = isVideo ? '' : mediaUrl(media.url);
       modalImg.alt = alt || "";
+      if (isVideo) {
+        modalVideo.src = mediaUrl(media.url);
+        modalVideo.poster = media.poster ? mediaUrl(media.poster) : '';
+        modalVideo.load();
+      } else {
+        modalVideo.pause();
+        modalVideo.removeAttribute('src');
+        modalVideo.load();
+      }
+      modalZoomLevel = 1;
       resetModalImagePosition();
       updateZoomToggle();
       document.querySelectorAll("#modal-thumbs img").forEach(t => {
-        t.classList.toggle("active", t.dataset.url === url);
+        t.classList.toggle("active", t.dataset.url === media.url);
       });
     }
 
@@ -811,6 +841,7 @@
     }
 
     function toggleArtworkZoom() {
+        if (document.getElementById("modal-img")?.dataset.mediaType === 'video') return;
       if (modalZoomLevel > 1) {
         fitArtworkModal();
       } else {
@@ -825,26 +856,28 @@
       const art = allArtworks[index];
       if (!art) return;
 
-      const largeUrls = getAllImageUrls(art, "large");
-      const thumbUrls = getAllImageUrls(art, "medium");
+      const mediaItems = getArtworkMedia(art);
       const title = art.title || "Untitled";
 
       const thumbsEl = document.getElementById("modal-thumbs");
-      if (largeUrls.length > 1) {
+      if (mediaItems.length > 1) {
         thumbsEl.style.display = "flex";
-        thumbsEl.innerHTML = thumbUrls.map((url, i) =>
-          `<img src="${url}" data-url="${largeUrls[i]}" alt="${title} ${i + 1}" data-thumb />`
+        thumbsEl.innerHTML = mediaItems.map((media, i) =>
+          `<img src="${mediaUrl(media.thumbnail || media.url)}" data-url="${media.url}" alt="${title} ${i + 1}" data-thumb />`
         ).join("");
         // ใช้ data attribute + event delegation แทน inline onclick กัน URL/title ที่มี quote ทำให้ syntax พัง
         thumbsEl.querySelectorAll("img[data-thumb]").forEach(t => {
-          t.addEventListener("click", () => setModalImage(t.dataset.url, title));
+          t.addEventListener("click", () => {
+            const media = mediaItems.find(item => item.url === t.dataset.url);
+            if (media) setModalMedia(media, title);
+          });
         });
       } else {
         thumbsEl.style.display = "none";
         thumbsEl.innerHTML = "";
       }
 
-      setModalImage(largeUrls[0], title);
+      setModalMedia(mediaItems[0] || getPrimaryArtworkMedia(art), title);
       document.getElementById("modal-title").textContent = art.title || "Untitled";
       document.getElementById("modal-round").textContent = roundLabel(art.round || 1);
       document.getElementById("modal-artist").textContent = art.artist || "";
@@ -945,7 +978,7 @@
 
       slidesWrap.innerHTML = heroArtworks.map((art, i) => `
         <div class="hero-slide" data-index="${i}" onclick="heroGoTo(${i})">
-          <img src="${getLargeImageUrl(art)}" alt="${art.title || 'Untitled'}" />
+          ${renderArtworkMedia(getPrimaryArtworkMedia(art))}
           <div class="hero-slide-tag">${roundLabel(art.round)}</div>
         </div>
       `).join("");
@@ -1046,7 +1079,8 @@
         return;
       }
       container.innerHTML = artworks.map((art, i) => {
-        const imgCount = Array.isArray(art.img) ? art.img.length : 0;
+        const mediaItems = getArtworkMedia(art);
+        const imgCount = mediaItems.length;
         const badge = imgCount > 1
           ? `<div class="img-count-badge"><i class="fas fa-images"></i> ${imgCount}</div>`
           : "";
@@ -1054,7 +1088,7 @@
         <div class="artwork round-${art.round || 1} artwork-card reveal break-inside-avoid mb-6" style="transition-delay:${(i % 6) * 90}ms" onclick="openArtworkModal(${i})">
           <div class="frame-img">
             ${badge}
-            <img src="${getImageUrl(art)}" class="w-full object-cover" />
+            ${renderArtworkMedia(mediaItems[0] || getPrimaryArtworkMedia(art), 'w-full object-cover')}
             <div class="frame-view"><span class="artwork-view-label"><i class="fas fa-eye"></i> <span class="label-text">ดูผลงาน</span></span></div>
           </div>
           <div class="placard">
@@ -1081,9 +1115,9 @@
       document.getElementById("exhibition-year-label").textContent = `Fofa Gallery ${year}`;
 
       try {
-        const res = await fetch(`${STRAPI_URL}/api/artworks?filters[year][$eq]=${year}&locale=${lang}&populate=img`);
+        const res = await window.fofaFetch(`${STRAPI_URL}/api/artworks?locale=${lang}&populate=img&pagination[pageSize]=100`);
         const data = await res.json();
-        allArtworks = data.data || [];
+        allArtworks = (data.data || []).filter(art => String(art.year) === String(year));
         renderArtworks(allArtworks);
         buildHeroSlides(allArtworks);
         console.log(data);
