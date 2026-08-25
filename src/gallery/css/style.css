@@ -174,9 +174,13 @@ body::before {
     .thai-language {
       font-family: 'Kanit';
       font-weight: 300;
-      font-size: 1rem !important;
+      font-size: 1.00rem !important;
       padding: 0.5rem 0.65rem !important;
       white-space: nowrap !important;
+    }
+
+    .thai-language.nav-link:hover {
+      font-weight: 600;
     }
 
     /* สำหรับ dropdown ภาษาไทย */
@@ -188,8 +192,8 @@ body::before {
     /* ปรับขนาดเมนูหลักเมื่อเป็นภาษาไทย */
     @media (max-width: 1200px) {
       .thai-language {
-        font-size: 0.7rem !important;
-        padding: 0.4rem 0.5rem !important;
+        font-size: 1.25rem !important;
+        padding: 0.5rem 0.65rem !important;
       }
     }
 
@@ -792,6 +796,7 @@ body::before {
 
 .nav-link {
   font-weight: 500;
+  font-size: 1.25rem;
   letter-spacing: .01em;
   border-radius: .5rem;
 }

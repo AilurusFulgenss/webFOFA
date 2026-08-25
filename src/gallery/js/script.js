@@ -61,12 +61,18 @@ function updateMobileMenuText(lang) {
     'submission.html': { th: 'สมัครส่งผลงาน', en: 'Submission' },
     'about.html': { th: 'เกี่ยวกับเรา', en: 'About us' },
     'contact.html': { th: 'ติดต่อเรา', en: 'Contact' },
-    'exhibition': { th: 'FOFA Gallery Exhibition', en: 'FOFA Gallery Exhibition' }
+    'exhibition': { th: 'นิทรรศการ FOFA Gallery', en: 'FOFA Gallery Exhibition' }
   };
 
   document.querySelectorAll('#mobileMenu a[href], #mobileMenu button').forEach(el => {
-    const href = el.getAttribute('href') || '';
-    const key = Object.keys(menuText).find(item => href.includes(item) || el.id === 'nav-exhibition-mobile');
+  const href = el.getAttribute('href') || '';
+
+    let key;
+    if (el.id === 'nav-exhibition-mobile') {
+      key = 'exhibition';
+    } else {
+      key = Object.keys(menuText).find(item => item !== 'exhibition' && href.includes(item));
+    }
     if (!key) return;
 
     const label = menuText[key][lang] || menuText[key].th;
@@ -83,14 +89,14 @@ function updateMobileMenuText(lang) {
 }
 
 function handleLanguage(lang) {
-const menuItems = {
-news: { en: "News & Events", th: "ข่าวสารและกิจกรรม" },
-experts: { en: "Experts", th: "ผู้ทรงคุณวุฒิ" },
-exhibition: { en: "FOFA Gallery Exhibition", th: "นิทรรศการ FOFA Gallery" },
-submission: { en: "Submission", th: "สมัครส่งผลงาน" },
-about: { en: "About us", th: "เกี่ยวกับเรา" },
-contact: { en: "Contact", th: "ติดต่อเรา" },
-langButton: { en: "EN ▼", th: "TH ▼" }
+      const menuItems = {
+      news: { en: "News & Events", th: "ข่าวสารและกิจกรรม" },
+      experts: { en: "Experts", th: "ผู้ทรงคุณวุฒิ" },
+      exhibition: { en: "FOFA Gallery Exhibition", th: "นิทรรศการ FOFA Gallery" },
+      submission: { en: "Submission", th: "สมัครส่งผลงาน" },
+      about: { en: "About us", th: "เกี่ยวกับเรา" },
+      contact: { en: "Contact", th: "ติดต่อเรา" },
+      langButton: { en: "EN ▼", th: "TH ▼" }
 };
 
 const footerLabels = {
