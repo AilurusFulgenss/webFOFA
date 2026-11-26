@@ -35,23 +35,6 @@
       font-family: Georgia, 'Times New Roman', serif;
       font-style: italic;
     }
-    .exhibition-plaque {
-      display: inline-flex;
-      align-items: center;
-      gap: .6rem;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-style: italic;
-      font-size: .8rem;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      border: 1px solid rgba(212,184,106,0.35);
-      padding: .4rem 1.1rem;
-      border-radius: 999px;
-      margin-bottom: 1.1rem;
-    }
-    .exhibition-plaque i { font-size: .65rem; }
-
     .exhibition-wall {
       position: relative;
       background:
@@ -68,29 +51,6 @@
       mix-blend-mode: overlay;
       pointer-events: none;
     }
-
-    .round-tab {
-      position: relative;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-style: italic;
-      font-size: 1.2rem;
-      color: var(--muted);
-      padding: .35rem .2rem;
-      letter-spacing: .01em;
-      background: none;
-      transition: color .3s ease;
-    }
-    .round-tab::after {
-      content: '';
-      position: absolute; left: 0; bottom: -4px;
-      width: 100%; height: 1px;
-      background: var(--accent);
-      transform: scaleX(0);
-      transition: transform .4s ease;
-    }
-    .round-tab.active { color: var(--accent); }
-    .round-tab.active::after { transform: scaleX(1); }
-    .round-divider { width: 1px; height: 1.5rem; background: rgba(212,184,106,0.25); }
 
     .artwork-card {
       background: #f4efe4;
@@ -431,23 +391,6 @@
       transition: opacity .4s ease;
     }
     .hero-slide.is-center::after { opacity: 1; }
-    .hero-slide-tag {
-      position: absolute; top: .9rem; left: .9rem; z-index: 1;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-style: italic;
-      font-size: .7rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: #f4efe4;
-      background: rgba(0,0,0,0.45);
-      border: 1px solid rgba(212,184,106,0.4);
-      padding: .3rem .7rem;
-      border-radius: 999px;
-      opacity: 0;
-      transition: opacity .5s ease .1s;
-    }
-    .hero-slide.is-center .hero-slide-tag { opacity: 1; }
-
     /* Shared caption overlay: spans the whole carousel, sits above every card
        so title/artist can visually spill past the center card's edges. */
     .hero-caption {
@@ -617,12 +560,6 @@
 
       <!-- Round Selector + Artworks -->
       <div class="exhibition-wall p-4 lg:p-5 overflow-hidden text-center relative mt-8 rounded-3xl">
-        <div class="flex items-center gap-5 justify-center mb-10 mt-10 relative reveal">
-          <button onclick="showRound(1)" id="btn1" class="round-tab active" data-round-label-th="รอบที่ 1" data-round-label-en="Round 1">รอบที่ 1</button>
-          <span class="round-divider"></span>
-          <button onclick="showRound(2)" id="btn2" class="round-tab" data-round-label-th="รอบที่ 2" data-round-label-en="Round 2">รอบที่ 2</button>
-        </div>
-
         <div id="round-content" class="columns-1 sm:columns-2 lg:columns-3 gap-6 px-4 lg:px-12 mb-16 space-y-6 transition-all duration-500 relative">
           <p class="text-muted">Loading artworks...</p>
         </div>
@@ -650,7 +587,6 @@
         <div class="artwork-modal-thumbs" id="modal-thumbs"></div>
         <div class="artwork-modal-details">
           <div class="artwork-modal-header">
-            <div class="exhibition-plaque" style="align-self:flex-start;"><i class="fas fa-compass-drafting"></i> <span id="modal-round"></span></div>
             <h2 class="artwork-modal-title" id="modal-title"></h2>
             <div class="artwork-modal-meta">
               <span id="modal-artist"></span>
@@ -710,13 +646,6 @@
   <script>
     const STRAPI_URL = "https://healing-deer-4066e16ac3.strapiapp.com";
     let allArtworks = [];
-
-    function roundLabel(round) {
-      const btn = document.getElementById('btn' + (round || 1));
-      if (!btn) return '';
-      const lang = localStorage.getItem('lang') || 'th';
-      return lang === 'en' ? btn.dataset.roundLabelEn : btn.dataset.roundLabelTh;
-    }
 
     function getArtworkMedia(item) {
       const rawMedia = Array.isArray(item?.img)
@@ -879,7 +808,6 @@
 
       setModalMedia(mediaItems[0] || getPrimaryArtworkMedia(art), title);
       document.getElementById("modal-title").textContent = art.title || "Untitled";
-      document.getElementById("modal-round").textContent = roundLabel(art.round || 1);
       document.getElementById("modal-artist").textContent = art.artist || "";
       document.getElementById("modal-year").textContent = art.year || "";
       document.getElementById("modal-meta-dot").style.display = (art.artist && art.year) ? "inline" : "none";
@@ -979,7 +907,6 @@
       slidesWrap.innerHTML = heroArtworks.map((art, i) => `
         <div class="hero-slide" data-index="${i}" onclick="heroGoTo(${i})">
           ${renderArtworkMedia(getPrimaryArtworkMedia(art))}
-          <div class="hero-slide-tag">${roundLabel(art.round)}</div>
         </div>
       `).join("");
 
@@ -1064,14 +991,6 @@
 
     window.addEventListener("resize", () => positionHeroSlides());
 
-    function showRound(round) {
-      document.querySelectorAll('.artwork').forEach(el => {
-        el.style.display = el.classList.contains('round-' + round) ? 'block' : 'none';
-      });
-      document.querySelectorAll('.round-tab').forEach(btn => btn.classList.remove('active'));
-      document.getElementById('btn' + round).classList.add('active');
-    }
-
     function renderArtworks(artworks) {
       const container = document.getElementById("round-content");
       if (!artworks.length) {
@@ -1085,7 +1004,7 @@
           ? `<div class="img-count-badge"><i class="fas fa-images"></i> ${imgCount}</div>`
           : "";
         return `
-        <div class="artwork round-${art.round || 1} artwork-card reveal break-inside-avoid mb-6" style="transition-delay:${(i % 6) * 90}ms" onclick="openArtworkModal(${i})">
+        <div class="artwork artwork-card reveal break-inside-avoid mb-6" style="transition-delay:${(i % 6) * 90}ms" onclick="openArtworkModal(${i})">
           <div class="frame-img">
             ${badge}
             ${renderArtworkMedia(mediaItems[0] || getPrimaryArtworkMedia(art), 'w-full object-cover')}
@@ -1102,22 +1021,24 @@
       document.querySelectorAll('.artwork-view-label .label-text').forEach(label => {
         label.textContent = lang === 'en' ? 'View' : 'ดูผลงาน';
       });
-      showRound(1);
       window.observeReveals && window.observeReveals(container);
     }
 
     async function loadExhibition() {
       const params = new URLSearchParams(window.location.search);
       const year = params.get("year") || new Date().getFullYear();
+      const round = params.get("round") || "1";
       const lang = localStorage.getItem('lang') || 'th';
       handleLanguage(lang);
 
-      document.getElementById("exhibition-year-label").textContent = `Fofa Gallery ${year}`;
+      document.getElementById("exhibition-year-label").textContent = `FOFA Gallery ${round} ${year}`;
 
       try {
         const res = await window.fofaFetch(`${STRAPI_URL}/api/artworks?locale=${lang}&populate=img&pagination[pageSize]=100`);
         const data = await res.json();
-        allArtworks = (data.data || []).filter(art => String(art.year) === String(year));
+        allArtworks = (data.data || []).filter(art =>
+          String(art.year) === String(year) && String(art.round || 1) === String(round)
+        );
         renderArtworks(allArtworks);
         buildHeroSlides(allArtworks);
         console.log(data);

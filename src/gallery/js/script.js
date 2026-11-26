@@ -44,11 +44,6 @@ function updateStaticText(lang) {
     if (el) el.textContent = labels[lang] || labels.th;
   });
 
-  document.querySelectorAll('[data-round-label-th], [data-round-label-en]').forEach(button => {
-    const label = lang === 'en' ? button.dataset.roundLabelEn : button.dataset.roundLabelTh;
-    if (label) button.textContent = label;
-  });
-
   document.querySelectorAll('.artwork-view-label .label-text').forEach(label => {
     label.textContent = lang === 'en' ? 'View' : 'ดูผลงาน';
   });
@@ -420,16 +415,21 @@ async function loadExhibitionYears() {
     const lang = localStorage.getItem('lang') || 'th';
     const res = await window.fofaFetch(`${EXHIBITION_STRAPI_URL}/api/artworks?locale=${lang}&populate=img&pagination[pageSize]=100`);
     const data = await res.json();
-    const years = [...new Set((data.data || []).map(item => item.year).filter(Boolean))]
-      .sort((a, b) => b - a);
+    const exhibitions = [...new Map((data.data || []).map(item => {
+      const year = item.year;
+      const round = item.round || 1;
+      return [`${year}-${round}`, { year, round }];
+    }).filter(([, exhibition]) => exhibition.year))]
+      .map(([, exhibition]) => exhibition)
+      .sort((a, b) => Number(b.year) - Number(a.year) || Number(a.round) - Number(b.round));
 
-    if (!years.length) return;
+    if (!exhibitions.length) return;
 
-    const desktopHtml = years.map(year =>
-      `<a href="exhibition?year=${year}&lang=th" class="block px-4 py-2 text-main hover:bg-accent">Fofa Gallery ${year}</a>`
+    const desktopHtml = exhibitions.map(({ year, round }) =>
+      `<a href="exhibition?year=${year}&round=${round}&lang=${lang}" class="block px-4 py-2 text-main hover:bg-accent">FOFA Gallery ${round} ${year}</a>`
     ).join("");
-    const mobileHtml = years.map(year =>
-      `<a href="exhibition?year=${year}&lang=th" class="block text-white py-3 px-10">Fofa Gallery ${year}</a>`
+    const mobileHtml = exhibitions.map(({ year, round }) =>
+      `<a href="exhibition?year=${year}&round=${round}&lang=${lang}" class="block text-white py-3 px-10">FOFA Gallery ${round} ${year}</a>`
     ).join("");
 
     desktopMenus.forEach(el => el.innerHTML = desktopHtml);
