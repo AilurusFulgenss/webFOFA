@@ -3,6 +3,7 @@
 ========================= */
 function updateBackLinks(lang) {
   document.querySelectorAll('.back-link').forEach(link => {
+    if (link.id === 'artwork-back') return;
     const icon = link.querySelector('i');
     const iconHtml = icon ? icon.outerHTML : '';
     const text = lang === 'en'

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="/gallery/" />
+  <title>Artwork Detail | FOFA Gallery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .artwork-detail-shell { max-width: 1255px; margin: 2rem auto 0; }
+    .artwork-detail-back { margin-left: 1.25rem; }
+    .artist-detail-section {
+      position: relative;
+      margin-top: 1.25rem;
+      padding: 3.5rem 4.5rem;
+      overflow: hidden;
+      background: var(--card-bg);
+      border-radius: 3px;
+    }
+    .artist-detail-grid { position: relative; display: grid; grid-template-columns: minmax(260px,.75fr) minmax(0,1.25fr); align-items: center; gap: 4rem; }
+    .artist-photo-wrap { position: relative; width: min(100%, 390px); margin: 0 auto; }
+    .artist-photo-wrap::before,
+    .artist-photo-wrap::after {
+      content: ''; position: absolute; width: 58px; height: 58px; z-index: 2; pointer-events: none;
+      border-color: rgba(212,184,106,.38); border-style: solid;
+    }
+    .artist-photo-wrap::before { top: -10px; left: -10px; border-width: 1px 0 0 1px; }
+    .artist-photo-wrap::after { right: -10px; bottom: -10px; border-width: 0 1px 1px 0; }
+    .artist-photo { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; background: #090909; border: 10px solid #f4efe4; box-shadow: 0 24px 50px -28px rgba(0,0,0,.85); }
+    .artist-photo.is-empty { visibility: hidden; }
+    .artist-role { margin-bottom: .7rem; color: var(--accent); font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; }
+    .artist-name { margin: 0 0 1rem; color: var(--text-main); font-size: clamp(2.1rem,4vw,4.2rem); line-height: 1; font-weight: 500; }
+    .artist-divider { width: 64px; height: 3px; margin-bottom: 1.5rem; border-radius: 999px; background: linear-gradient(90deg,var(--accent-dark),var(--accent)); }
+    .artist-affiliation { max-width: 620px; color: var(--muted); font-size: 1.02rem; line-height: 1.85; }
+
+    .artwork-detail-layout { margin-top: 2.25rem; background: var(--card-bg); overflow: hidden; }
+    .artwork-header { display: grid; grid-template-columns: minmax(0,1fr) minmax(260px,.55fr); align-items: end; gap: 2.5rem; padding: 2.5rem 3rem 1.75rem; }
+    .artwork-title { margin: 0; font-size: clamp(2.4rem,5vw,5rem); font-weight: 300; font-style: italic; line-height: .95; }
+    .artwork-meta { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .65rem; color: var(--accent); text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; }
+    .artwork-content { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(300px,.65fr); border-top: 1px solid rgba(212,184,106,.12); }
+    .artwork-media-column { min-width: 0; background: #090909; }
+    .artwork-main-media { position: relative; height: 520px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .artwork-main-media img, .artwork-main-media video { width: 100%; height: 520px; object-fit: contain; background: #090909; }
+    .artwork-main-media.is-hidden { display: none; }
+    .artwork-thumbs { display: flex; gap: .65rem; min-height: 82px; padding: .75rem 1rem; overflow-x: auto; border-top: 1px solid rgba(212,184,106,.12); background: #111; scrollbar-width: thin; }
+    .artwork-thumb { position: relative; width: 92px; height: 64px; flex: 0 0 92px; border: 1px solid rgba(212,184,106,.14); border-radius: 2px; background: #000; opacity: .48; cursor: pointer; overflow: hidden; transition: opacity .25s ease,border-color .25s ease,transform .25s ease; }
+    .artwork-thumb:hover { opacity: .8; transform: translateY(-2px); }
+    .artwork-thumb.active { opacity: 1; border-color: var(--accent); }
+    .artwork-thumb img, .artwork-thumb video { width: 100%; height: 100%; object-fit: cover; }
+    .artwork-info { display: flex; flex-direction: column; justify-content: center; padding: 3.25rem; border-left: 1px solid rgba(212,184,106,.12); }
+    .artwork-divider { width: 72px; height: 1px; margin-bottom: 1.35rem; background: linear-gradient(90deg,var(--accent),transparent); }
+    .artwork-description { max-height: 320px; overflow-y: auto; color: #ccc5ba; font-size: 1rem; line-height: 1.85; white-space: pre-line; }
+    .loading-copy { color: var(--muted); }
+
+    @media (max-width:900px) {
+      .artist-detail-section { padding: 2.25rem 1.25rem; }
+      .artist-detail-grid { grid-template-columns: minmax(180px,.65fr) minmax(0,1.35fr); gap:2rem; }
+      .artwork-header { grid-template-columns:1fr; gap:1rem; padding:2rem 1.25rem 1.25rem; }
+      .artwork-meta { justify-content:flex-start; }
+      .artwork-content { grid-template-columns:1fr; }
+      .artwork-main-media, .artwork-main-media img, .artwork-main-media video { height:390px; }
+      .artwork-info { padding:2rem 1.25rem 3rem; border-left:0; border-top:1px solid rgba(212,184,106,.12); }
+    }
+    @media (max-width:560px) {
+      .artwork-detail-shell { margin-top:1rem; }
+      .artist-detail-grid { grid-template-columns:1fr; gap:2rem; }
+      .artist-photo-wrap { width:min(78vw,280px); }
+      .artist-name { font-size:2.25rem; }
+      .artist-affiliation { font-size:.92rem; }
+      .artwork-main-media, .artwork-main-media img, .artwork-main-media video { height:330px; }
+      .artwork-thumb { width:76px; height:56px; flex-basis:76px; }
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden bg-cover bg-center">
+  <div class="flex flex-col justify-center content-container pt-[60px] lg:pt-0">
+
+    <!-- Header Section (Logo) -->
+    <div class="flex justify-center pt-8 pb-4">
+      <a href="index.html?lang=th">
+        <img src="images/Fofalogo.png" alt="Fofa Gallery Logo" class="object-contain w-[60vw] md:w-[30vw] max-h-[183px]" />
+      </a>
+    </div>
+
+    <!-- ===================== NAVBAR ===================== -->
+    <div class="mx-auto w-full lg:w-[1255px] relative">
+      <div class="bg-navbar fixed lg:relative w-full top-0 z-50">
+        <div class="lg:hidden flex justify-between items-center px-4 py-4">
+          <button id="hamburgerBtn" class="text-white text-2xl">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="relative">
+            <button id="langButtonMobile" class="min-w-[110px] text-white text-lg py-2 px-3">EN ▼</button>
+            <div id="langDropdownMobile" class="dropdown absolute right-0 mt-2">
+              <a data-lang-link="en" href="#" class="block px-4 py-2 text-white hover:bg-[#5c4838]">English</a>
+              <a data-lang-link="th" href="#" class="block px-4 py-2 text-white hover:bg-[#5c4838]">Thai</a>
+            </div>
+          </div>
+        </div>
+        <div id="navMenu" class="hidden lg:flex flex-nowrap w-full h-[110px] items-center justify-center px-4 lg:px-12 gap-x-3">
+          <a id="nav-news" href="news.html?lang=th" class="nav-link">ข่าวสารและกิจกรรม</a>
+          <a id="nav-experts" href="experts.html?lang=th" class="nav-link">ผู้ทรงคุณวุฒิ</a>
+          <div class="relative group">
+            <button id="nav-exhibition" class="nav-link">FOFA Gallery Exhibition</button>
+            <div id="exhibition-years-desktop" class="dropdown absolute left-0 mt-0 bg-accent-dark shadow-lg rounded-lg z-50 min-w-full hidden group-hover:block">
+              <a href="exhibition?year=2025&lang=th" class="block px-4 py-2 text-main hover:bg-accent">Fofa Gallery 2025</a>
+              <a href="exhibition?year=2024&lang=th" class="block px-4 py-2 text-main hover:bg-accent">Fofa Gallery 2024</a>
+            </div>
+          </div>
+          <a id="nav-submission" href="submission.html?lang=th" class="nav-link">สมัครส่งผลงาน</a>
+          <a id="nav-about" href="about.html?lang=th" class="nav-link">เกี่ยวกับเรา</a>
+          <a id="nav-contact" href="contact.html?lang=th" class="nav-link">ติดต่อเรา</a>
+          <div class="relative group">
+            <button id="langButton" class="min-w-[110px]">EN ▼</button>
+            <div class="dropdown absolute left-0 mt-0 bg-[#705944] shadow-lg rounded-lg z-50 w-full min-w-full hidden group-hover:block">
+              <a data-lang-link="en" href="#" class="block px-4 py-2 text-white hover:bg-[#5c4838]">English</a>
+              <a data-lang-link="th" href="#" class="block px-4 py-2 text-white hover:bg-[#5c4838]">Thai</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="mobileMenu" class="lg:hidden">
+        <div class="mobile-menu-header">
+          <button id="closeMenuBtn" class="text-white text-2xl"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="py-10">
+          <a href="news.html?lang=th" class="block text-white text-xl py-3 px-6">ข่าวสารและกิจกรรม</a>
+          <a href="experts.html?lang=th" class="block text-white text-xl py-3 px-6">ผู้ทรงคุณวุฒิ</a>
+          <div class="relative">
+            <button id="nav-exhibition-mobile" class="flex justify-between items-center w-full text-white text-xl py-3 px-6">
+              <span>FOFA Gallery Exhibition</span><i class="fas fa-chevron-down ml-2"></i>
+            </button>
+            <div id="exhibition-years-mobile" class="dropdown">
+              <a href="exhibition?year=2025&lang=th" class="block text-white py-3 px-10">FOFA Gallery 2025</a>
+              <a href="exhibition?year=2024&lang=th" class="block text-white py-3 px-10">FOFA Gallery 2024</a>
+            </div>
+          </div>
+          <a href="submission.html?lang=th" class="block text-white text-xl py-3 px-6">สมัครส่งผลงาน</a>
+          <a href="about.html?lang=th" class="block text-white text-xl py-3 px-6">เกี่ยวกับเรา</a>
+          <a href="contact.html?lang=th" class="block text-white text-xl py-3 px-6">ติดต่อเรา</a>
+        </div>
+      </div>
+    </div>
+    <!-- ===================== END NAVBAR ===================== -->
+
+    <!-- Artwork Detail Section -->    
+      <section class="artist-detail-section card-bg p-4 lg:p-12 overflow-hidden rounded-3xl relative">
+        <a id="artwork-back" href="exhibition.html" class="back-link artwork-detail-back"><i class="fas fa-arrow-left"></i><span id="back-label">กลับไป FOFA Gallery</span></a>
+
+        <div class="glow-orb glow-orb-gold w-64 h-64 -top-10 left-[10%] animate-drift"></div>
+        <div class="glow-orb glow-orb-plum w-64 h-64 -bottom-10 right-[10%] animate-drift-slow"></div>
+        <div class="artist-detail-grid">
+          <div class="artist-photo-wrap reveal-scale">
+            <img id="artist-photo" class="artist-photo is-empty" src="" alt="" />
+          </div>
+          <div class="reveal">
+            <p class="eyebrow">Artist</p>
+            <div id="artist-role" class="artist-role"></div>
+            <h2 id="artist-name" class="artist-name"></h2>
+            <div class="artist-divider"></div>
+            <div id="artist-affiliation" class="artist-affiliation prose-fofa"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="artwork-detail-layout">
+        <header class="artwork-header">
+          <h1 id="artwork-title" class="artwork-title">Loading...</h1>
+          <div class="artwork-meta"><span id="artwork-artist"></span><span id="artwork-year"></span></div>
+        </header>
+        <div class="artwork-content">
+          <div class="artwork-media-column">
+            <div id="artwork-main-image" class="artwork-main-media"><img id="artwork-image" src="images/placeholder.jpg" alt="Artwork" /></div>
+            <div id="artwork-main-video" class="artwork-main-media is-hidden"><video id="artwork-video" controls playsinline preload="metadata"></video></div>
+            <div id="artwork-thumbs" class="artwork-thumbs"></div>
+          </div>
+          <div class="artwork-info">
+            <p class="eyebrow">Artwork</p>
+            <div class="artwork-divider"></div>
+            <p id="artwork-description" class="artwork-description loading-copy">Loading artwork...</p>
+          </div>
+        </div>
+      </section>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <div class="mx-auto w-full lg:w-[1255px] mt-16 py-16 px-4 lg:px-8" style="background: #000000">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div class="flex flex-col items-center">
+        <hr class="w-2/3 border border-black mb-4" />
+        <img src="images/Fofalogo.png" alt="Fofa Gallery Logo" class="h-[100px] object-contain" />
+        <div class="mt-4 flex w-full items-center justify-center gap-8">
+          <img src="images/caddt.png" alt="CADD&T" class="h-14 w-12 object-contain" />
+          <img src="images/triton.png" alt="Triton College" class="h-12 w-36 object-contain" />
+        </div>
+        <hr class="w-2/3 border border-black mt-4" />
+        <div class="text-sm mt-4 space-y-1" style="color: rgba(191,183,161,0.7)">
+          <div><span id="footer-date"></span></div>
+          <div><span id="footer-today-label">เข้าชมวันนี้:</span> <span id="footer-today">...</span></div>
+          <div><span id="footer-total-label">รวมทั้งหมด:</span> <span id="footer-total">...</span></div>
+        </div>
+      </div>
+      <div>
+        <h2 class="font-bold" style="color:var(--text-main); font-size:1.5rem; margin-bottom:3rem;">Menu</h2>
+        <ul class="space-y-2">
+          <li><a id="footer-news" href="news.html?lang=th" class="footer-link">ข่าวสารและกิจกรรม</a></li>
+          <li><a id="footer-experts" href="experts.html?lang=th" class="footer-link">ผู้ทรงคุณวุฒิ</a></li>
+          <li><a id="footer-exhibition" href="exhibition.html?lang=th" class="footer-link">นิทรรศการ FOFA Gallery</a></li>
+          <li><a id="footer-submission" href="submission.html?lang=th" class="footer-link">สมัครส่งผลงาน</a></li>
+          <li><a id="footer-about" href="about.html?lang=th" class="footer-link">เกี่ยวกับเรา</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-bold text-white text-2xl lg:text-3xl mb-12">Contact</h2>
+        <p id="footer-email">Loading...</p>
+        <p id="footer-tel">Loading...</p>
+        <p id="footer-page">Loading...</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.getElementById('footer-date').textContent = new Date().toISOString().slice(0,10);
+  </script>
+  <!-- ===================== END FOOTER ===================== -->
+
+  <script src="js/script.js" defer></script>
+  <script src="js/visitor-counter.js" defer></script>
+  <script>
+    const STRAPI_URL = "https://healing-deer-4066e16ac3.strapiapp.com";
+
+    function mediaUrl(url) {
+      if (!url) return "";
+      return url.startsWith("http") ? url : STRAPI_URL + url;
+    }
+
+    function getArtworkMedia(item) {
+      const raw = [];
+      if (Array.isArray(item?.img)) raw.push(...item.img);
+      else if (item?.img) raw.push(item.img);
+      if (Array.isArray(item?.video)) raw.push(...item.video);
+      else if (item?.video) raw.push(item.video);
+
+      return raw.map(media => {
+        const mime = media?.mime || media?.type || "";
+        const url = media?.url || "";
+        const isVideo = mime.startsWith("video/") || /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url);
+        return {
+          type: isVideo ? "video" : "image",
+          url,
+          thumbnail: media?.formats?.small?.url || media?.formats?.thumbnail?.url || url,
+          poster: media?.formats?.thumbnail?.url || media?.formats?.medium?.url || ""
+        };
+      }).filter(media => media.url);
+    }
+
+    function setMedia(media) {
+      const imageWrap = document.getElementById("artwork-main-image");
+      const videoWrap = document.getElementById("artwork-main-video");
+      const image = document.getElementById("artwork-image");
+      const video = document.getElementById("artwork-video");
+
+      if (media.type === "video") {
+        imageWrap.classList.add("is-hidden");
+        videoWrap.classList.remove("is-hidden");
+        video.src = mediaUrl(media.url);
+        video.poster = mediaUrl(media.poster);
+        video.load();
+      } else {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+        videoWrap.classList.add("is-hidden");
+        imageWrap.classList.remove("is-hidden");
+        image.src = mediaUrl(media.url);
+      }
+
+      document.querySelectorAll(".artwork-thumb").forEach(thumb => {
+        thumb.classList.toggle("active", thumb.dataset.url === media.url);
+      });
+    }
+
+    async function loadArtworkDetail() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+      let year = params.get("year") || new Date().getFullYear();
+      let round = params.get("round") || "1";
+      const lang = params.get("lang") || localStorage.getItem("lang") || "th";
+      localStorage.setItem("lang", lang);
+      if (typeof handleLanguage === "function") handleLanguage(lang);
+
+      const back = document.getElementById("artwork-back");
+      const backLabel = document.getElementById("back-label");
+
+      try {
+        let art = null;
+        if (id) {
+          const detailUrl = `${STRAPI_URL}/api/artworks/${encodeURIComponent(id)}?locale=${lang}&populate=img,video`;
+          const res = await window.fofaFetch(detailUrl);
+          if (res.ok) art = (await res.json()).data;
+        }
+
+        if (!art) {
+          const listRes = await window.fofaFetch(`${STRAPI_URL}/api/artworks?locale=${lang}&populate=img,video&pagination[pageSize]=100`);
+          const list = await listRes.json();
+          art = id
+            ? (list.data || []).find(item => item.documentId === id)
+            : (list.data || [])[0];
+        }
+
+        if (!art) throw new Error(id ? "Artwork not found" : "No preview artwork available");
+
+        year = art.year || year;
+        round = art.round || round;
+        if (back) {
+          back.href = `exhibition.html?year=${encodeURIComponent(year)}&round=${encodeURIComponent(round)}&lang=${encodeURIComponent(lang)}`;
+        }
+        if (backLabel) backLabel.textContent = lang === "en"
+          ? `Back to FOFA Gallery ${round} ${year}`
+          : `กลับไป FOFA Gallery ${round} ${year}`;
+
+        const artistProfile = {
+          name: typeof art.artist === "object" ? (art.artist?.name || art.artist?.title || "") : (art.artist || art.artistName || art.artist_name || ""),
+          role: art.artistRole || art.artist_role || art.artistPosition || art.artist_position || "",
+          affiliation: art.artistAffiliation || art.artist_affiliation || art.affiliation || "",
+          image: art.artistImage?.url || art.artistImg?.url || art.artist_image?.url || art.artistProfile?.image?.url || ""
+        };
+
+        const artistPhoto = document.getElementById("artist-photo");
+        artistPhoto.src = artistProfile.image ? mediaUrl(artistProfile.image) : "";
+        artistPhoto.alt = artistProfile.name || "Artist";
+        artistPhoto.classList.toggle("is-empty", !artistProfile.image);
+
+        const setText = (id, value) => {
+          const element = document.getElementById(id);
+          if (element) element.textContent = value;
+        };
+
+        setText("artist-name", artistProfile.name);
+        setText("artist-role", artistProfile.role);
+        setText("artist-affiliation", artistProfile.affiliation);
+
+        setText("artwork-title", art.title || "Untitled");
+        document.title = `${art.title || "Artwork"} | FOFA Gallery`;
+        setText("artwork-artist", artistProfile.name);
+        setText("artwork-year", art.year || year);
+        setText("artwork-description", art.description || "");
+        document.getElementById("artwork-description")?.classList.remove("loading-copy");
+
+        const media = getArtworkMedia(art);
+        if (!media.length) media.push({ type: "image", url: "/images/placeholder.jpg", thumbnail: "/images/placeholder.jpg" });
+        setMedia(media[0]);
+
+        const thumbs = document.getElementById("artwork-thumbs");
+        thumbs.style.display = media.length > 1 ? "flex" : "none";
+        thumbs.innerHTML = media.map((item, index) => `
+          <button type="button" class="artwork-thumb${index === 0 ? " active" : ""}" data-url="${item.url}" aria-label="View media ${index + 1}">
+            ${item.type === "video" ? `<video src="${mediaUrl(item.url)}" muted preload="metadata"></video>` : `<img src="${mediaUrl(item.thumbnail || item.url)}" alt="${art.title || "Artwork"} ${index + 1}" />`}
+          </button>`).join("");
+        thumbs.querySelectorAll(".artwork-thumb").forEach((thumb, index) => {
+          thumb.addEventListener("click", () => setMedia(media[index]));
+        });
+      } catch (error) {
+        console.error("Failed to load artwork detail:", error);
+        const errorTitle = document.getElementById("artwork-title");
+        const errorDescription = document.getElementById("artwork-description");
+        if (errorTitle) {
+          errorTitle.textContent = id
+            ? (lang === "en" ? "Artwork not found" : "ไม่พบผลงาน")
+            : (lang === "en" ? "Preview unavailable" : "โหลดตัวอย่างผลงานไม่ได้");
+        }
+        if (errorDescription) errorDescription.textContent = "";
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadArtworkDetail();
+
+      document.querySelectorAll('[data-lang-link]').forEach(link => {
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          const lang = link.dataset.langLink;
+          localStorage.setItem('lang', lang);
+
+          const params = new URLSearchParams(window.location.search);
+          params.set('lang', lang);
+          window.history.replaceState({}, '', `${window.location.pathname}?${params.toString()}`);
+
+          if (typeof handleLanguage === 'function') handleLanguage(lang);
+          loadArtworkDetail();
+        });
+      });
+    });
+  </script>
+</body>
+</html>

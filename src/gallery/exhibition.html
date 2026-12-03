@@ -356,6 +356,200 @@
     }
     body.modal-open { overflow: hidden; }
 
+    /* ---- Artwork detail editorial layout ---- */
+    .artwork-modal {
+      max-width: 1180px;
+      height: min(88vh, 820px);
+      border-radius: 10px;
+      background: #151214;
+    }
+    .artwork-modal-scrollport {
+      height: 100%;
+      max-height: none;
+    }
+    .artwork-modal-close {
+      top: 1rem;
+      right: 1rem;
+      z-index: 20;
+    }
+    .modal-artist-section {
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr);
+      align-items: center;
+      gap: 2rem;
+      min-height: 210px;
+      padding: 1.75rem 5rem 1.75rem 1.75rem;
+      border-bottom: 1px solid rgba(212,184,106,0.18);
+      background:
+        linear-gradient(100deg, rgba(212,184,106,0.07), transparent 48%),
+        #1b1719;
+    }
+    .modal-artist-image-wrap {
+      width: 168px;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #0c0b0c;
+      border: 1px solid rgba(212,184,106,0.24);
+    }
+    .modal-artist-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .modal-artist-image.is-empty { display: none; }
+    .modal-artist-copy { min-width: 0; }
+    .modal-artist-role {
+      margin-bottom: .55rem;
+      color: var(--accent);
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .modal-artist-name {
+      margin: 0 0 .75rem;
+      color: var(--text-main);
+      font-size: clamp(1.75rem, 3vw, 2.8rem);
+      line-height: 1;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+    .modal-artist-affiliation {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+    .modal-work-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, .65fr);
+      min-height: 510px;
+    }
+    .modal-media-column {
+      min-width: 0;
+      background: #090909;
+      border-right: 1px solid rgba(212,184,106,0.14);
+    }
+    .artwork-modal-image { height: 440px; max-height: none; }
+    .artwork-modal-image img,
+    .artwork-modal-image video {
+      width: 100%;
+      height: 440px;
+      max-width: none;
+      max-height: none;
+      object-fit: contain;
+    }
+    .artwork-modal-thumbs {
+      min-height: 70px;
+      padding: .75rem;
+      background: #111;
+    }
+    .artwork-modal-thumbs [data-thumb] {
+      position: relative;
+      width: 78px;
+      height: 58px;
+      flex: 0 0 78px;
+      overflow: hidden;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      padding: 0;
+      background: #000;
+      opacity: .55;
+      cursor: pointer;
+      transition: opacity .25s ease, border-color .25s ease;
+    }
+    .artwork-modal-thumbs [data-thumb]:hover,
+    .artwork-modal-thumbs [data-thumb].active { opacity: 1; }
+    .artwork-modal-thumbs [data-thumb].active { border-color: var(--accent); }
+    .artwork-modal-thumbs [data-thumb] img,
+    .artwork-modal-thumbs [data-thumb] video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .modal-thumb-video::after {
+      content: 'PLAY';
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      padding: 2px 4px;
+      background: rgba(0,0,0,.72);
+      color: #fff;
+      font-size: .55rem;
+      letter-spacing: .08em;
+    }
+    .artwork-modal-details {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3rem;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(212,184,106,.08), transparent 42%),
+        #151214;
+    }
+    .artwork-modal-header { position: static; padding: 0; background: none; }
+    .artwork-modal-title {
+      max-width: 520px;
+      margin: 0 0 1.15rem;
+      font-family: 'Adam', 'Kanit', sans-serif;
+      font-size: clamp(2rem, 4vw, 4.25rem);
+      font-style: italic;
+      font-weight: 300;
+      line-height: .98;
+      letter-spacing: 0;
+    }
+    .artwork-modal-meta {
+      margin-bottom: 1.25rem;
+      font-family: 'Adam', 'Kanit', sans-serif;
+      letter-spacing: .12em;
+    }
+    .artwork-modal-divider { width: 72px; margin-bottom: 1.35rem; }
+    .artwork-modal-scroll { max-height: 220px; overflow-y: auto; padding: 0; }
+    .artwork-modal-desc {
+      color: #ccc5ba;
+      font-family: 'Adam', 'Kanit', sans-serif;
+      font-size: .95rem;
+      line-height: 1.85;
+    }
+    .artwork-modal-fade { display: none; }
+
+    @media (max-width: 900px) {
+      .artwork-modal { height: calc(100vh - 2rem); max-height: none; }
+      .modal-artist-section {
+        grid-template-columns: 112px minmax(0, 1fr);
+        min-height: 160px;
+        gap: 1.25rem;
+        padding: 1.25rem 4rem 1.25rem 1.25rem;
+      }
+      .modal-artist-image-wrap { width: 112px; }
+      .modal-artist-name { font-size: 1.55rem; }
+      .modal-work-layout { grid-template-columns: 1fr; }
+      .modal-media-column { border-right: 0; border-bottom: 1px solid rgba(212,184,106,0.14); }
+      .artwork-modal-image,
+      .artwork-modal-image img,
+      .artwork-modal-image video { height: 390px; }
+      .artwork-modal-details { padding: 2rem 1.25rem 3rem; }
+      .artwork-modal-title { font-size: clamp(2rem, 10vw, 3.25rem); }
+    }
+    @media (max-width: 560px) {
+      .artwork-modal-overlay { padding: 0; }
+      .artwork-modal { height: 100vh; border-radius: 0; }
+      .modal-artist-section {
+        grid-template-columns: 88px minmax(0, 1fr);
+        min-height: 132px;
+        gap: 1rem;
+        padding: 1rem 3.5rem 1rem 1rem;
+      }
+      .modal-artist-image-wrap { width: 88px; }
+      .modal-artist-role { font-size: .58rem; }
+      .modal-artist-name { font-size: 1.25rem; }
+      .modal-artist-affiliation { font-size: .75rem; line-height: 1.5; }
+      .artwork-modal-image,
+      .artwork-modal-image img,
+      .artwork-modal-image video { height: 330px; }
+    }
+
     /* ---- Hero fan carousel ---- */
     .hero-carousel { background: #0c0a0d; }
     .hero-track {
@@ -568,42 +762,6 @@
     </div>
   </div>
 
-  <!-- ===================== ARTWORK DETAIL MODAL ===================== -->
-  <div id="artwork-modal-overlay" class="artwork-modal-overlay" onclick="closeArtworkModalBackdrop(event)">
-    <div class="artwork-modal" id="artwork-modal">
-      <button class="artwork-modal-close" onclick="closeArtworkModal()" aria-label="Close">
-        <i class="fas fa-times"></i>
-      </button>
-      <div class="artwork-modal-scrollport" id="artwork-modal-scrollport">
-        <div class="artwork-modal-image">
-          <img id="modal-img" src="" alt="" />
-          <video id="modal-video" controls playsinline preload="metadata"></video>
-          <div class="artwork-modal-tools">
-            <button id="modal-zoom-toggle" class="artwork-modal-tool" onclick="toggleArtworkZoom()" aria-label="Zoom artwork">
-              <i class="fas fa-magnifying-glass-plus"></i>
-            </button>
-          </div>
-        </div>
-        <div class="artwork-modal-thumbs" id="modal-thumbs"></div>
-        <div class="artwork-modal-details">
-          <div class="artwork-modal-header">
-            <h2 class="artwork-modal-title" id="modal-title"></h2>
-            <div class="artwork-modal-meta">
-              <span id="modal-artist"></span>
-              <span class="artwork-modal-dot" id="modal-meta-dot">•</span>
-              <span id="modal-year"></span>
-            </div>
-            <div class="artwork-modal-divider"></div>
-          </div>
-          <div class="artwork-modal-scroll" id="modal-scroll">
-            <p class="artwork-modal-desc" id="modal-desc"></p>
-          </div>
-          <div class="artwork-modal-fade" id="modal-fade" aria-hidden="true"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- ===================== FOOTER ===================== -->
   <div class="mx-auto w-full lg:w-[1255px] mt-16 py-16 px-4 lg:px-8" style="background: #000000">
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -690,197 +848,6 @@
     function getPrimaryArtworkMedia(item) {
       return getArtworkMedia(item)[0] || { type: 'image', url: '/images/placeholder.jpg', thumbnail: '/images/placeholder.jpg' };
     }
-
-    function updateModalFade() {
-      const scrollEl = document.getElementById("artwork-modal-scrollport");
-      const fadeEl = document.getElementById("modal-fade");
-      if (!scrollEl || !fadeEl) return;
-      const hasMore = scrollEl.scrollHeight - scrollEl.scrollTop - scrollEl.clientHeight > 4;
-      fadeEl.classList.toggle("visible", hasMore);
-    }
-
-    let modalZoomLevel = 1;
-    let modalPanX = 0;
-    let modalPanY = 0;
-    let modalDragStartX = 0;
-    let modalDragStartY = 0;
-    let modalDragOriginX = 0;
-    let modalDragOriginY = 0;
-
-    function updateModalImageTransform() {
-      const modalImg = document.getElementById("modal-img");
-      if (!modalImg) return;
-      modalImg.style.setProperty('--modal-zoom', modalZoomLevel);
-      modalImg.style.setProperty('--modal-pan-x', `${modalPanX}px`);
-      modalImg.style.setProperty('--modal-pan-y', `${modalPanY}px`);
-    }
-
-    function updateZoomToggle() {
-      const toggle = document.getElementById("modal-zoom-toggle");
-      const modalImg = document.getElementById("modal-img");
-      const isVideo = modalImg?.dataset.mediaType === 'video';
-      const isZoomed = !isVideo && modalZoomLevel > 1;
-      if (modalImg) modalImg.classList.toggle('is-zoomed', isZoomed);
-      if (!toggle) return;
-      toggle.style.display = isVideo ? 'none' : 'inline-flex';
-      toggle.innerHTML = `<i class="fas ${isZoomed ? 'fa-expand' : 'fa-magnifying-glass-plus'}"></i>`;
-      toggle.setAttribute('aria-label', isZoomed ? 'Fit to scale' : 'Zoom artwork');
-      toggle.title = isZoomed ? 'Fit to scale' : 'Zoom artwork';
-    }
-
-    function resetModalImagePosition() {
-      modalPanX = 0;
-      modalPanY = 0;
-      updateModalImageTransform();
-    }
-
-    function setModalMedia(media, alt) {
-      const modalImg = document.getElementById("modal-img");
-      const modalVideo = document.getElementById("modal-video");
-      const isVideo = media.type === 'video';
-      modalImg.classList.toggle('is-hidden', isVideo);
-      modalVideo.classList.toggle('is-hidden', !isVideo);
-      modalImg.dataset.mediaType = media.type;
-      modalImg.src = isVideo ? '' : mediaUrl(media.url);
-      modalImg.alt = alt || "";
-      if (isVideo) {
-        modalVideo.src = mediaUrl(media.url);
-        modalVideo.poster = media.poster ? mediaUrl(media.poster) : '';
-        modalVideo.load();
-      } else {
-        modalVideo.pause();
-        modalVideo.removeAttribute('src');
-        modalVideo.load();
-      }
-      modalZoomLevel = 1;
-      resetModalImagePosition();
-      updateZoomToggle();
-      document.querySelectorAll("#modal-thumbs img").forEach(t => {
-        t.classList.toggle("active", t.dataset.url === media.url);
-      });
-    }
-
-    function zoomArtworkModal(delta) {
-      modalZoomLevel = Math.min(2.5, Math.max(1, Number((modalZoomLevel + delta).toFixed(2))));
-      if (modalZoomLevel === 1) resetModalImagePosition();
-      updateModalImageTransform();
-      updateZoomToggle();
-    }
-
-    function fitArtworkModal() {
-      modalZoomLevel = 1;
-      resetModalImagePosition();
-      updateZoomToggle();
-    }
-
-    function toggleArtworkZoom() {
-        if (document.getElementById("modal-img")?.dataset.mediaType === 'video') return;
-      if (modalZoomLevel > 1) {
-        fitArtworkModal();
-      } else {
-        modalZoomLevel = 1.8;
-        resetModalImagePosition();
-        updateModalImageTransform();
-        updateZoomToggle();
-      }
-    }
-
-    function openArtworkModal(index) {
-      const art = allArtworks[index];
-      if (!art) return;
-
-      const mediaItems = getArtworkMedia(art);
-      const title = art.title || "Untitled";
-
-      const thumbsEl = document.getElementById("modal-thumbs");
-      if (mediaItems.length > 1) {
-        thumbsEl.style.display = "flex";
-        thumbsEl.innerHTML = mediaItems.map((media, i) =>
-          `<img src="${mediaUrl(media.thumbnail || media.url)}" data-url="${media.url}" alt="${title} ${i + 1}" data-thumb />`
-        ).join("");
-        // ใช้ data attribute + event delegation แทน inline onclick กัน URL/title ที่มี quote ทำให้ syntax พัง
-        thumbsEl.querySelectorAll("img[data-thumb]").forEach(t => {
-          t.addEventListener("click", () => {
-            const media = mediaItems.find(item => item.url === t.dataset.url);
-            if (media) setModalMedia(media, title);
-          });
-        });
-      } else {
-        thumbsEl.style.display = "none";
-        thumbsEl.innerHTML = "";
-      }
-
-      setModalMedia(mediaItems[0] || getPrimaryArtworkMedia(art), title);
-      document.getElementById("modal-title").textContent = art.title || "Untitled";
-      document.getElementById("modal-artist").textContent = art.artist || "";
-      document.getElementById("modal-year").textContent = art.year || "";
-      document.getElementById("modal-meta-dot").style.display = (art.artist && art.year) ? "inline" : "none";
-
-      const descEl = document.getElementById("modal-desc");
-      descEl.textContent = art.description || "";
-      descEl.style.display = art.description ? "block" : "none";
-
-      const scrollEl = document.getElementById("artwork-modal-scrollport");
-      scrollEl.scrollTop = 0;
-      modalZoomLevel = 1;
-      resetModalImagePosition();
-      updateZoomToggle();
-
-      document.getElementById("artwork-modal-overlay").classList.add("active");
-      document.body.classList.add("modal-open");
-
-      requestAnimationFrame(updateModalFade);
-    }
-
-    const modalImageViewport = document.querySelector('.artwork-modal-image');
-    const modalImg = document.getElementById('modal-img');
-    if (modalImageViewport && modalImg) {
-      modalImg.addEventListener('wheel', (event) => {
-          event.preventDefault();
-          const delta = event.deltaY < 0 ? 0.2 : -0.2;
-          zoomArtworkModal(delta);
-        }, { passive: false });
-
-      modalImg.addEventListener('pointerdown', (event) => {
-        if (modalZoomLevel <= 1) return;
-        modalImg.setPointerCapture(event.pointerId);
-        modalDragStartX = event.clientX;
-        modalDragStartY = event.clientY;
-        modalDragOriginX = modalPanX;
-        modalDragOriginY = modalPanY;
-        modalImg.classList.add('is-dragging');
-      });
-
-      modalImg.addEventListener('pointermove', (event) => {
-        if (!modalImg.hasPointerCapture(event.pointerId)) return;
-        modalPanX = modalDragOriginX + event.clientX - modalDragStartX;
-        modalPanY = modalDragOriginY + event.clientY - modalDragStartY;
-        updateModalImageTransform();
-      });
-
-      const stopModalDrag = (event) => {
-        if (modalImg.hasPointerCapture(event.pointerId)) modalImg.releasePointerCapture(event.pointerId);
-        modalImg.classList.remove('is-dragging');
-      };
-      modalImg.addEventListener('pointerup', stopModalDrag);
-      modalImg.addEventListener('pointercancel', stopModalDrag);
-    }
-
-    function closeArtworkModal() {
-      document.getElementById("artwork-modal-overlay").classList.remove("active");
-      document.body.classList.remove("modal-open");
-    }
-
-    function closeArtworkModalBackdrop(e) {
-      if (e.target.id === "artwork-modal-overlay") closeArtworkModal();
-    }
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeArtworkModal();
-    });
-
-    document.getElementById("artwork-modal-scrollport").addEventListener("scroll", updateModalFade);
-    window.addEventListener("resize", updateModalFade);
 
     /* ---- Hero fan carousel ---- */
     let heroArtworks = [];
@@ -990,7 +957,7 @@
       if (heroArtworks.length > 1) heroTimer = setInterval(heroNext, 6000);
     }
     function stopHeroAutoplay() {
-      if (heroTimer) clearInterval(heroTimer);
+      if (typeof heroTimer !== 'undefined' && heroTimer) clearInterval(heroTimer);
     }
 
     window.addEventListener("resize", () => positionHeroSlides());
@@ -1007,8 +974,12 @@
         const badge = imgCount > 1
           ? `<div class="img-count-badge"><i class="fas fa-images"></i> ${imgCount}</div>`
           : "";
+        const lang = localStorage.getItem('lang') || 'th';
+        const year = new URLSearchParams(window.location.search).get("year") || new Date().getFullYear();
+        const round = new URLSearchParams(window.location.search).get("round") || "1";
+        const detailUrl = `artwork-detail.html?id=${encodeURIComponent(art.documentId || i)}&year=${encodeURIComponent(year)}&round=${encodeURIComponent(round)}&lang=${encodeURIComponent(lang)}`;
         return `
-        <div class="artwork artwork-card reveal break-inside-avoid mb-6" style="transition-delay:${(i % 6) * 90}ms" onclick="openArtworkModal(${i})">
+        <a href="${detailUrl}" class="artwork artwork-card reveal break-inside-avoid mb-6 block" style="transition-delay:${(i % 6) * 90}ms">
           <div class="frame-img">
             ${badge}
             ${renderArtworkMedia(mediaItems[0] || getPrimaryArtworkMedia(art), 'w-full object-cover')}
@@ -1018,7 +989,7 @@
             <div class="artwork-title">${art.title || "Untitled"}</div>
             <div class="artwork-year">${art.artist || ""}</div>
           </div>
-        </div>
+        </a>
       `;
       }).join("");
       const lang = localStorage.getItem('lang') || 'th';
