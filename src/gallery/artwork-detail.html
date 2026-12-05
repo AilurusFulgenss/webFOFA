@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     .artwork-detail-shell { max-width: 1255px; margin: 2rem auto 0; }
-    .artwork-detail-back { margin-left: 1.25rem; }
+    .artwork-detail-back { display: inline-flex; margin: 0 0 2rem 1.25rem; position: relative; z-index: 3; }
     .artist-detail-section {
       position: relative;
       margin-top: 1.25rem;
@@ -53,6 +53,11 @@
     .artwork-divider { width: 72px; height: 1px; margin-bottom: 1.35rem; background: linear-gradient(90deg,var(--accent),transparent); }
     .artwork-description { max-height: 320px; overflow-y: auto; color: #ccc5ba; font-size: 1rem; line-height: 1.85; white-space: pre-line; }
     .loading-copy { color: var(--muted); }
+
+    .artwork-thumb:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
 
     @media (max-width:900px) {
       .artist-detail-section { padding: 2.25rem 1.25rem; }
@@ -235,6 +240,54 @@
       return url.startsWith("http") ? url : STRAPI_URL + url;
     }
 
+    function getStrapiMediaUrl(media) {
+      const entry = Array.isArray(media) ? media[0] : media;
+      const data = Array.isArray(entry?.data) ? entry.data[0] : entry?.data;
+      const file = data?.attributes || data || entry?.attributes || entry;
+      return file?.formats?.large?.url || file?.formats?.medium?.url || file?.url || "";
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function convertRichText(blocks) {
+      if (!Array.isArray(blocks)) return "";
+      const renderChildren = children => (children || []).map(child => {
+        let text = escapeHtml(child.text || "");
+        if (child.bold) text = `<strong>${text}</strong>`;
+        if (child.italic) text = `<em>${text}</em>`;
+        if (child.underline) text = `<u>${text}</u>`;
+        return text;
+      }).join("");
+
+      return blocks.map(block => {
+        const text = renderChildren(block.children);
+        if (block.type === "heading") {
+          const level = Math.min(6, Math.max(1, Number(block.level) || 2));
+          return `<h${level}>${text}</h${level}>`;
+        }
+        if (block.type === "list") {
+          const tag = block.format === "ordered" ? "ol" : "ul";
+          const items = (block.children || []).map(item => `<li>${renderChildren(item.children)}</li>`).join("");
+          return `<${tag}>${items}</${tag}>`;
+        }
+        return `<p>${text}</p>`;
+      }).join("");
+    }
+
+    function setRichTextContent(element, content) {
+      if (!element) return;
+      if (Array.isArray(content)) element.innerHTML = convertRichText(content);
+      else element.textContent = content || "";
+    }
+
     function getArtworkMedia(item) {
       const raw = [];
       if (Array.isArray(item?.img)) raw.push(...item.img);
@@ -296,13 +349,13 @@
       try {
         let art = null;
         if (id) {
-          const detailUrl = `${STRAPI_URL}/api/artworks/${encodeURIComponent(id)}?locale=${lang}&populate=img,video`;
+          const detailUrl = `${STRAPI_URL}/api/artworks/${encodeURIComponent(id)}?locale=${lang}&populate=img,video,artist_img`;
           const res = await window.fofaFetch(detailUrl);
           if (res.ok) art = (await res.json()).data;
         }
 
         if (!art) {
-          const listRes = await window.fofaFetch(`${STRAPI_URL}/api/artworks?locale=${lang}&populate=img,video&pagination[pageSize]=100`);
+          const listRes = await window.fofaFetch(`${STRAPI_URL}/api/artworks?locale=${lang}&populate=img,video,artist_img&pagination[pageSize]=100`);
           const list = await listRes.json();
           art = id
             ? (list.data || []).find(item => item.documentId === id)
@@ -323,8 +376,8 @@
         const artistProfile = {
           name: typeof art.artist === "object" ? (art.artist?.name || art.artist?.title || "") : (art.artist || art.artistName || art.artist_name || ""),
           role: art.artistRole || art.artist_role || art.artistPosition || art.artist_position || "",
-          affiliation: art.artistAffiliation || art.artist_affiliation || art.affiliation || "",
-          image: art.artistImage?.url || art.artistImg?.url || art.artist_image?.url || art.artistProfile?.image?.url || ""
+          description: art.artistDescription || art.artist_description || art.artistAffiliation || art.artist_affiliation || art.affiliation || "",
+          image: getStrapiMediaUrl(art.artist_img || art.artistImage || art.artistImg || art.artist_image || art.artistProfile?.image)
         };
 
         const artistPhoto = document.getElementById("artist-photo");
@@ -339,7 +392,7 @@
 
         setText("artist-name", artistProfile.name);
         setText("artist-role", artistProfile.role);
-        setText("artist-affiliation", artistProfile.affiliation);
+        setRichTextContent(document.getElementById("artist-affiliation"), artistProfile.description);
 
         setText("artwork-title", art.title || "Untitled");
         document.title = `${art.title || "Artwork"} | FOFA Gallery`;
