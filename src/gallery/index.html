@@ -108,7 +108,11 @@
 
     <!-- Hero Section -->
     <div class="hero-stage relative w-full h-[640px] overflow-hidden max-w-full pt-[60px] lg:pt-0">
-      <img src="images/hero-banner.jpg" alt="Fofa Gallery Hero" class="absolute inset-0 w-full h-full object-cover opacity-90 animate-fadeIn scale-105" />
+      <div id="home-hero-artwork" class="absolute inset-0 opacity-90 scale-105">
+        <img id="home-hero-layer-a" class="hero-artwork-image" alt="FOFA Gallery artwork" />
+        <img id="home-hero-layer-b" class="hero-artwork-image" alt="FOFA Gallery artwork" />
+      </div>      
+      <img id="home-hero-artwork-next" src="" alt="" aria-hidden="true" class="hero-artwork-image absolute inset-0 w-full h-full object-cover scale-105 opacity-0" />
       <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(12,10,12,0.4) 0%, rgba(12,10,12,0.55) 55%, var(--bg-center) 100%);"></div>
       <div class="absolute inset-0" style="background: radial-gradient(ellipse at center, transparent 30%, rgba(12,10,12,0.55) 100%);"></div>
 
@@ -118,12 +122,6 @@
       <!-- Corner frame accents -->
       <div class="hero-corner hero-corner-tl"></div>
       <div class="hero-corner hero-corner-br"></div>
-
-      <!-- Floating artwork thumbnails -->
-      <img src="images/bg1.jpg" class="hero-float hidden lg:block w-20 h-20 top-24 left-[6%] -rotate-6 animate-float" />
-      <img src="images/bg2.jpg" class="hero-float hidden lg:block w-24 h-24 top-16 right-[9%] rotate-6 animate-float-slow" />
-      <img src="images/bg3.jpg" class="hero-float hidden lg:block w-16 h-16 bottom-28 left-[13%] rotate-3 animate-float-fast" />
-      <img src="images/bg4.jpeg" class="hero-float hidden lg:block w-20 h-20 bottom-20 right-[14%] -rotate-3 animate-float" />
 
       <div class="absolute inset-0 flex flex-col items-center justify-center">
         <div class="text-center text-white px-4 animate-slideUp relative z-10">

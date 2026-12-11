@@ -26,6 +26,21 @@
       animation: fadeIn 2s ease-in-out;
     }
 
+    .hero-artwork-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
+      will-change: opacity;
+    }
+
+    .hero-artwork-active {
+      opacity: 1;
+    }
+
     .animate-slideUp {
       animation: slideUp 1.5s ease-out;
     }
@@ -833,7 +848,7 @@ body::before {
 }
 
 /* =====================================================================
-   HOME HERO — corner frame, floating art thumbnails, eyebrow flanking lines
+  HOME HERO — corner frame and eyebrow flanking lines
    ===================================================================== */
 .hero-corner {
   position: absolute;
@@ -845,16 +860,6 @@ body::before {
 .hero-corner-tl { top: 28px; left: 28px; border-right: none; border-bottom: none; }
 .hero-corner-br { bottom: 28px; right: 28px; border-left: none; border-top: none; }
 @media (max-width: 1023px) { .hero-corner { display: none; } }
-
-.hero-float {
-  position: absolute;
-  object-fit: cover;
-  border-radius: .6rem;
-  border: 1px solid rgba(255,255,255,0.15);
-  box-shadow: 0 14px 30px -10px rgba(0,0,0,0.6);
-  opacity: .85;
-  z-index: 1;
-}
 
 .hero-eyebrow-line {
   display: inline-block;

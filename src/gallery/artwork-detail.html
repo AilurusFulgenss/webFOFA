@@ -292,8 +292,6 @@
       const raw = [];
       if (Array.isArray(item?.img)) raw.push(...item.img);
       else if (item?.img) raw.push(item.img);
-      if (Array.isArray(item?.video)) raw.push(...item.video);
-      else if (item?.video) raw.push(item.video);
 
       return raw.map(media => {
         const mime = media?.mime || media?.type || "";
@@ -347,18 +345,26 @@
       const backLabel = document.getElementById("back-label");
 
       try {
+        // populate ต้องตรงกับ field ใน Strapi (artworks): img, artist_img เท่านั้น
+        // (ไม่มี field "video" -> เคยทำให้ได้ 400)
+        const POPULATE = "populate[0]=img&populate[1]=artist_img";
         let art = null;
+
+        // fofaFetch จะ throw เมื่อ status ไม่ ok จึงต้องครอบ try/catch เพื่อให้ fallback ทำงานได้
         if (id) {
-          const detailUrl = `${STRAPI_URL}/api/artworks/${encodeURIComponent(id)}?locale=${lang}&populate=img,video,artist_img`;
-          const res = await window.fofaFetch(detailUrl);
-          if (res.ok) art = (await res.json()).data;
+          try {
+            const res = await window.fofaFetch(`${STRAPI_URL}/api/artworks/${encodeURIComponent(id)}?locale=${lang}&${POPULATE}`);
+            art = (await res.json()).data;
+          } catch (err) {
+            console.warn("Artwork detail by documentId failed, falling back to list:", err);
+          }
         }
 
         if (!art) {
-          const listRes = await window.fofaFetch(`${STRAPI_URL}/api/artworks?locale=${lang}&populate=img,video,artist_img&pagination[pageSize]=100`);
+          const listRes = await window.fofaFetch(`${STRAPI_URL}/api/artworks?locale=${lang}&${POPULATE}&pagination[pageSize]=100`);
           const list = await listRes.json();
           art = id
-            ? (list.data || []).find(item => item.documentId === id)
+            ? (list.data || []).find(item => String(item.documentId) === id || String(item.id) === id)
             : (list.data || [])[0];
         }
 
@@ -373,11 +379,12 @@
           ? `Back to FOFA Gallery ${round} ${year}`
           : `กลับไป FOFA Gallery ${round} ${year}`;
 
+        // field ใน Strapi: artist, artist_role, artist_description, artist_img
         const artistProfile = {
-          name: typeof art.artist === "object" ? (art.artist?.name || art.artist?.title || "") : (art.artist || art.artistName || art.artist_name || ""),
-          role: art.artistRole || art.artist_role || art.artistPosition || art.artist_position || "",
-          description: art.artistDescription || art.artist_description || art.artistAffiliation || art.artist_affiliation || art.affiliation || "",
-          image: getStrapiMediaUrl(art.artist_img || art.artistImage || art.artistImg || art.artist_image || art.artistProfile?.image)
+          name: art.artist || "",
+          role: art.artist_role || "",
+          description: art.artist_description || "",
+          image: getStrapiMediaUrl(art.artist_img)
         };
 
         const artistPhoto = document.getElementById("artist-photo");
