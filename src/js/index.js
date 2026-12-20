@@ -105,7 +105,12 @@ function initializeWebsite(globalData, landingData, globalViewData) {
 // Render functions
 function renderHeader(headerData) {
     const header = getElement("header");
-    const navLinks = headerData.navItems
+    const hasNetworkNavItem = headerData.navItems.some(i => i.label.includes('เครือข่ายความร่วมมือ'));
+    const navItemsList = hasNetworkNavItem
+        ? headerData.navItems
+        : [...headerData.navItems, { label: 'เครือข่ายความร่วมมือ', href: 'network.html' }];
+
+    const navLinks = navItemsList
         .map(item => {
             let href = item.href;
             
@@ -119,7 +124,10 @@ function renderHeader(headerData) {
             else if (item.label.toLowerCase().includes('โครงการและกิจกรรม')) {
                 href = 'projects.html';
             }
-            
+            else if (item.label.toLowerCase().includes('เครือข่ายความร่วมมือ')) {
+                href = 'network.html';
+            }
+
             // Add active class for current page
             const activeClass = href === 'home.html' ? ' active' : '';
             
@@ -278,6 +286,7 @@ function renderFooter(footerData, globalViewData = null) {
                         <a href="home.html">หน้าแรก</a>
                         <a href="projects.html">โครงการและกิจกรรม</a>
                         <a href="activity-video.html">กิจกรรมบริการวิชาการแก่สังคม</a>
+                        <a href="network.html">เครือข่ายความร่วมมือ</a>
                     </div>
                 </div>
                 <div>

@@ -384,6 +384,17 @@ footer {
     margin-bottom: 0;
 }
 
+.page-title .page-title-sub-en {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.25);
+    font-weight: 300;
+    margin-top: 0.6rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    position: relative;
+    z-index: 2;
+}
+
 .page-title p {
     font-size: 1.4rem;
     color: rgba(255,255,255,0.35);
@@ -394,6 +405,75 @@ footer {
     position: relative;
     z-index: 2;
     opacity: 1;
+}
+
+/* Video Tabs */
+.video-tabs {
+    background: var(--gradient-bg);
+}
+
+.video-tabs .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 3rem;
+}
+
+.video-tabs-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    padding: 3rem 0 0;
+}
+
+.video-tab {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Kanit', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: rgba(74,55,40,0.4);
+    letter-spacing: 0.02em;
+    padding: 0.4rem 0.2rem;
+    position: relative;
+    transition: color 0.25s ease;
+}
+
+.video-tab::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #C17F47;
+    border-radius: 1px;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s ease;
+}
+
+.video-tab:hover {
+    color: #2C211A;
+}
+
+.video-tab:hover::after {
+    transform: scaleX(1);
+}
+
+.video-tab.active {
+    color: #2C211A;
+}
+
+.video-tab.active::after {
+    transform: scaleX(1);
+}
+
+.video-tabs-divider {
+    width: 1px;
+    height: 24px;
+    background: rgba(74,55,40,0.18);
 }
 
 /* Video Gallery */
@@ -873,6 +953,19 @@ footer {
     .project-content p { font-size: 1.1rem; }
     .quarter-divider {
         margin: 0 1.5rem;
+    }
+
+    /* ── VIDEO TABS ── */
+    .video-tabs .container {
+        padding: 0 1.5rem;
+    }
+    .video-tabs-bar {
+        padding: 2rem 0 0;
+        gap: 1.2rem;
+    }
+    .video-tab {
+        font-size: 1.2rem;
+        text-align: center;
     }
 
     /* ── VIDEO CARDS ── */

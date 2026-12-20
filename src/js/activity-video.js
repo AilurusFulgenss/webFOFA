@@ -11,9 +11,25 @@ const CONFIG = {
 };
 
 // State management
-let allVideos = [];
+// videoSets.services มาจาก Strapi จริง (activity-vdo เดิม)
+// videoSets.external เป็น MOCK ไปก่อน — รอ set collection ใหม่ใน Strapi (ดู TODO ด้านล่าง)
+let videoSets = { services: [], external: [] };
+let activeTab = 'services';
 let displayedVideos = 0;
 let isLoading = false;
+
+// TODO MOCK: สื่อประชาสัมพันธ์จากภายนอก ยังไม่มี content-type ใน Strapi
+// รอ dev mode แล้วค่อยสร้าง collection type ใหม่ (ดูคำอธิบายวิธีเซตที่แชทคุยไว้)
+const MOCK_EXTERNAL_VIDEOS = [
+    {
+        Heading: 'ตัวอย่างสื่อประชาสัมพันธ์ 1',
+        clip: [{ children: [{ text: '<div style="padding:4rem 2rem;text-align:center;color:#8a8a8a;font-size:1.3rem;">mock — รอคลิปจริงจาก Strapi</div>' }] }]
+    },
+    {
+        Heading: 'ตัวอย่างสื่อประชาสัมพันธ์ 2',
+        clip: [{ children: [{ text: '<div style="padding:4rem 2rem;text-align:center;color:#8a8a8a;font-size:1.3rem;">mock — รอคลิปจริงจาก Strapi</div>' }] }]
+    }
+];
 
 // Utility functions
 const createElement = (tag, className, innerHTML) => {
@@ -87,23 +103,51 @@ function initializeWebsite(globalData, activityData, globalViewData) {
     renderHeader(globalData.Header);
     renderFooter(globalData.Footer, globalViewData); // NEW: ส่ง globalViewData
     
-    const youtubeBlock = activityData.YoutubeBlocks.find(block => 
+    // YoutubeBlocks เป็น Dynamic Zone: block แรก = FOFA Services For Society,
+    // block ที่สอง (ถ้ามีคนไปเพิ่มใน Strapi แล้ว) = สื่อประชาสัมพันธ์จากภายนอก
+    const youtubeBlocks = activityData.YoutubeBlocks.filter(block =>
         block.__component === "blocks.section-youtube"
     );
-    
-    if (youtubeBlock && youtubeBlock.Clip) {
-        allVideos = youtubeBlock.Clip;
-        renderInitialVideos();
-        setupLoadMoreButton();
+
+    if (youtubeBlocks[0]?.Clip) {
+        videoSets.services = youtubeBlocks[0].Clip;
     }
-    
+    // ยังไม่มี block ที่สองใน Strapi ก็ใช้ mock ไปก่อน พอมีจริงจะใช้ของจริงเองอัตโนมัติ
+    videoSets.external = youtubeBlocks[1]?.Clip || MOCK_EXTERNAL_VIDEOS;
+
+    setupTabs();
+    switchTab('services');
     setupModal();
+}
+
+// Tab switching (FOFA Services For Society / สื่อประชาสัมพันธ์จากภายนอก)
+function setupTabs() {
+    const tabs = document.querySelectorAll('.video-tab');
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+    });
+}
+
+function switchTab(tabKey) {
+    activeTab = tabKey;
+
+    document.querySelectorAll('.video-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.tab === tabKey);
+    });
+
+    renderInitialVideos();
+    setupLoadMoreButton();
 }
 
 // Render functions (reuse from main site)
 function renderHeader(headerData) {
     const header = getElement("header");
-    const navLinks = headerData.navItems
+    const hasNetworkNavItem = headerData.navItems.some(i => i.label.includes('เครือข่ายความร่วมมือ'));
+    const navItemsList = hasNetworkNavItem
+        ? headerData.navItems
+        : [...headerData.navItems, { label: 'เครือข่ายความร่วมมือ', href: 'network.html' }];
+
+    const navLinks = navItemsList
         .map(item => {
             let href = item.href;
             
@@ -120,7 +164,10 @@ function renderHeader(headerData) {
             else if (item.label.toLowerCase().includes('งานงบประมาณ')) {
                 href = 'budget.html';
             }
-            
+            else if (item.label.toLowerCase().includes('เครือข่ายความร่วมมือ')) {
+                href = 'network.html';
+            }
+
             // Add active class for current page
             const activeClass = href === 'activity-video.html' ? ' active' : '';
             
@@ -205,6 +252,7 @@ function renderFooter(footerData, globalViewData = null) {
                         <a href="home.html">หน้าแรก</a>
                         <a href="projects.html">โครงการและกิจกรรม</a>
                         <a href="activity-video.html">กิจกรรมบริการวิชาการแก่สังคม</a>
+                        <a href="network.html">เครือข่ายความร่วมมือ</a>
                     </div>
                 </div>
                 <div>
@@ -225,10 +273,11 @@ function renderFooter(footerData, globalViewData = null) {
 function renderInitialVideos() {
     const videoGrid = getElement('video-grid');
     videoGrid.innerHTML = '';
-    
-    const initialVideos = allVideos.slice(0, CONFIG.VIDEOS_PER_PAGE);
+
+    const currentVideos = videoSets[activeTab];
+    const initialVideos = currentVideos.slice(0, CONFIG.VIDEOS_PER_PAGE);
     displayedVideos = initialVideos.length;
-    
+
     initialVideos.forEach((video, index) => {
         renderVideoCard(video, index);
     });
@@ -270,39 +319,48 @@ function renderVideoCard(video, index) {
 
 function setupLoadMoreButton() {
     const loadMoreBtn = getElement('load-more-btn');
-    
-    if (displayedVideos >= allVideos.length) {
-        loadMoreBtn.style.display = 'none';
+    const currentVideos = videoSets[activeTab];
+
+    // ล้าง listener เดิมก่อน (กันผูกซ้ำตอนสลับแท็บไปมา)
+    const freshBtn = loadMoreBtn.cloneNode(true);
+    loadMoreBtn.parentNode.replaceChild(freshBtn, loadMoreBtn);
+
+    if (displayedVideos >= currentVideos.length) {
+        freshBtn.style.display = 'none';
         return;
     }
-    
-    loadMoreBtn.addEventListener('click', loadMoreVideos);
+
+    freshBtn.style.display = '';
+    freshBtn.textContent = 'ดูวิดีโอเพิ่มเติม';
+    freshBtn.disabled = false;
+    freshBtn.addEventListener('click', loadMoreVideos);
 }
 
 function loadMoreVideos() {
-    if (isLoading || displayedVideos >= allVideos.length) return;
-    
+    const currentVideos = videoSets[activeTab];
+    if (isLoading || displayedVideos >= currentVideos.length) return;
+
     isLoading = true;
     const loadMoreBtn = getElement('load-more-btn');
     loadMoreBtn.textContent = 'กำลังโหลด...';
     loadMoreBtn.disabled = true;
-    
+
     setTimeout(() => {
-        const nextVideos = allVideos.slice(displayedVideos, displayedVideos + CONFIG.VIDEOS_PER_PAGE);
-        
+        const nextVideos = currentVideos.slice(displayedVideos, displayedVideos + CONFIG.VIDEOS_PER_PAGE);
+
         nextVideos.forEach((video, index) => {
             renderVideoCard(video, displayedVideos + index);
         });
-        
+
         displayedVideos += nextVideos.length;
-        
-        if (displayedVideos >= allVideos.length) {
+
+        if (displayedVideos >= currentVideos.length) {
             loadMoreBtn.style.display = 'none';
         } else {
-            loadMoreBtn.textContent = 'Load More Videos';
+            loadMoreBtn.textContent = 'ดูวิดีโอเพิ่มเติม';
             loadMoreBtn.disabled = false;
         }
-        
+
         isLoading = false;
     }, 800);
 }

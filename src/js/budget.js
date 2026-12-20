@@ -215,7 +215,12 @@ function renderHeader(headerData) {
     
     logo.src = headerData.Logo.Logo.url;
     
-    const navLinks = headerData.navItems
+    const hasNetworkNavItem = headerData.navItems.some(i => i.label.includes('เครือข่ายความร่วมมือ'));
+    const navItemsList = hasNetworkNavItem
+        ? headerData.navItems
+        : [...headerData.navItems, { label: 'เครือข่ายความร่วมมือ', href: 'network.html' }];
+
+    const navLinks = navItemsList
         .map(item => {
             let href = item.href;
             
@@ -232,7 +237,10 @@ function renderHeader(headerData) {
             else if (item.label.toLowerCase().includes('งานงบประมาณ')) {
                 href = 'budget.html';
             }
-            
+            else if (item.label.toLowerCase().includes('เครือข่ายความร่วมมือ')) {
+                href = 'network.html';
+            }
+
             // Add active class for current page
             const activeClass = href === 'budget.html' ? ' active' : '';
             

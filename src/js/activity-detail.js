@@ -188,14 +188,20 @@ function renderHeader(headerData) {
     // ใช้ Optional Chaining เพื่อป้องกัน Error 
     const logoUrl = headerData.Logo?.Logo?.url || 'placeholder.png'; 
 
-    const navLinks = headerData.navItems
+    const hasNetworkNavItem = headerData.navItems.some(i => i.label.includes('เครือข่ายความร่วมมือ'));
+    const navItemsList = hasNetworkNavItem
+        ? headerData.navItems
+        : [...headerData.navItems, { label: 'เครือข่ายความร่วมมือ', href: 'network.html' }];
+
+    const navLinks = navItemsList
         .map(item => {
             let href = item.href;
             if (item.label.toLowerCase().includes('หน้าแรก')) href = 'home.html';
             else if (item.label.toLowerCase().includes('กิจกรรมบริการวิชาการแก่สังคม')) href = 'activity-video.html';
             else if (item.label.toLowerCase().includes('โครงการและกิจกรรม')) href = 'projects.html';
             else if (item.label.toLowerCase().includes('งานงบประมาณ')) href = 'budget.html';
-            
+            else if (item.label.toLowerCase().includes('เครือข่ายความร่วมมือ')) href = 'network.html';
+
             const activeClass = href === 'projects.html' ? ' active' : '';
             return `<a href="${href}" class="${activeClass.trim()}">${item.label}</a>`;
         })
@@ -269,6 +275,7 @@ function renderFooter(footerData, globalViewData = null) {
                         <a href="home.html">หน้าแรก</a>
                         <a href="projects.html">โครงการและกิจกรรม</a>
                         <a href="activity-video.html">กิจกรรมบริการวิชาการแก่สังคม</a>
+                        <a href="network.html">เครือข่ายความร่วมมือ</a>
                     </div>
                 </div>
                 <div>

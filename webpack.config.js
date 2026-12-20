@@ -11,6 +11,7 @@ module.exports = {
     'activity-video': './src/js/activity-video.js',
     'activity-detail': './src/js/activity-detail.js',
     budget: './src/js/budget.js',
+    network: './src/js/network.js',
 },
   // กำหนด Output
     output: {
