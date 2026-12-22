@@ -11,25 +11,12 @@ const CONFIG = {
 };
 
 // State management
-// videoSets.services มาจาก Strapi จริง (activity-vdo เดิม)
-// videoSets.external เป็น MOCK ไปก่อน — รอ set collection ใหม่ใน Strapi (ดู TODO ด้านล่าง)
+// videoSets.services มาจาก Strapi block แรก (blocks.section-youtube)
+// videoSets.external มาจาก Strapi block ที่สอง (สื่อประชาสัมพันธ์จากภายนอก)
 let videoSets = { services: [], external: [] };
 let activeTab = 'services';
 let displayedVideos = 0;
 let isLoading = false;
-
-// TODO MOCK: สื่อประชาสัมพันธ์จากภายนอก ยังไม่มี content-type ใน Strapi
-// รอ dev mode แล้วค่อยสร้าง collection type ใหม่ (ดูคำอธิบายวิธีเซตที่แชทคุยไว้)
-const MOCK_EXTERNAL_VIDEOS = [
-    {
-        Heading: 'ตัวอย่างสื่อประชาสัมพันธ์ 1',
-        clip: [{ children: [{ text: '<div style="padding:4rem 2rem;text-align:center;color:#8a8a8a;font-size:1.3rem;">mock — รอคลิปจริงจาก Strapi</div>' }] }]
-    },
-    {
-        Heading: 'ตัวอย่างสื่อประชาสัมพันธ์ 2',
-        clip: [{ children: [{ text: '<div style="padding:4rem 2rem;text-align:center;color:#8a8a8a;font-size:1.3rem;">mock — รอคลิปจริงจาก Strapi</div>' }] }]
-    }
-];
 
 // Utility functions
 const createElement = (tag, className, innerHTML) => {
@@ -104,16 +91,13 @@ function initializeWebsite(globalData, activityData, globalViewData) {
     renderFooter(globalData.Footer, globalViewData); // NEW: ส่ง globalViewData
     
     // YoutubeBlocks เป็น Dynamic Zone: block แรก = FOFA Services For Society,
-    // block ที่สอง (ถ้ามีคนไปเพิ่มใน Strapi แล้ว) = สื่อประชาสัมพันธ์จากภายนอก
+    // block ที่สอง = สื่อประชาสัมพันธ์จากภายนอก
     const youtubeBlocks = activityData.YoutubeBlocks.filter(block =>
         block.__component === "blocks.section-youtube"
     );
 
-    if (youtubeBlocks[0]?.Clip) {
-        videoSets.services = youtubeBlocks[0].Clip;
-    }
-    // ยังไม่มี block ที่สองใน Strapi ก็ใช้ mock ไปก่อน พอมีจริงจะใช้ของจริงเองอัตโนมัติ
-    videoSets.external = youtubeBlocks[1]?.Clip || MOCK_EXTERNAL_VIDEOS;
+    videoSets.services = youtubeBlocks[0]?.Clip || [];
+    videoSets.external = youtubeBlocks[1]?.Clip || [];
 
     setupTabs();
     switchTab('services');
