@@ -329,6 +329,23 @@ body {
     object-fit: contain;
 }
 
+.network-empty-state {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 3rem 1rem;
+    text-align: center;
+    color: rgba(74,55,40,0.45);
+    font-size: 1.6rem;
+}
+
+.network-page-empty {
+    width: 100%;
+    padding: 6rem 1rem;
+    text-align: center;
+    color: rgba(74,55,40,0.45);
+    font-size: 1.6rem;
+}
+
 /* ===== ทำเนียบบุคลากรเครือข่าย (MOCK) ===== */
 .personnel-section {
     position: relative;

@@ -3,47 +3,11 @@ const CONFIG = {
     STRAPI_URL: "https://healing-deer-4066e16ac3.strapiapp.com",
     API_ENDPOINTS: {
         global: 'https://healing-deer-4066e16ac3.strapiapp.com/api/global',
-        // TODO: ยังไม่มี content-type ใน Strapi สำหรับหน้านี้ — รอ brief ข้อมูลจริงก่อน
-        // network: 'https://healing-deer-4066e16ac3.strapiapp.com/api/network',
+        networkPartners: 'https://healing-deer-4066e16ac3.strapiapp.com/api/network-partners?populate=*&sort=order:asc',
+        networkPersonnel: 'https://healing-deer-4066e16ac3.strapiapp.com/api/network-personnels?populate=*',
         globalView: 'https://healing-deer-4066e16ac3.strapiapp.com/api/global-view'
     }
 };
-
-// ============================================================
-// MOCK DATA — ตัวอย่างโครงสร้างข้อมูลที่จะย้ายไป Strapi ภายหลัง
-// ============================================================
-
-// โลโก้เครือข่าย — ไม่แยกหมวดหมู่ เรียงเป็น grid เดียวเหมือนต้นฉบับ
-const MOCK_LOGOS = [
-    { name: 'เขตวัฒนา', color: '#2E7D32' },
-    { name: 'กรมส่งเสริมการเรียนรู้', color: '#C9A227' },
-    { name: 'สวนบวนชน', color: '#D6336C' },
-    { name: 'ส่วนกิจการเพื่อสังคม มศว', color: '#8B2E2E' },
-    { name: 'คณะมนุษยศาสตร์ มศว', color: '#8B2E2E' },
-    { name: 'ร.ร.สาธิต มศว ประสานมิตร (ฝ่ายประถม)', color: '#8B2E2E' },
-    { name: 'ร.ร.สาธิต มศว ประสานมิตร (ฝ่ายมัธยม)', color: '#8B2E2E' },
-    { name: 'โรงเรียนในเครือข่าย 1', color: '#C9A227' },
-    { name: 'โรงเรียนในเครือข่าย 2', color: '#2E7D32' },
-    { name: 'ThaiBev', color: '#2E7D32' },
-    { name: 'Plan B Media', color: '#C17F47' },
-    { name: 'Gambol', color: '#B23A3A' },
-    { name: 'CMO Public Co., Ltd.', color: '#2C3E6B' },
-    { name: 'Thai PBS', color: '#4A3728' },
-    { name: 'Major Group', color: '#2C211A' },
-];
-
-// ทำเนียบบุคลากรเครือข่าย (ตัวอย่าง — รอข้อมูลจริง)
-// หมายเหตุ: มี field `status` เผื่อไว้ใน Strapi แล้ว แต่ยังไม่แสดงผลบนหน้าเว็บ
-const MOCK_PERSONNEL = [
-    { name: 'ชื่อ-นามสกุล', role: 'วิทยากรหลัก', category: 'ดนตรีในสวน', avatar: null, status: 'เข้าร่วมแล้ว' },
-    { name: 'ชื่อ-นามสกุล', role: 'ศิลปินด้านดนตรี', category: 'ดนตรีในสวน', avatar: null, status: 'เข้าร่วมแล้ว' },
-    { name: 'ชื่อ-นามสกุล', role: 'ศิลปินด้านดนตรี', category: 'ดนตรีในสวน', avatar: null, status: 'เข้าร่วมแล้ว' },
-    { name: 'ชื่อ-นามสกุล', role: 'ศิลปินด้านนาฏศิลป์ไทย', category: 'ดนตรีในสวน', avatar: null, status: 'เข้าร่วมแล้ว' },
-    { name: 'ชื่อ-นามสกุล', role: 'ศิลปิน / ผู้เข้าร่วม', category: 'ดนตรีในสวน', avatar: null, status: 'เข้าร่วมแล้ว' },
-    { name: 'ชื่อ-นามสกุล', role: 'วิทยากรหลัก', category: 'ทักษะทางด้านศิลปะ', avatar: null, status: 'เข้าร่วมแล้ว' },
-    { name: 'ชื่อ-นามสกุล', role: 'ศิลปินด้านทัศนศิลป์', category: 'Art Landmark', avatar: null, status: 'เข้าร่วมแล้ว' },
-    { name: 'ชื่อ-นามสกุล', role: 'ศิลปินด้านทัศนศิลป์', category: 'Art Landmark', avatar: null, status: 'เข้าร่วมแล้ว' },
-];
 
 const AVATAR_PLACEHOLDER_SVG = `
 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -74,9 +38,11 @@ const getElement = (id) => document.getElementById(id);
 // API functions
 async function fetchData() {
     try {
-        const [globalRes, globalViewRes] = await Promise.all([
+        const [globalRes, globalViewRes, partnersRes, personnelRes] = await Promise.all([
             fetch(CONFIG.API_ENDPOINTS.global),
-            fetch(CONFIG.API_ENDPOINTS.globalView)
+            fetch(CONFIG.API_ENDPOINTS.globalView),
+            fetch(CONFIG.API_ENDPOINTS.networkPartners),
+            fetch(CONFIG.API_ENDPOINTS.networkPersonnel)
         ]);
 
         if (!globalRes.ok || !globalViewRes.ok) {
@@ -85,19 +51,35 @@ async function fetchData() {
 
         const globalData = await globalRes.json();
         const globalViewData = await globalViewRes.json();
+        // network-partners / network-personnels อาจยังไม่เปิด public permission หรือยังไม่มีข้อมูล
+        const partnersData = partnersRes.ok ? await partnersRes.json() : { data: [] };
+        const personnelData = personnelRes.ok ? await personnelRes.json() : { data: [] };
 
-        initializeWebsite(globalData.data, globalViewData.data);
+        initializeWebsite(globalData.data, globalViewData.data, partnersData.data, personnelData.data);
     } catch (error) {
         console.error('Error fetching data:', error);
     }
 }
 
 // Initialize website
-function initializeWebsite(globalData, globalViewData) {
+function initializeWebsite(globalData, globalViewData, partnersData, personnelData) {
     renderHeader(globalData.Header);
     renderFooter(globalData.Footer, globalViewData);
-    renderLogoClusters(MOCK_LOGOS);
-    renderPersonnel(MOCK_PERSONNEL);
+
+    const partners = partnersData || [];
+    const personnel = personnelData || [];
+
+    // ไม่มีข้อมูลทั้งคู่ -> ซ่อนทั้ง 2 sections เหลือข้อความเดียวทั้งหน้า
+    // ขาดแค่อย่างใดอย่างหนึ่ง -> โชว์ปกติ ส่วนที่ว่างจะมีข้อความของตัวเองในกริด
+    if (!partners.length && !personnel.length) {
+        getElement('network-logos-section').hidden = true;
+        getElement('personnel-section').hidden = true;
+        getElement('network-page-empty').hidden = false;
+        return;
+    }
+
+    renderLogoClusters(partners);
+    renderPersonnel(personnel);
 }
 
 // Render functions (reuse from main site)
@@ -222,17 +204,26 @@ function renderFooter(footerData, globalViewData = null) {
     `;
 }
 
-// โลโก้เครือข่าย (MOCK) — grid เดียว ไม่แยกหมวดหมู่ ไม่มีคำบรรยายใต้รูป
-function renderLogoClusters(logos) {
+// โลโก้เครือข่าย — grid เดียว ไม่แยกหมวดหมู่ ไม่มีคำบรรยายใต้รูป
+function renderLogoClusters(partners) {
     const grid = getElement('network-logos-grid');
 
-    grid.innerHTML = logos.map(logo => `
+    if (!partners.length) {
+        grid.innerHTML = `<div class="network-empty-state">ยังไม่มีข้อมูลในขณะนี้</div>`;
+        return;
+    }
+
+    grid.innerHTML = partners.map(partner => {
+        const name = partner.name || '';
+        const logoUrl = partner.logo?.url || buildPlaceholderLogoUrl(name, '#8B2E2E');
+        return `
         <div class="network-logo-card">
             <div class="network-logo-mark">
-                <img src="${buildPlaceholderLogoUrl(logo.name, logo.color)}" alt="${logo.name}">
+                <img src="${logoUrl}" alt="${name}">
             </div>
         </div>
-    `).join('');
+    `;
+    }).join('');
 
     setupLogoScrollReveal();
 }
@@ -256,21 +247,28 @@ function setupLogoScrollReveal() {
     });
 }
 
-// Personnel directory (MOCK)
+// Personnel directory
 function renderPersonnel(people) {
     const grid = getElement('personnel-grid');
 
-    // หมายเหตุ: field `status` มีอยู่ในข้อมูลแล้ว แต่ยังไม่แสดงผล รอการตัดสินใจในอนาคต
-    grid.innerHTML = people.map(person => `
+    if (!people.length) {
+        grid.innerHTML = `<div class="network-empty-state">ยังไม่มีข้อมูลในขณะนี้</div>`;
+        return;
+    }
+
+    grid.innerHTML = people.map(person => {
+        const avatarUrl = person.avatar?.url;
+        return `
         <div class="personnel-card">
             <div class="personnel-avatar">
-                ${person.avatar ? `<img src="${person.avatar}" alt="${person.name}">` : AVATAR_PLACEHOLDER_SVG}
+                ${avatarUrl ? `<img src="${avatarUrl}" alt="${person.name}">` : AVATAR_PLACEHOLDER_SVG}
             </div>
             <div class="personnel-name">${person.name}</div>
             <div class="personnel-role">${person.role}</div>
             <span class="personnel-badge">${person.category}</span>
         </div>
-    `).join('');
+    `;
+    }).join('');
 }
 
 // Initialize
